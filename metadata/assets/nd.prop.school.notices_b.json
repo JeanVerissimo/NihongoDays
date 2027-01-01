@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.notices_b",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.2883,
+    0.0016,
+    0.3503
+  ],
+  "triangles": [
+    36
+  ],
+  "materials": [
+    "M_Print_School"
+  ],
+  "textures": [
+    "T_PrintSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_NoticesB_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/notices_b.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_NoticesB.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

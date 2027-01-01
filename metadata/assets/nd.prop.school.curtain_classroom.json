@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.curtain_classroom",
+  "version": 1,
+  "category": "decoration",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.8,
+    0.1255,
+    2.01
+  ],
+  "triangles": [
+    1364
+  ],
+  "materials": [
+    "M_Cloth_Cream",
+    "M_Metal_Aluminum"
+  ],
+  "textures": [
+    "T_ClothCream_BaseColor"
+  ],
+  "colliders": [
+    "COL_CurtainClassroom_box_01",
+    "COL_CurtainClassroom_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/curtain_classroom.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CurtainClassroom.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

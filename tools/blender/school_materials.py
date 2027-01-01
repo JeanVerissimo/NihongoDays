@@ -64,6 +64,9 @@ shared.MATERIALS.update({
     "M_Ceiling_School": dict(maps=["T_CeilingSchool_BaseColor"], roughness=0.95),
     "M_Wood_Pale": dict(maps=["T_WoodPale_BaseColor"], roughness=0.70),
     "M_Blackboard_Green": dict(maps=["T_Blackboard_BaseColor"], roughness=0.85),
+    "M_Print_School": dict(maps=["T_PrintSchool_BaseColor"], roughness=0.80),
+    "M_Chalk_White": dict(color=(0.80, 0.82, 0.76), roughness=0.95),
+    "M_Light_Panel": dict(color=(0.90, 0.93, 0.95), emission=(0.55, 0.58, 0.60)),
     "M_Trim_BlueGray": dict(color=(0.17, 0.23, 0.30), roughness=0.60),
     "M_Metal_Aluminum": dict(color=(0.58, 0.62, 0.66), metallic=0.3, roughness=0.50),
     # Not see-through: nobody has to draw what is behind it, and sorting problems cannot happen.

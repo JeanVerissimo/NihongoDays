@@ -96,18 +96,18 @@ def paint():
     return shared.tint(canvas, wash)
 
 
-def project(obj, region: str, view=None, other: str = "paper") -> None:
+def project(obj, region: str, view=None, other: str = "paper", regions=REGIONS, material="M_Print_Home") -> None:
     """Material and UV0 from the print texture, centered on a region and at true size.
 
     With view, only faces toward that direction show the region. The rest show the other color.
     """
     data = obj.data
-    data.materials.append(shared.get("M_Print_Home"))
+    data.materials.append(shared.get(material))
     uv0 = data.uv_layers.new(name="UV0")
     points = np.array([v.co for v in data.vertices])
     middle, extent = (points.max(axis=0) + points.min(axis=0)) / 2, np.ptp(points, axis=0)
     for face in data.polygons:
-        x, y, width, height = REGIONS[region if view is None or face.normal.dot(view) > 0.5 else other]
+        x, y, width, height = regions[region if view is None or face.normal.dot(view) > 0.5 else other]
         axis = max(range(3), key=lambda i: abs(face.normal[i]))
         u, v = [i for i in range(3) if i != axis]
         if extent[u] * SIZE > width:
@@ -117,10 +117,14 @@ def project(obj, region: str, view=None, other: str = "paper") -> None:
             uv0.data[loop].uv = ((x + width / 2) / SIZE + position[u], (y + height / 2) / SIZE + position[v])
 
 
-if __name__ == "__main__":
+def paint_texture(name, paint_image) -> None:
     build.new_file()
-    color = np.clip(paint(), 0, 1)
-    image = bpy.data.images.new(TEXTURE, SIZE, SIZE)
+    color = np.clip(paint_image(), 0, 1)
+    image = bpy.data.images.new(name, SIZE, SIZE)
     image.pixels.foreach_set(np.dstack([color, np.ones((SIZE, SIZE))]).astype(np.float32).ravel())
     build.save_image(image)
-    print("PAINTED", TEXTURE)
+    print("PAINTED", name)
+
+
+if __name__ == "__main__":
+    paint_texture(TEXTURE, paint)

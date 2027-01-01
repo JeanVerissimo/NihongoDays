@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 
 import build_school_architecture as school  # noqa: E402
 import build_school_furniture as furniture  # noqa: E402
+import build_school_props as props  # noqa: E402
 import home_parts  # noqa: E402
 from nd_paths import load_metadata  # noqa: E402
 
@@ -21,7 +22,7 @@ WALLS = {"wall_panel_180": "WallPanel180", "wall_panel_door_180": "WallPanelDoor
 
 
 def build(short_id):
-    builders = {**school.BUILDERS, **furniture.BUILDERS}
+    builders = {**school.BUILDERS, **furniture.BUILDERS, **props.BUILDERS}
     asset_id = next(i for i in builders if i.endswith(f".{short_id}"))
     home_parts.create(builders, asset_id, load_metadata(asset_id))
 
@@ -138,6 +139,44 @@ class FitTests(unittest.TestCase):
             build(short_id)
             self.assertGreater(height + limits(f"SM_{name}_LOD0", 2)[0], school.PANEL + 0.01)
             self.assertLessEqual(limits(f"SM_{name}_LOD0", 1)[1], 1e-5)
+
+
+    def test_curtains_hang_free_between_trim_and_ceiling(self):
+        build("curtain_classroom")
+        name = "SM_CurtainClassroom_LOD0"
+        self.assertGreaterEqual(limits(name, 0)[0], -1e-5)
+        self.assertLessEqual(limits(name, 0)[1], school.WIDTH + 1e-5)
+        self.assertLess(limits(name, 2)[1], school.HEIGHT - 0.1)
+        cloth = [p for p in points(name) if p.z < 2.7]
+        self.assertLess(max(p.y for p in cloth), -0.045, "in front of the window sill")
+        self.assertFalse([p for p in cloth if 0.3 < p.x < 1.5], "the middle of the window stays free")
+
+    def test_ceiling_light_hangs_from_the_ceiling(self):
+        build("ceiling_light")
+        self.assertAlmostEqual(limits("SM_CeilingLight_LOD0", 2)[1], 0, 5)
+
+    def test_notices_stay_on_the_felt(self):
+        for short_id, name in (("notices_a", "NoticesA"), ("notices_b", "NoticesB")):
+            build(short_id)
+            name = f"SM_{name}_LOD0"
+            self.assertLess(max(map(abs, limits(name, 0))), 0.86)
+            self.assertLess(max(map(abs, limits(name, 2))), 0.41)
+            self.assertLess(limits(name, 1)[1], -0.012, "in front of the felt")
+
+    def test_writing_stays_on_the_blackboard(self):
+        build("board_writing")
+        name = "SM_BoardWriting_LOD0"
+        self.assertLess(max(map(abs, limits(name, 0))), 1.75)
+        self.assertLess(max(map(abs, limits(name, 2))), 0.55)
+        self.assertLess(limits(name, 1)[1], -0.018, "in front of the board")
+        self.assertTrue(all(f.normal.y < 0 for f in bpy.data.objects[name].data.polygons))
+
+    def test_chalk_and_eraser_fit_in_the_tray(self):
+        for short_id, name in (("chalk_set", "ChalkSet"), ("blackboard_eraser", "BlackboardEraser")):
+            build(short_id)
+            low, high = limits(f"SM_{name}_LOD0", 1)
+            self.assertLess(high - low, 0.060)
+            self.assertAlmostEqual(limits(f"SM_{name}_LOD0", 2)[0], 0, 5)
 
 
 if __name__ == "__main__":

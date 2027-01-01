@@ -7,10 +7,10 @@ import numpy as np
 SAMPLES = 4  # Per pixel side, for smooth edges.
 
 
-def outline(font, text: str) -> np.ndarray:
+def outline(font, text: str, detail: int = 4) -> np.ndarray:
     """Triangles of a text with a letter height of about 1, as an array of shape (n, 3, 2)."""
     curve = bpy.data.curves.new("Text", "FONT")
-    curve.body, curve.font, curve.resolution_u = text, font, 4
+    curve.body, curve.font, curve.resolution_u = text, font, detail
     obj = bpy.data.objects.new("Text", curve)
     bpy.context.scene.collection.objects.link(obj)
     mesh = obj.to_mesh()

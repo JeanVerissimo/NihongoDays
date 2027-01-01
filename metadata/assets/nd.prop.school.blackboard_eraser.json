@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.blackboard_eraser",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.156,
+    0.056,
+    0.036
+  ],
+  "triangles": [
+    88
+  ],
+  "materials": [
+    "M_Print_School"
+  ],
+  "textures": [
+    "T_PrintSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_BlackboardEraser_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/blackboard_eraser.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BlackboardEraser.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

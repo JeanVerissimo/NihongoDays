@@ -1,0 +1,34 @@
+{
+  "id": "nd.prop.school.ceiling_light",
+  "version": 1,
+  "category": "decoration",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.24,
+    0.26,
+    0.066
+  ],
+  "triangles": [
+    240
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Light_Panel"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_CeilingLight_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/ceiling_light.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CeilingLight.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

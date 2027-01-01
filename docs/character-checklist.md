@@ -29,6 +29,13 @@ The character scripts are only on the owner's computer. A clone of the repositor
 5. **Compare** with all other characters, in color and as silhouettes, and with the uniform reference sheets.
 6. **Metadata:** add `metadata/characters/<id>.json` and run `python tools/validate/validate.py`.
 
+## Animations
+
+1. **Download** the Mixamo clips on the default Mixamo character, with the settings from the [base steps](characters/vroid-base-girl.md#5-mixamo-animations).
+2. **Save** them in `Assets/_ThirdPartyLocal/Mixamo/` of the Unity project. This folder is never in Git.
+3. **List** the clip and its change, if it needs one, in `CharacterAnimations.cs`.
+4. **Build:** choose **Nihongo Days > Build Character Animations** in Unity. The finished clips are saved in `Assets/Art/Characters/Animations/`, which is local too.
+
 ## In a Unity scene
 
 | Component | Purpose |

@@ -92,7 +92,7 @@ The exact values are adjusted in Unity, because MToon and the room light change 
 | Happy | Wide open smile with the eyes still visible |
 | Sad and angry | Mild. She looks worried or pouts, and never looks frightening |
 | Surprised | Large, because she is easily excited |
-| Animations | Cheerful style: lively idle, wave with a raised hand, talk with open hand gestures |
+| Animations | Cheerful style: lively idle, wave with a raised hand, talk with open hand gestures. Built on 2027-01-01 with a second wave for when she is excited, see the [review](../reviews/haruka-animations.md) |
 | Ponytails | Swing when she walks and waves, settle quickly, and do not pass through arms or back |
 
 ### Budget

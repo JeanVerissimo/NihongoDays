@@ -1,6 +1,6 @@
 {
   "id": "nd.char.student.haruka",
-  "version": 1,
+  "version": 2,
   "height_m": 1.58,
   "triangles": 35396,
   "materials": [
@@ -37,10 +37,7 @@
       "VRoid Studio presets"
     ]
   },
-  "status": "approved",
-  "locked": true,
-  "approval": {
-    "gate": "G7b",
-    "date": "2027-01-01"
-  }
+  "status": "validated",
+  "locked": false,
+  "approval": null
 }

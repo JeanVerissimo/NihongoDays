@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Geometry, UV and material checks for one asset collection."""
 import re
 from collections import Counter, defaultdict
@@ -6,8 +8,6 @@ from dataclasses import dataclass, field
 import bmesh
 import bpy
 import numpy as np
-
-from nd_paths import validate
 
 GRID = 0.45
 MAX_TEXTURE_PX = 2048
@@ -211,12 +211,12 @@ def material_images(material) -> list[bpy.types.Image]:
 
 
 def check_material(material) -> list[str]:
-    errors = validate.check_names("material", [material.name], validate.MATERIAL_PATTERN)
+    """Material and texture names are checked by the validator during export."""
+    errors = []
     extra = {n.type for n in material.node_tree.nodes} - ALLOWED_NODES
     if extra:
         errors.append(f"{material.name}: bake these procedural nodes first: {', '.join(sorted(extra))}")
     for image in material_images(material):
-        errors += validate.check_names("texture", [image.name], validate.TEXTURE_PATTERN)
         if any(side < 1 or side & (side - 1) or side > MAX_TEXTURE_PX for side in image.size):
             errors.append(f"{image.name}: sides must be powers of two, {MAX_TEXTURE_PX} px at most")
         if image.packed_files:

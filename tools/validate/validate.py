@@ -1,6 +1,7 @@
 """Check project metadata and Git storage against docs/production-standards.md.
 
-Usage: python tools/validate/validate.py [metadata|storage]
+Usage: python tools/validate/validate.py [metadata|storage|licenses]
+       python tools/validate/validate.py asset   reads one asset record as JSON from standard input
 Needs Python 3.10 or newer and no extra packages. Exit code 1 means errors.
 """
 from __future__ import annotations
@@ -222,16 +223,39 @@ def check_storage(root: Path) -> list[str]:
     return storage_errors({path: int(size) for size, path in entries if size != "-"})
 
 
+def check_licenses(root: Path) -> list[str]:
+    """Blender scripts are GPL and live in tools/blender. Everything else is proprietary."""
+    errors = []
+    private = "|".join(path.stem for path in (root / "tools/validate").glob("*.py"))
+    for path in sorted((root / "tools").rglob("*.py")):
+        where, text = path.relative_to(root).as_posix(), path.read_text(encoding="utf-8")
+        imports = re.findall(r"^\s*(?:import|from)\s+(\w+)", text, re.M)
+        if where.startswith("tools/blender/"):
+            if "# SPDX-License-Identifier: GPL-3.0-or-later" not in text.splitlines()[:3]:
+                errors.append(f"{where}: missing the GPL license header")
+            errors += [f"{where}: GPL script must not import proprietary module '{name}'"
+                       for name in imports if re.fullmatch(private, name)]
+        elif {"bpy", "bmesh", "mathutils"} & set(imports):
+            errors.append(f"{where}: scripts that use Blender's Python API belong in tools/blender")
+    return errors
+
+
+def check_one_asset(data: dict, root: Path) -> list[str]:
+    return check_fields(data, FIELDS["assets"]) or check_asset(data) + check_provenance(data, register_items(root))
+
+
 def main(argv: list[str]) -> int:
     which = argv[0] if argv else "all"
-    if which not in ("all", "metadata", "storage"):
+    checks = {"metadata": check_metadata, "storage": check_storage, "licenses": check_licenses}
+    if which == "asset":
+        errors = check_one_asset(json.loads(sys.stdin.buffer.read()), ROOT)
+    elif which == "all":
+        errors = [error for check in checks.values() for error in check(ROOT)]
+    elif which in checks:
+        errors = checks[which](ROOT)
+    else:
         print(__doc__)
         return 2
-    errors = []
-    if which != "storage":
-        errors += check_metadata(ROOT)
-    if which != "metadata":
-        errors += check_storage(ROOT)
     for message in errors:
         print(f"ERROR {message}")
     print(f"{len(errors)} error(s)")

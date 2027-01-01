@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build the asymmetric object that proves the Blender to Unity pipeline.
 
 blender --background --python-exit-code 1 --python tools/blender/build_pipeline_test.py

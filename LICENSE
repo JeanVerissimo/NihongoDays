@@ -6,16 +6,16 @@ PROPRIETARY LICENSE
 1. Ownership. This repository and everything in it, including source code,
    scripts, documents, designs, metadata, models, textures, characters, audio
    and other assets (the "Work"), belongs to Jean Verissimo (the "Owner"),
-   except for the third-party material described in section 5.
+   except for the third-party material described in section 6.
 
-2. No permission granted. The Work is published for viewing only. Without the
+2. No permission granted. Except for the Blender scripts described in
+   section 5, the Work is published for viewing only. Without the
    Owner's prior, explicit, written permission, you may not:
 
    a. use or run the Work, in whole or in part, for any purpose;
    b. copy, reproduce or download it, except as needed to view it on GitHub;
    c. modify, translate, adapt or create derivative works from it;
-   d. publish, distribute, sublicense, sell, rent or share it;
-   e. use it to train, test or build datasets for machine learning systems.
+   d. publish, distribute, sublicense, sell, rent or share it.
 
 3. Requesting permission. Ask the Owner through the GitHub account
    JeanVerissimo. Permission is valid only if the Owner gives it in writing,
@@ -25,11 +25,17 @@ PROPRIETARY LICENSE
    stated in the GitHub Terms of Service, such as viewing and forking the
    repository within GitHub. This license grants nothing beyond those rights.
 
-5. Third-party material. Third-party software, packages and template files
+5. Blender scripts. The files in the folder tools/blender are also copyright
+   (c) 2027 Jean Verissimo, but they are licensed separately under the GNU
+   General Public License, version 3 or later. See tools/blender/LICENSE. That
+   license applies only to the files in that folder. It does not apply to any
+   other code, or to the models, textures and other assets made with them.
+
+6. Third-party material. Third-party software, packages and template files
    remain under their own licenses. This license does not claim ownership of
    them and does not limit any right that those licenses give you. Rights that
    the law grants and that cannot be excluded are also not affected.
 
-6. No warranty. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+7. No warranty. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
    EXPRESS OR IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE OWNER IS NOT LIABLE
    FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE WORK.

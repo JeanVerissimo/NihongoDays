@@ -160,6 +160,8 @@ Every item has one JSON file in `metadata/assets`, `metadata/environments` or `m
 | Every external item is in the [third-party register](../licenses/third-party-register.md) before it is committed | Script, for items named in metadata |
 | Raw Mixamo files never enter Git | Review |
 | Metadata records whether AI helped to create the item | Script |
+| Scripts that use Blender's Python interface live in `tools/blender` and carry the GPL header. All other code is proprietary | Script |
+| Scripts in `tools/blender` never import project code from outside that folder. They may run it as a separate program | Script |
 
 ## 10. Storage
 

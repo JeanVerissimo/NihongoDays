@@ -14,7 +14,7 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | The school uniform is a vest over a white shirt, not a blazer. See [art direction](art-direction.md) |
 | 2027-01-01 | The project will become a public portfolio repository that only the owner can edit |
 | 2027-01-01 | The public repository starts with a fresh history |
-| 2027-01-01 | The project is proprietary, All Rights Reserved. This replaces the MIT License used in the first public commit |
+| 2027-01-01 | The project is proprietary, All Rights Reserved. This replaces the MIT License used in the first public commit. Only the Blender scripts in `tools/blender` use the GPL, version 3 or later |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -406,7 +406,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 
 **Public release checklist.** The repository will become public as a portfolio project. Visitors can read it, and GitHub's terms let them fork it on GitHub. Any other use needs the owner's written permission. Only the owner can change it, because nobody else gets write access. Before publishing:
 
-1. Add the license: proprietary, All Rights Reserved, for code, documents and assets.
+1. Add the license: proprietary, All Rights Reserved, for code, documents and assets. The scripts in `tools/blender` are the only exception and use the GPL, version 3 or later.
 2. Start the public repository with a fresh history, and commit with a GitHub noreply address, so no personal email is published.
 3. Check the full Git history for personal data, secrets, raw third-party files and copyrighted reference images.
 4. Protect `main` against force pushes and deletion.

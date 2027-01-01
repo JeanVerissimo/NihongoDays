@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Seeded-fault tests for the Blender checks and the exporter.
 
 blender --background --python-exit-code 1 --python tools/blender/test_blender_tools.py
@@ -17,6 +19,7 @@ import bpy  # noqa: E402
 import nd_build as build  # noqa: E402
 import nd_checks  # noqa: E402
 import nd_export  # noqa: E402
+import nd_paths  # noqa: E402
 
 BODY = "SM_Crate_LOD0"
 COLLIDER = "COL_Crate_box_01"
@@ -94,8 +97,6 @@ FAULTS = {
     "leaves the 0 to 1 range": lambda: scale_uv("UV1", 3),
     "UV1 faces overlap": stack_uv1,
     "bake these procedural nodes": lambda: bpy.data.materials["M_Crate"].node_tree.nodes.new("ShaderNodeTexNoise"),
-    "bad material name": lambda: setattr(bpy.data.materials["M_Crate"], "name", "Material"),
-    "bad texture name": lambda: setattr(bpy.data.images["T_Crate_BaseColor"], "name", "wood_BaseColor"),
     "powers of two": lambda: bpy.data.images["T_Crate_BaseColor"].scale(500, 512),
     "must not be packed": pack_image,
 }
@@ -144,6 +145,27 @@ class CheckTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_validator_checks_measured_metadata(self):
+        faults = {
+            None: lambda: None,
+            "bad material name": lambda: setattr(bpy.data.materials["M_Crate"], "name", "Material"),
+            "bad texture name": lambda: setattr(bpy.data.images["T_Crate_BaseColor"], "name", "wood_BaseColor"),
+        }
+        metadata = {**nd_paths.load_metadata("nd.prop.shared.pipeline_test"), "export": "x/SM_Crate.fbx"}
+        for expected, break_it in faults.items():
+            with self.subTest(expected):
+                crate()
+                break_it()
+                report = nd_checks.check_collection(bpy.data.collections["SM_Crate"], "Crate", True, "module")
+                self.assertEqual(report.errors, [])
+                # Equal triangle counts are the crate's own fault, so give the second LOD fewer.
+                errors = nd_paths.metadata_errors({**metadata, **report.measured, "triangles": [12, 6]})
+                self.assertEqual([e.split(" '")[0] for e in errors], [expected] if expected else [])
+
+    def test_broken_validator_stops_the_export(self):
+        with mock.patch.object(nd_paths, "VALIDATOR", Path("missing.py")), self.assertRaises(RuntimeError):
+            nd_paths.metadata_errors({})
+
     def test_exporting_twice_gives_identical_files(self):
         # Separate processes, because Python seeds its hashes differently in each one.
         with tempfile.TemporaryDirectory() as folder:

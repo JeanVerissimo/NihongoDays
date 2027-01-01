@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Helpers for scripts that create assets."""
 import math
 

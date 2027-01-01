@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Write one asset collection to FBX, its materials and its measured metadata."""
 import datetime
 import hashlib
@@ -10,7 +12,7 @@ import bpy
 from io_scene_fbx import export_fbx_bin, fbx_utils
 
 import nd_checks
-from nd_paths import MATERIALS, ROOT, asset_name, metadata_path, validate, write_json
+from nd_paths import MATERIALS, ROOT, asset_name, metadata_errors, metadata_path, write_json
 
 FIXED_TIME = datetime.datetime(2000, 1, 1)
 
@@ -24,8 +26,7 @@ def export_asset(metadata: dict, update_materials: bool = False) -> list[str]:
     report = nd_checks.check_collection(target, name, metadata["interactive"], metadata["size_class"])
     updated = {**metadata, **report.measured}
     if not report.errors:
-        report.errors = (validate.check_fields(updated, validate.FIELDS["assets"]) or validate.check_asset(updated)
-                         + validate.check_provenance(updated, validate.register_items(ROOT)))
+        report.errors = metadata_errors(updated)
     descriptions = {} if report.errors else {m: describe_material(bpy.data.materials[m]) for m in updated["materials"]}
     if not update_materials:
         report.errors += [f"{m} differs from the shared material. Rename it, or use --update-materials"

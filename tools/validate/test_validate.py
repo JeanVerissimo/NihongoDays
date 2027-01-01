@@ -11,6 +11,25 @@ EXAMPLES = json.loads(Path(__file__).with_name("examples.json").read_text(encodi
 DESK, CLASSROOM, STUDENT = (EXAMPLES[key] for key in ("assets", "environments", "characters"))
 
 
+class LicenseTests(unittest.TestCase):
+    def test_mixed_licenses_are_rejected(self):
+        header = "# SPDX-License-Identifier: GPL-3.0-or-later\n"
+        cases = [
+            ("blender/a.py", header + "import bpy\n", None),
+            ("blender/a.py", "import bpy\n", "missing the GPL"),
+            ("blender/a.py", header + "    from validate import git\n", "must not import"),
+            ("validate/a.py", "import bpy\n", "belong in tools/blender"),
+        ]
+        for file, text, expected in cases:
+            with self.subTest(file=file, text=text), tempfile.TemporaryDirectory() as folder:
+                for name, content in (("validate/validate.py", ""), (file, text)):
+                    path = Path(folder, "tools", name)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(content, encoding="utf-8")
+                errors = "\n".join(validate.check_licenses(Path(folder)))
+                self.assertIn(expected, errors) if expected else self.assertEqual(errors, "")
+
+
 class MetadataTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

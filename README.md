@@ -19,7 +19,7 @@ A desktop 3D game for learning Japanese through everyday life at home and school
 
 ## Running the checks
 
-These steps are for the owner and for people who have written permission.
+Except for the GPL scripts in `tools/blender`, these steps are for the owner and for people who have written permission.
 
 You need Python 3.10 or later for the checks, Blender 5.2 for the asset tools and Unity 6000.6.0f1 for the Unity project. Exact versions are in [tool versions](docs/tool-versions.md).
 
@@ -35,6 +35,8 @@ Open `unity/AssetLab` from Unity Hub. The [asset pipeline](docs/asset-pipeline.m
 **Copyright (c) 2027 Jean Verissimo. All Rights Reserved.**
 
 This repository is public for viewing only. You may not use, copy, modify or distribute the code, documents or assets without the owner's explicit written permission. See the [license](LICENSE).
+
+**One exception:** the Blender scripts in [tools/blender](tools/blender) are under the [GNU GPL, version 3 or later](tools/blender/LICENSE), because they use Blender's Python interface. The exception covers only the files in that folder, not the assets made with them.
 
 Third-party items, including Unity packages and Unity template files, keep their own licenses.
 

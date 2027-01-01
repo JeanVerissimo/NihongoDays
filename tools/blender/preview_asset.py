@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Render an asset from the front, side and a three-quarter view into renders/.
 
 blender --background --python-exit-code 1 --python tools/blender/preview_asset.py -- <id> [<id> ...]

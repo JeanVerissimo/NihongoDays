@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Check and export assets.
 
 blender --background --python-exit-code 1 --python tools/blender/export_asset.py -- <id> [<id> ...] [--update-materials]

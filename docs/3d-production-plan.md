@@ -131,7 +131,7 @@ IDs never change or get reused, even if a file is renamed.
 | Visible environment, without characters | 300k triangles, 300 draw calls in the environment report, 512 MB textures |
 | Small / medium / large prop | 500 / 2,500 / 8,000 triangles |
 | Architecture module | 1,000 triangles |
-| Character LOD0 | 40k triangles, 8 materials, 2K textures maximum |
+| Character LOD0 | 40k triangles, 8 materials, 2K textures maximum. Background students: 18k triangles |
 | LODs | Props above 2,000 triangles that are seen from a distance |
 
 ## 5. Visual Direction
@@ -459,6 +459,6 @@ For every gate the agent gives you files to open, steps, expected result and kno
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
-10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test, finished model → **G7b**
+10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b**
 11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**
 12. [ ] Phase 10 validation, license audit, LTS trial → **G9**

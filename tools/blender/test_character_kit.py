@@ -17,7 +17,7 @@ import character_hair as hair  # noqa: E402
 from nd_paths import ROOT  # noqa: E402
 
 RECIPES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "metadata/characters/recipes").glob("*.json"))}
-LIMITS = {"main": (40000, 8), "background": (18000, 4)}  # The background limit is proposed.
+LIMITS = {"main": (40000, 8), "background": (18000, 4)}
 EXPRESSIONS = set(json.loads((ROOT / "tools/validate/standards.json").read_text(encoding="utf-8"))["expressions"])
 
 

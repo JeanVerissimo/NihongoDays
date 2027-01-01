@@ -1,6 +1,6 @@
 # Character Kit Plan
 
-**Status: approved by the project owner on 2027-01-01.** The kit test comes first. The limits for background students stay provisional until the test.
+**Status: approved by the project owner on 2027-01-01.** The kit test was approved on the same day, with a limit of 18,000 triangles for background students.
 
 Characters will work like the props: shared parts, one small file per character, and scripts that build and check the result. In this document, "you" means the project owner.
 
@@ -55,19 +55,19 @@ One command reads the recipe, builds the VRM, checks it and takes the review pic
 | Who | Haruka, Ren, Teacher | About 5 to 10 classmates |
 | Face and hair | Own design | Combined from the kit |
 | Approval | Design sheet, then finished model | One line-up picture for the whole group |
-| Triangles | 40,000 (approved) | 15,000 (proposed) |
+| Triangles | 40,000 (approved) | 18,000 (approved after the kit test) |
 | Materials | 8 (approved) | 4 (proposed) |
 | Largest texture | 2048 px (approved) | 1024 px (proposed) |
 | Hair and skirt movement | Full | Short and simple, or none |
 | Expressions | All 14 | All 14 |
 
-The background values are estimates. The test below measures them, and they enter the standards only after you approve the result.
+The smaller textures are not built yet, so the texture limit for background students is still an estimate.
 
-Worst case for one classroom: 3 main characters and 10 background students are 270,000 triangles, on top of a room of up to 300,000. That speed is measured before the group is built.
+Worst case for one classroom: 3 main characters and 10 background students are 300,000 triangles, on top of a room of up to 300,000. That speed is measured before the group is built.
 
 ## Test first
 
-**Done on 2027-01-01 with the owner's plain girl base and five Mixamo animations, waiting for the owner's decision.** See the [test review](reviews/character-kit-test.md).
+**Done on 2027-01-01 with the owner's plain girl base and five Mixamo animations, approved by the owner on the same day.** Haruka comes next. See the [test review](reviews/character-kit-test.md).
 
 The test answers one question: **can the kit make two girls who look good and clearly different?** It uses one plain base and no final character.
 

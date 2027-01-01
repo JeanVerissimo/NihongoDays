@@ -1,6 +1,6 @@
 # Review: Character Kit Test
 
-**Status: waiting for the owner's decision.** Built on 2027-01-01, following the [test in the kit plan](../character-kit-plan.md#test-first).
+**Status: approved by the project owner on 2027-01-01.** Built on the same day, following the [test in the kit plan](../character-kit-plan.md#test-first).
 
 **Question:** can the kit make two girls who look good and clearly different?
 
@@ -20,12 +20,12 @@ Both girls are built on the plain girl base that the owner made in VRoid Studio,
 
 | | Girl A, main | Girl B, background |
 |---|---|---|
-| Triangles | 33,020 of 40,000 | 17,456 (proposed limit was 15,000) |
+| Triangles | 33,020 of 40,000 | 17,456 of 18,000 |
 | Materials | 4 of 8 | 4 of 4 |
 | Largest texture | 2048 px | 2048 px (proposed limit was 1024) |
 | Height | 158 cm | 165 cm |
 
-The face alone needs 8,280 triangles, because it carries all expressions. **Proposal: raise the background limit to 18,000 triangles.**
+The face alone needs 8,280 triangles, because it carries all expressions. The owner therefore raised the background limit from the proposed 15,000 to 18,000 triangles.
 
 ## What was not tested
 

@@ -163,3 +163,20 @@ Recorded 2027-01-01 in the same way, with all works and tools and no characters.
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 While turning, the Club Room has the most draw calls of the seven rooms so far, just ahead of the Kitchen. Both have many small things. The frame time is still about the same as in the Classroom.
+
+## Courtyard
+
+Recorded 2027-01-01 in the same way, with all plants and bicycles and no characters. Each value is the median of 4 runs. None of the 8 runs crashed.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.23 ms | 1.20 ms |
+| CPU frame, 95th percentile | 1.61 ms | 1.58 ms |
+| GPU frame, median | 1.19 ms | 1.18 ms |
+| GPU frame, 95th percentile | 1.59 ms | 1.56 ms |
+| Draw calls, highest | 391 | 396 |
+| Triangles, highest | 783,723 | 783,723 |
+| Memory used | 290 MB | 289 MB |
+| Time from start to the loaded place | 2.1 s | 2.1 s |
+
+The triangles include the shadow passes, which draw the trees and hedges several times. That is why the number is far above the 221,148 triangles of the place itself. The frame time stays well below the provisional 6 ms, so the trees do not need a simpler version for a distance on this computer. Check this again when a GTX 1660 is available.

@@ -321,10 +321,10 @@ def bake_tile(source: bpy.types.Material, name: str, size_px: int, size_m: float
 
 
 def save_source(metadata: dict) -> None:
-    """Save the .blend, unless the owner has locked the item."""
-    if metadata["locked"]:
-        raise SystemExit(f"{metadata['id']} is locked. Generated files may not replace it")
+    """Save the .blend. The file of a locked item is never replaced, but a missing one can be rebuilt."""
     path = ROOT / metadata["source"]
+    if metadata["locked"] and path.exists():
+        raise SystemExit(f"{metadata['id']} is locked. Generated files may not replace it")
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)

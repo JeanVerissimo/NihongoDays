@@ -70,3 +70,28 @@ Recorded 2027-01-01 in the same way, with 30 desks and chairs and no characters.
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 The Classroom has more than three times as many triangles as the Home Bedroom, but takes almost the same time per frame.
+
+## Corridor
+
+Recorded 2027-01-01 in the same way, with no characters. Each value is the middle one of 17 runs for the view from the stairs and of 7 runs for turning. The medians differed by 0.06 ms or less between runs.
+
+| Measure | View from the stairs | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.00 ms | 1.13 ms |
+| CPU frame, 95th percentile | 1.39 ms | 1.50 ms |
+| GPU frame, median | 0.96 ms | 1.10 ms |
+| GPU frame, 95th percentile | 1.36 ms | 1.47 ms |
+| Draw calls, highest | 404 | 449 |
+| Triangles, highest | 166,811 | 170,091 |
+| Memory used | 286 MB | 289 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+### Crash while measuring
+
+The first 6 runs of this build crashed twice, about 4 seconds after the start. The next 32 runs of the same build did not crash, including 8 with half of the processor cores busy. The cause is not proven, and the crash could not be repeated on purpose.
+
+- Both crashes happened at the same place inside Unity 6000.6.0f1, in `ShaderVariantMonitor::FrameFinished`. No project code is in the stack trace.
+- The Home Bedroom and Classroom builds had no crash in 18 runs.
+- Unity 6000.7.0f1 lists a fix for a rare player crash in shader variant analytics ([UUM-160719](https://unityreleases.com/issues/UUM-160719)). This may be the same fault, but Unity describes it when quitting or pausing, and these crashes happened while the room was running. The notes of 6000.6.1f1 to 6000.6.3f1 do not list the fix.
+
+If a later build crashes, compare its stack trace with this one. Test the Unity version again before the first public build.

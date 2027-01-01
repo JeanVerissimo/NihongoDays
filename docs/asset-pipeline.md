@@ -81,4 +81,4 @@ The front of an asset faces -Y in Blender and +Z in Unity. A Blender position `(
 
 ## Locked files
 
-Set `locked: true` in the metadata after editing a generated `.blend` by hand. Build scripts that save with `save_source` then refuse to replace it.
+Set `locked: true` in the metadata after editing a generated `.blend` by hand. Build scripts that save with `save_source` then refuse to replace it. If the file does not exist, as in a fresh clone, they do build it. That gives the scripted version, so changes made by hand must come from your own copy.

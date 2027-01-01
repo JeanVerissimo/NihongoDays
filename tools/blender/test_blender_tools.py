@@ -180,8 +180,20 @@ class ExportTests(unittest.TestCase):
 
     def test_locked_source_is_never_overwritten(self):
         crate()
-        with self.assertRaisesRegex(SystemExit, "locked"):
-            build.save_source({"id": "x", "locked": True, "source": "should/not/exist.blend"})
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, "locked.blend")
+            source.write_bytes(b"approved")
+            with self.assertRaisesRegex(SystemExit, "locked"):
+                build.save_source({"id": "x", "locked": True, "source": str(source)})
+            self.assertEqual(source.read_bytes(), b"approved")
+
+    def test_missing_locked_source_can_be_rebuilt(self):
+        crate()
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, "new", "locked.blend")
+            build.save_source({"id": "x", "locked": True, "source": str(source)})
+            self.assertTrue(source.is_file())
+            build.new_file()
 
     def test_changed_shared_material_is_detected(self):
         crate()

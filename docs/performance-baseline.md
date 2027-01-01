@@ -180,3 +180,33 @@ Recorded 2027-01-01 in the same way, with all plants and bicycles and no charact
 | Time from start to the loaded place | 2.1 s | 2.1 s |
 
 The triangles include the shadow passes, which draw the trees and hedges several times. That is why the number is far above the 221,148 triangles of the place itself. The frame time stays well below the provisional 6 ms, so the trees do not need a simpler version for a distance on this computer. Check this again when a GTX 1660 is available.
+
+## Classroom with students
+
+Recorded 2027-01-01 in the same way, in the finished Classroom. Main characters stand at the blackboard and background students sit at the desks. All play an animation, and hair and skirts move. Three copies of Haruka stand in for the main characters, and five different models for the students. Each value is the median of 4 runs. None of the 24 runs crashed.
+
+Entrance view, where nearly everyone is visible:
+
+| Measure | Empty room | 1 main + 6 students | 3 main + 10 students |
+|---|---|---|---|
+| CPU frame, median | 1.08 ms | 1.66 ms | 2.06 ms |
+| CPU frame, 95th percentile | 1.36 ms | 2.07 ms | 2.52 ms |
+| GPU frame, median | 1.06 ms | 1.52 ms | 1.94 ms |
+| GPU frame, 95th percentile | 1.34 ms | 1.88 ms | 2.43 ms |
+| Draw calls, highest | 337 | 459 | 587 |
+| Triangles, highest | 306,091 | 827,573 | 1,457,929 |
+
+Turning once around:
+
+| Measure | Empty room | 1 main + 6 students | 3 main + 10 students |
+|---|---|---|---|
+| CPU frame, median | 1.17 ms | 1.46 ms | 1.66 ms |
+| CPU frame, 95th percentile | 1.49 ms | 2.05 ms | 2.35 ms |
+| GPU frame, median | 1.14 ms | 1.35 ms | 1.51 ms |
+| GPU frame, 95th percentile | 1.48 ms | 1.80 ms | 2.23 ms |
+| Draw calls, highest | 350 | 469 | 596 |
+| Triangles, highest | 306,831 | 877,867 | 1,498,451 |
+
+The planned class adds about 0.5 ms and the worst case about 0.9 ms of GPU time to the entrance view. Both stay well below the provisional 6 ms. Triangles include the shadow passes.
+
+Memory was 483 to 508 MB in all cases. It cannot be compared between the columns, because the whole class is loaded first and the extra characters are then removed. This computer has an RTX 5060, so the result for the minimum computer with a GTX 1660 is still unknown.

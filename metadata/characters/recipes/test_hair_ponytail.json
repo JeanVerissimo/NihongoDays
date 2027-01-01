@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.test_hair_ponytail",
+  "level": "background",
+  "body": "student_girl",
+  "height_m": 1.66,
+  "face": "calm",
+  "eyes": "violet",
+  "hair": ["bangs_soft", "ponytail_low"],
+  "hair_color": "ash_blonde",
+  "outfit": "uniform_girl",
+  "accessories": ["band_low"],
+  "animations": "calm"
+}

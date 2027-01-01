@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.test_hair_braids",
+  "level": "background",
+  "body": "student_girl",
+  "height_m": 1.55,
+  "face": "soft",
+  "eyes": "green",
+  "hair": ["bangs_layered", "braids"],
+  "hair_color": "dark_brown",
+  "outfit": "uniform_girl",
+  "accessories": ["bands_braid"],
+  "animations": "calm"
+}

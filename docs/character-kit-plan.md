@@ -58,7 +58,7 @@ One command reads the recipe, builds the VRM, checks it and takes the review pic
 
 | | Main characters | Background students |
 |---|---|---|
-| Who | Haruka, Ren, Teacher | About 5 to 10 classmates |
+| Who | Haruka, Ren, Teacher | 6 classmates, decided by the owner on 2027-01-01 |
 | Face and hair | Own design | Combined from the kit |
 | Approval | Design sheet, then finished model | One line-up picture for the whole group |
 | Triangles | 40,000 (approved) | 18,000 (approved after the kit test) |
@@ -69,7 +69,7 @@ One command reads the recipe, builds the VRM, checks it and takes the review pic
 
 The first background student reaches all of these limits. The owner approved them in the [review](reviews/background-student-01.md).
 
-Worst case for one classroom: 3 main characters and 10 background students are 300,000 triangles, on top of a room of up to 300,000. That speed is measured before the group is built.
+Worst case for one classroom: 3 main characters and 10 background students are 300,000 triangles, on top of a room of up to 300,000. Measured on 2027-01-01: 1.94 ms of GPU time at most on the development computer, see the [performance baseline](performance-baseline.md#classroom-with-students).
 
 ## Test first
 
@@ -98,7 +98,7 @@ The test answers one question: **can the kit make two girls who look good and cl
 
 ## Order of work
 
-**Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only.
+**Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only. It starts with more [kit parts](reviews/kit-parts-and-class-speed.md).
 
 | Step | Result | Your approval |
 |---|---|---|
@@ -145,6 +145,5 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 |---|---|
 | **VRoid terms on character tools.** The owner supplied the full [guidelines](https://vroid.com/en/studio/guidelines) on 2027-01-01. Commercial use, editing in other software and use in games are allowed for preset items without special clauses, and nothing in them limits how many characters one base may have. But an application that outputs 3D models made of combined or changed VRoid meshes needs a license from pixiv, unless only its author uses it. So the game must never contain a character creator based on these meshes, and the owner decided to keep the character scripts local, because others could run them with their own VRoid files. Versions from before this decision remain in the public Git history | Decided on 2027-01-01 |
 | The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
-| Number of background students | Before step 8 |
 
-Answered: the Teacher is a woman of about 29.
+Answered: the Teacher is a woman of about 29. The group has 6 background students, counting the first one.

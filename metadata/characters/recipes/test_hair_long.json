@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.test_hair_long",
+  "level": "background",
+  "body": "student_girl",
+  "height_m": 1.6,
+  "face": "standard",
+  "eyes": "brown",
+  "hair": ["bangs_side", "long_straight"],
+  "hair_color": "black",
+  "outfit": "uniform_girl",
+  "accessories": [],
+  "animations": "calm"
+}

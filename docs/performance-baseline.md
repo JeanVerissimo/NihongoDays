@@ -112,3 +112,20 @@ Recorded 2027-01-01 in the same way, with breakfast on the table and no characte
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 The Kitchen has the most draw calls of the four rooms so far, because it has many small things with several materials. The frame time is still the same as in the other rooms.
+
+## Library
+
+Recorded 2027-01-01 in the same way, with full shelves and no characters. Each value is the median of 4 runs. None of the 8 runs crashed.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.39 ms | 1.26 ms |
+| CPU frame, 95th percentile | 2.01 ms | 1.85 ms |
+| GPU frame, median | 1.33 ms | 1.23 ms |
+| GPU frame, 95th percentile | 2.00 ms | 1.83 ms |
+| Draw calls, highest | 337 | 341 |
+| Triangles, highest | 440,639 | 453,855 |
+| Memory used | 282 MB | 285 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+The Library has the most triangles of the five rooms so far and is the slowest, but it stays far below the provisional budget of 6 ms. The entrance view costs more than turning, because it shows most of the shelves at once.

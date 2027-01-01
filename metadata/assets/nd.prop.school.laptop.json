@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.laptop",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.31,
+    0.2659,
+    0.2144
+  ],
+  "triangles": [
+    828
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Library"
+  ],
+  "textures": [
+    "T_PrintLibrary_BaseColor"
+  ],
+  "colliders": [
+    "COL_Laptop_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/laptop.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_Laptop.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

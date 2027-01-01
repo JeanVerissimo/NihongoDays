@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.plant_pot",
+  "version": 1,
+  "category": "decoration",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.8321,
+    0.8966,
+    1.0733
+  ],
+  "triangles": [
+    2312
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Leaf_Green"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_PlantPot_box_01",
+    "COL_PlantPot_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/plant_pot.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_PlantPot.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.shelf_wall",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    1.8,
+    0.3,
+    2.1
+  ],
+  "triangles": [
+    2160
+  ],
+  "materials": [
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_ShelfWall_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/shelf_wall.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ShelfWall.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

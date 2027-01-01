@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.books_literature_a",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.7335,
+    0.1509,
+    1.9069
+  ],
+  "triangles": [
+    2952
+  ],
+  "materials": [
+    "M_Print_Books"
+  ],
+  "textures": [
+    "T_PrintBooks_BaseColor"
+  ],
+  "colliders": [
+    "COL_BooksLiteratureA_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/books_literature_a.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BooksLiteratureA.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

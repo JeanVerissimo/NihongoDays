@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.counter_library",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.84,
+    0.67,
+    0.92
+  ],
+  "triangles": [
+    2672
+  ],
+  "materials": [
+    "M_Wood_Light",
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor",
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_CounterLibrary_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/counter_library.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CounterLibrary.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

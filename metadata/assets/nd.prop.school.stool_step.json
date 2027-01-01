@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.stool_step",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.416,
+    0.4,
+    0.442
+  ],
+  "triangles": [
+    352
+  ],
+  "materials": [
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_StoolStep_box_01",
+    "COL_StoolStep_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/stool_step.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_StoolStep.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.book_open",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.296,
+    0.19,
+    0.0136
+  ],
+  "triangles": [
+    68
+  ],
+  "materials": [
+    "M_Print_Library"
+  ],
+  "textures": [
+    "T_PrintLibrary_BaseColor"
+  ],
+  "colliders": [
+    "COL_BookOpen_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/book_open.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BookOpen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

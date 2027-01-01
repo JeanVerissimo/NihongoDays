@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.sign_science",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.409,
+    0.09,
+    0.172
+  ],
+  "triangles": [
+    200
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Print_Library"
+  ],
+  "textures": [
+    "T_PrintLibrary_BaseColor"
+  ],
+  "colliders": [
+    "COL_SignScience_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sign_science.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SignScience.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

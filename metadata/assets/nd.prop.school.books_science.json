@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.books_science",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.748,
+    0.4999,
+    1.0169
+  ],
+  "triangles": [
+    3448
+  ],
+  "materials": [
+    "M_Print_Books"
+  ],
+  "textures": [
+    "T_PrintBooks_BaseColor"
+  ],
+  "colliders": [
+    "COL_BooksScience_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/books_science.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BooksScience.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

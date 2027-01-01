@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.school.table_reading",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.8,
+    0.9,
+    0.7
+  ],
+  "triangles": [
+    896
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_TableReading_box_01",
+    "COL_TableReading_box_02",
+    "COL_TableReading_box_03"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/table_reading.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_TableReading.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

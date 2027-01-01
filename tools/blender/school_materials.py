@@ -66,6 +66,7 @@ shared.MATERIALS.update({
     "M_Wood_Pale": dict(maps=["T_WoodPale_BaseColor"], roughness=0.70),
     "M_Blackboard_Green": dict(maps=["T_Blackboard_BaseColor"], roughness=0.85),
     "M_Tile_Pale": dict(maps=["T_TileSchool_BaseColor"], roughness=0.35),
+    "M_Leaf_Green": dict(color=(0.13, 0.30, 0.12), roughness=0.55),
     "M_Paint_Red": dict(color=(0.47, 0.030, 0.028), roughness=0.40),
     "M_Print_School": dict(maps=["T_PrintSchool_BaseColor"], roughness=0.80),
     "M_Chalk_White": dict(color=(0.80, 0.82, 0.76), roughness=0.95),

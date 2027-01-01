@@ -20,6 +20,7 @@ blender --background --python-exit-code 1 --python tools/blender/test_blender_to
 blender --background --python-exit-code 1 --python tools/blender/test_home_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_school_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_kitchen_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_library_kit.py
 python tools/validate/validate.py
 ```
 
@@ -64,6 +65,15 @@ The wood paneling lies in the same plane as the plaster. Unity bakes light only 
 The Corridor added a 0.45 m wall, floor and ceiling modules that are 0.90 m deep, a swing door to the stairs, a tiled sink, a fire extinguisher, two class signs and its own notices.
 
 `build_school_view.py` builds the scenery outside the windows. Its materials shine with their own color, so the light in the room does not change them. It stays below the path of the sun, and a test checks this.
+
+### Library
+
+`library_print.py` paints two textures, and `build_library_kit.py` builds the shelves, books, furniture, signs and notices. `test_library_kit.py` checks that the books fit their shelves, that the printed words agree with each other, and that nothing in the room overlaps.
+
+- `T_PrintBooks_BaseColor` has one strip of spines for each subject. To change a title, edit `SUBJECTS`, then paint, build and export again. The book models take their sizes from the same list, so they always match.
+- All books of a shelf are one mesh with one material, so a full shelf costs one draw call for its books. The sides that nobody can see are left out, which is why the exporter reports open edges.
+- Books use the same position as their shelf. Signs stand on top of a shelf and can be read from both sides.
+- The numbers on the signs and spines follow the order that Japanese libraries use: 2 history, 4 science, 8 language and 9 literature.
 
 ## What the exporter does
 

@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.display_books",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.84,
+    0.36,
+    1.18
+  ],
+  "triangles": [
+    1164
+  ],
+  "materials": [
+    "M_Print_Library",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintLibrary_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_DisplayBooks_box_01",
+    "COL_DisplayBooks_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/display_books.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_DisplayBooks.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

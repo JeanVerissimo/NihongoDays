@@ -98,7 +98,7 @@ The test answers one question: **can the kit make two girls who look good and cl
 
 ## Order of work
 
-**Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only. It starts with more [kit parts](reviews/kit-parts-and-class-speed.md).
+**Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only. It started with more [kit parts](reviews/kit-parts-and-class-speed.md), and the [six classmates](reviews/G8-classmates.md) are built.
 
 | Step | Result | Your approval |
 |---|---|---|

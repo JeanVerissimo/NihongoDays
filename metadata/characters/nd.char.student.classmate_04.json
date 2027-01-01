@@ -1,0 +1,43 @@
+{
+  "id": "nd.char.student.classmate_04",
+  "version": 1,
+  "height_m": 1.5,
+  "triangles": 17948,
+  "materials": [
+    "M_Char_FaceDetail",
+    "M_Char_Hair",
+    "M_Char_Outfit",
+    "M_Char_Skin"
+  ],
+  "max_texture_px": 1024,
+  "expressions": [
+    "neutral",
+    "happy",
+    "angry",
+    "sad",
+    "relaxed",
+    "surprised",
+    "aa",
+    "ih",
+    "ou",
+    "ee",
+    "oh",
+    "blink",
+    "blinkLeft",
+    "blinkRight"
+  ],
+  "dependencies": [],
+  "vroid_source": "art/characters/bases/girl/girl_base.vroid",
+  "source": "art/characters/student/classmate_04/classmate_04.blend",
+  "export": "unity/AssetLab/Assets/Art/Characters/Classmate04/classmate_04.vrm",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "VRoid Studio presets"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

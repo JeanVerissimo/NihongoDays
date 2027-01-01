@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.classmate_06",
+  "level": "background",
+  "body": "student_girl",
+  "height_m": 1.57,
+  "face": "standard",
+  "eyes": "green",
+  "hair": ["bangs_layered", "ponytail_low"],
+  "hair_color": "black",
+  "outfit": "uniform_girl",
+  "accessories": ["band_low", "glasses"],
+  "animations": "calm"
+}

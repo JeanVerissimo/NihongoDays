@@ -48,6 +48,8 @@ The text uses the open font Zen Maru Gothic. Font files stay local, so a new clo
 
 The wood paneling lies in the same plane as the plaster. Unity bakes light only on the surface in the plane of the pivot, so raised paneling would look flat.
 
+`build_school_furniture.py` builds the desks, chair, blackboard, lockers and notice board. The blackboard and the notice board hang on a wall: their back is at y = 0 and their pivot is in the middle. The student desk and chair use only two materials, because a classroom has 30 of each.
+
 ## What the exporter does
 
 - Measures size, triangles, materials, textures and colliders, and writes them to the metadata file.

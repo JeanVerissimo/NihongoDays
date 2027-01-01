@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.chair_student",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.38,
+    0.4203,
+    0.7669
+  ],
+  "triangles": [
+    1212
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_ChairStudent_box_01",
+    "COL_ChairStudent_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/chair_student.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ChairStudent.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.lockers_open",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.816,
+    0.408,
+    0.9
+  ],
+  "triangles": [
+    1620
+  ],
+  "materials": [
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_LockersOpen_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/lockers_open.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_LockersOpen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

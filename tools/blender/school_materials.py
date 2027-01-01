@@ -15,6 +15,7 @@ import numpy as np  # noqa: E402
 import home_materials as shared  # noqa: E402
 
 PALE = (0.83, 0.74, 0.62)
+BLACKBOARD_SCALE = 1 / 1.8
 CEILING_SCALE = 1 / 0.9  # Repeats per meter, to fit the 0.90 m grid. The paneling shares the scale of the wall paint.
 
 
@@ -41,10 +42,18 @@ def paint_ceiling(px=512):
     return shared.tint((0.950, 0.950, 0.935), shade)
 
 
+def paint_blackboard(px=1024):
+    """Dark green with the faint traces of wiped chalk."""
+    rng = np.random.default_rng(41)
+    wiped = shared.noise(rng, px, 90, 22) * 0.014 + shared.noise(rng, px, 30, 8) * 0.008
+    return shared.tint((0.225, 0.345, 0.300), wiped)
+
+
 TEXTURES = {"T_WallSchool_BaseColor": lambda: shared.paint_wall((0.940, 0.935, 0.910)),
             "T_PanelSchool_BaseColor": paint_panel,
             "T_FloorSchool_BaseColor": lambda: shared.paint_floor((0.77, 0.66, 0.53), rows=24),
             "T_CeilingSchool_BaseColor": paint_ceiling,
+            "T_Blackboard_BaseColor": paint_blackboard,
             "T_WoodPale_BaseColor": lambda: shared.paint_wood(PALE)}
 
 # Flat colors are linear RGB.
@@ -54,6 +63,7 @@ shared.MATERIALS.update({
     "M_Floor_School": dict(maps=["T_FloorSchool_BaseColor"], roughness=0.60),
     "M_Ceiling_School": dict(maps=["T_CeilingSchool_BaseColor"], roughness=0.95),
     "M_Wood_Pale": dict(maps=["T_WoodPale_BaseColor"], roughness=0.70),
+    "M_Blackboard_Green": dict(maps=["T_Blackboard_BaseColor"], roughness=0.85),
     "M_Trim_BlueGray": dict(color=(0.17, 0.23, 0.30), roughness=0.60),
     "M_Metal_Aluminum": dict(color=(0.58, 0.62, 0.66), metallic=0.3, roughness=0.50),
     # Not see-through: nobody has to draw what is behind it, and sorting problems cannot happen.

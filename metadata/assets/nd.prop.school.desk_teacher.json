@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.desk_teacher",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.03,
+    0.542,
+    0.9
+  ],
+  "triangles": [
+    1044
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_DeskTeacher_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/desk_teacher.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_DeskTeacher.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

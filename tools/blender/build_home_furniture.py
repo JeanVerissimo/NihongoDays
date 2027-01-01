@@ -17,11 +17,11 @@ import nd_build as build  # noqa: E402
 from home_parts import boards, build_all, colliders, finish, span, surface  # noqa: E402
 
 
-def wood(parts, target, bevel=0.005):
+def wood(parts, target, bevel=0.005, material="M_Wood_Light"):
     """Rounded boards. Thin panels get a smaller bevel, or it would eat them up."""
     thin = [p for p in parts if min(p[0]) < 3 * bevel]
     groups = [(p, b) for p, b in (([q for q in parts if q not in thin], bevel), (thin, 0.002)) if p]
-    return build.join([boards(p, target, "M_Wood_Light", b, 2) for p, b in groups], "Boards")
+    return build.join([boards(p, target, material, b, 2) for p, b in groups], "Boards")
 
 
 def mirrored(low, high):

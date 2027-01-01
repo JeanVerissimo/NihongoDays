@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import bpy  # noqa: E402
 
 import build_school_architecture as school  # noqa: E402
+import build_school_furniture as furniture  # noqa: E402
 import home_parts  # noqa: E402
 from nd_paths import load_metadata  # noqa: E402
 
@@ -20,8 +21,9 @@ WALLS = {"wall_panel_180": "WallPanel180", "wall_panel_door_180": "WallPanelDoor
 
 
 def build(short_id):
-    asset_id = school.PREFIX + short_id
-    home_parts.create(school.BUILDERS, asset_id, load_metadata(asset_id))
+    builders = {**school.BUILDERS, **furniture.BUILDERS}
+    asset_id = next(i for i in builders if i.endswith(f".{short_id}"))
+    home_parts.create(builders, asset_id, load_metadata(asset_id))
 
 
 def points(name):
@@ -96,6 +98,46 @@ class FitTests(unittest.TestCase):
             low, high = limits(f"SM_{name}_LOD0", 0)
             self.assertGreaterEqual(low, 0)
             self.assertLessEqual(high, school.WIDTH)
+
+    def test_furniture_stands_on_the_floor(self):
+        for short_id, name in (("desk_student", "DeskStudent"), ("chair_student", "ChairStudent"),
+                               ("desk_teacher", "DeskTeacher"), ("lockers_open", "LockersOpen")):
+            build(short_id)
+            self.assertAlmostEqual(limits(f"SM_{name}_LOD0", 2)[0], 0, 4, name)
+
+    def test_chair_goes_under_the_desk(self):
+        build("chair_student")
+        chair = points("SM_ChairStudent_LOD0")
+        width = max(p.x for p in chair) - min(p.x for p in chair)
+        seat = max(p.z for p in chair if p.y < 0.1)
+        build("desk_student")
+        desk = points("SM_DeskStudent_LOD0")
+        legs = [abs(p.x) for p in desk if p.z < 0.5]
+        tray = min(p.z for p in desk if abs(p.x) < 0.265 and p.z > 0.4)
+        self.assertLess(width / 2, min(x for x in legs if x > 0.1) - 0.05)
+        self.assertGreater(tray - seat, 0.12, "room for the legs")
+
+    def test_repeated_furniture_uses_two_materials(self):
+        """A classroom has 30 of each, and every material is one more draw call."""
+        for short_id, name in (("desk_student", "DeskStudent"), ("chair_student", "ChairStudent")):
+            build(short_id)
+            self.assertEqual(len(bpy.data.objects[f"SM_{name}_LOD0"].data.materials), 2)
+
+    def test_drawer_slides_between_the_sides(self):
+        build("desk_teacher")
+        name = "SM_DeskTeacher_Drawer_LOD0"
+        low, high = limits(name, 0)
+        self.assertLess(max(-low, high), 0.478)
+        self.assertLess(limits(name, 2)[1], 0.90 - 0.026)
+        self.assertGreater(limits(name, 2)[0], 0.730)
+
+    def test_wall_pieces_clear_the_trim(self):
+        build("lockers_open")
+        self.assertLessEqual(limits("SM_LockersOpen_LOD0", 2)[1], school.PANEL + 1e-5)
+        for short_id, name, height in (("blackboard", "Blackboard", 1.55), ("notice_board", "NoticeBoard", 1.65)):
+            build(short_id)
+            self.assertGreater(height + limits(f"SM_{name}_LOD0", 2)[0], school.PANEL + 0.01)
+            self.assertLessEqual(limits(f"SM_{name}_LOD0", 1)[1], 1e-5)
 
 
 if __name__ == "__main__":

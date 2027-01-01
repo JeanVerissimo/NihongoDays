@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.blackboard",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    3.6,
+    0.108,
+    1.2
+  ],
+  "triangles": [
+    276
+  ],
+  "materials": [
+    "M_Blackboard_Green",
+    "M_Metal_Aluminum"
+  ],
+  "textures": [
+    "T_Blackboard_BaseColor"
+  ],
+  "colliders": [
+    "COL_Blackboard_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/blackboard.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_Blackboard.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

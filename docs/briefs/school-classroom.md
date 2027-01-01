@@ -28,7 +28,7 @@ The home kit cannot supply the architecture because its walls are 2.4 m high and
 
 ## Budget
 
-The empty room already needs 96 of the 300 draw calls in the environment report. 30 desks and 30 chairs add 60 for each material they use, so each may have two materials at most.
+The empty room already needs 96 of the 300 draw calls in the environment report. 30 desks and 30 chairs add 60 for each material they use, so each may have two materials at most. With all the furniture it needs 228.
 
 ## Order of work
 

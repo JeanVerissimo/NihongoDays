@@ -5,7 +5,8 @@ namespace NihongoDays.Tooling.Editor
 {
     /// <summary>
     /// The light of one area, such as home or school. The direction of the sun comes from the layout.
-    /// Presets are in Assets/Settings/Lighting and are named after their area.
+    /// Presets are in Assets/Settings/Lighting and are named after their area. A place with its own
+    /// light, such as the courtyard, has a preset named after its area and its own name.
     /// </summary>
     [CreateAssetMenu(menuName = "Nihongo Days/Lighting Preset")]
     public sealed class LightingPreset : ScriptableObject
@@ -23,6 +24,12 @@ namespace NihongoDays.Tooling.Editor
         public float ambientWhileBaking = 1.9f;
         [Tooltip("Strength afterwards, for objects that have no baked light.")]
         public float ambientAfterBaking = 0.57f;
+
+        [Header("Open air")]
+        [Tooltip("Leaves out the invisible panels, because there is no ceiling that could reflect light.")]
+        public bool outdoor;
+        [Tooltip("Meters between light probes.")]
+        [Min(0.3f)] public float probeSpacing = 0.6f;
 
         [Header("Invisible baked panels")]
         public Color fillColor = new(0.97f, 0.98f, 1f);

@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.school.sign_flowers",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.5469,
+    0.042,
+    0.64
+  ],
+  "triangles": [
+    228
+  ],
+  "materials": [
+    "M_Print_Courtyard",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_SignFlowers_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sign_flowers.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SignFlowers.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

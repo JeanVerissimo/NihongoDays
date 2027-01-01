@@ -1,0 +1,42 @@
+{
+  "id": "nd.prop.school.board_outdoor",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    2.34,
+    0.38,
+    1.97
+  ],
+  "triangles": [
+    524
+  ],
+  "materials": [
+    "M_Paint_Green",
+    "M_Print_Courtyard",
+    "M_Trim_BlueGray",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_BoardOutdoor_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/board_outdoor.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BoardOutdoor.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic",
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

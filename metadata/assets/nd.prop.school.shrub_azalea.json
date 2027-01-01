@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.shrub_azalea",
+  "version": 1,
+  "category": "vegetation",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.0544,
+    0.8157,
+    0.6125
+  ],
+  "triangles": [
+    1772
+  ],
+  "materials": [
+    "M_Leaves_Azalea"
+  ],
+  "textures": [
+    "T_Azalea_BaseColor"
+  ],
+  "colliders": [
+    "COL_ShrubAzalea_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/shrub_azalea.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ShrubAzalea.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

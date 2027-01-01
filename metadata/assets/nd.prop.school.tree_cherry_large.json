@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.tree_cherry_large",
+  "version": 1,
+  "category": "vegetation",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    6.8644,
+    6.5417,
+    6.445
+  ],
+  "triangles": [
+    7942
+  ],
+  "materials": [
+    "M_Bark",
+    "M_Blossom"
+  ],
+  "textures": [
+    "T_Bark_BaseColor",
+    "T_Blossom_BaseColor"
+  ],
+  "colliders": [
+    "COL_TreeCherryLarge_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/tree_cherry_large.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_TreeCherryLarge.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

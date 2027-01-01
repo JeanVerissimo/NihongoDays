@@ -1,0 +1,36 @@
+{
+  "id": "nd.arch.school.wall_parapet_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.27,
+    0.58
+  ],
+  "triangles": [
+    24
+  ],
+  "materials": [
+    "M_Facade",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_Facade_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallParapet180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_parapet_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallParapet180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

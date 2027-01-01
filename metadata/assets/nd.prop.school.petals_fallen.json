@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.petals_fallen",
+  "version": 1,
+  "category": "vegetation",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    3.0714,
+    3.0584,
+    0.0093
+  ],
+  "triangles": [
+    1680
+  ],
+  "materials": [
+    "M_Blossom"
+  ],
+  "textures": [
+    "T_Blossom_BaseColor"
+  ],
+  "colliders": [
+    "COL_PetalsFallen_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/petals_fallen.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_PetalsFallen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

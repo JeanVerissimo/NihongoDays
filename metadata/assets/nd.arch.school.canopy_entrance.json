@@ -1,0 +1,41 @@
+{
+  "id": "nd.arch.school.canopy_entrance",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    4.16,
+    1.73,
+    2.97
+  ],
+  "triangles": [
+    316
+  ],
+  "materials": [
+    "M_Print_Courtyard",
+    "M_Trim_BlueGray",
+    "M_Trim_White"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor"
+  ],
+  "colliders": [
+    "COL_CanopyEntrance_box_01",
+    "COL_CanopyEntrance_box_02",
+    "COL_CanopyEntrance_box_03"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/canopy_entrance.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CanopyEntrance.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

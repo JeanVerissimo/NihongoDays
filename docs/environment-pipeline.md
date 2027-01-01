@@ -62,7 +62,9 @@ Everything goes into the `Generated` folder next to the layout file. Git ignores
 
 Every anchor becomes an object with an `EnvironmentAnchor` component. It holds the type, the target and an ID that is unique in the project, such as `nd.env.home.pipeline_test/ANC_INT_Lamp_01`.
 
-The light comes from a preset named after the area, such as `Assets/Settings/Lighting/home.asset`. All rooms of an area share it.
+The light comes from a preset named after the area, such as `Assets/Settings/Lighting/home.asset`. All rooms of an area share it. A place can have its own preset, named after the area and the place, such as `school_courtyard.asset`.
+
+In the open air, switch on `outdoor` in the preset. The builder then leaves out the invisible light panels, which stand in for a ceiling and a floor. Set `probeSpacing` to about 2 m there, because light changes slowly outside and a large area would otherwise get thousands of probes.
 
 ## Characters in a room
 

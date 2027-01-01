@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.sign_welcome",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4802,
+    0.435,
+    1.7516
+  ],
+  "triangles": [
+    552
+  ],
+  "materials": [
+    "M_Print_Courtyard",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_SignWelcome_box_01",
+    "COL_SignWelcome_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sign_welcome.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SignWelcome.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

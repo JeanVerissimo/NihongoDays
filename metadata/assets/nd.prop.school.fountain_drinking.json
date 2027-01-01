@@ -1,0 +1,44 @@
+{
+  "id": "nd.prop.school.fountain_drinking",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.93,
+    0.572,
+    1.215
+  ],
+  "triangles": [
+    1076
+  ],
+  "materials": [
+    "M_Concrete",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Courtyard",
+    "M_Tile_Facade",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor",
+    "T_TileFacade_BaseColor"
+  ],
+  "colliders": [
+    "COL_FountainDrinking_box_01",
+    "COL_FountainDrinking_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/fountain_drinking.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_FountainDrinking.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

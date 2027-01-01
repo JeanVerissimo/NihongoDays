@@ -57,6 +57,9 @@ namespace NihongoDays.Tooling.Editor
         /// <summary>For example nd.env.home.bedroom has the area "home".</summary>
         public string Area => id.Split('.')[2];
 
+        /// <summary>For example nd.env.home.bedroom has the place "bedroom".</summary>
+        public string Place => id.Split('.')[3];
+
         public static EnvironmentLayout Load(string assetPath)
         {
             var layout = JsonUtility.FromJson<EnvironmentLayout>(File.ReadAllText(assetPath));

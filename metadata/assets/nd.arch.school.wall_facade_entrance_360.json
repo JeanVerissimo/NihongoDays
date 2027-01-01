@@ -1,0 +1,40 @@
+{
+  "id": "nd.arch.school.wall_facade_entrance_360",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    3.6,
+    0.235,
+    3.6
+  ],
+  "triangles": [
+    72
+  ],
+  "materials": [
+    "M_Facade",
+    "M_Tile_Facade",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_Facade_BaseColor",
+    "T_TileFacade_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallFacadeEntrance360_box_01",
+    "COL_WallFacadeEntrance360_box_02",
+    "COL_WallFacadeEntrance360_box_03"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_facade_entrance_360.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallFacadeEntrance360.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -23,6 +23,7 @@ blender --background --python-exit-code 1 --python tools/blender/test_kitchen_ki
 blender --background --python-exit-code 1 --python tools/blender/test_library_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_cafeteria_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_calligraphy_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_courtyard_kit.py
 python tools/validate/validate.py
 ```
 
@@ -94,6 +95,17 @@ The Corridor added a 0.45 m wall, floor and ceiling modules that are 0.90 m deep
 - The brush writing uses the open font Yuji Boku. A new clone needs `YujiBoku-Regular.ttf` in `art/fonts` before it can paint these textures. The source and license are in the [third-party register](../licenses/third-party-register.md).
 - Tatami mats and floor cushions have nearly flat colliders, so people walk onto them without a step.
 - Whoever writes sits toward -Y of a low desk. Paper, inkstone and brush are separate assets, so each can be used on its own.
+
+### Courtyard
+
+`courtyard_print.py` paints the ground, facade, plants, sky and signs. Three scripts build the models: `build_courtyard_architecture.py`, `build_courtyard_plants.py` and `build_courtyard_props.py`. `test_courtyard_kit.py` checks that the ground has no gaps, that nothing overlaps, and that the trees stay clear of the building and of people.
+
+- One floor of the facade is 3.60 m high, and the same modules are used for both floors. The windows are painted, so nothing has to be built behind them.
+- Names of facade, fence, ground and edge stones start with `wall_` or `floor_`, so Unity merges them. The whole building needs only a few draw calls.
+- A tree crown is a few lumps covered with small flat pieces. No see-through textures are needed, which keeps the trees cheap to draw.
+- Place plants with `baked=False`. They take light from the sun and from probes.
+- `view_town` is the sky and the neighborhood in all directions. Only its inner side is drawn, so it throws no shadow. Its pivot is in the middle of the courtyard.
+- The clock has hands on both sides. The ones on the back need the opposite angles.
 
 ## What the exporter does
 

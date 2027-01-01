@@ -1,0 +1,45 @@
+{
+  "id": "nd.arch.school.view_town",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    219.866,
+    219.866,
+    113.8389
+  ],
+  "triangles": [
+    4584
+  ],
+  "materials": [
+    "M_View_Blossom",
+    "M_View_Clouds",
+    "M_View_Ground",
+    "M_View_Hills",
+    "M_View_House",
+    "M_View_HouseShade",
+    "M_View_Road",
+    "M_View_Roof",
+    "M_View_Sky",
+    "M_View_TreesFar",
+    "M_View_TreesNear"
+  ],
+  "textures": [
+    "T_SkyDay_Emission"
+  ],
+  "colliders": [
+    "COL_ViewTown_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/view_town.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ViewTown.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

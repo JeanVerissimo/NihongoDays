@@ -190,7 +190,7 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 | 4 | Library | 9 × 10.8 m | Tests dense shelves |
 | 5 | Club Room | 5.4 × 7.2 m | Mostly reuse. Calligraphy club, chosen on 2027-01-01 |
 | 6 | Cafeteria | 10.8 × 14.4 m | Largest interior, adds food |
-| 7 | Courtyard | 20 × 25 m | Only exterior: vegetation, sky, realtime sun |
+| 7 | Courtyard | 19.8 × 25.2 m | Only exterior: vegetation, sky, realtime sun. Spring, with cherry trees in bloom |
 
 ## 10. Character Pipeline
 

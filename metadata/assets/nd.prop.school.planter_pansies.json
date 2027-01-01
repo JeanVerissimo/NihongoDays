@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.school.planter_pansies",
+  "version": 1,
+  "category": "vegetation",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.6,
+    0.6,
+    0.4965
+  ],
+  "triangles": [
+    1998
+  ],
+  "materials": [
+    "M_Concrete",
+    "M_Leaves_Hedge",
+    "M_Print_Courtyard",
+    "M_Soil"
+  ],
+  "textures": [
+    "T_LeavesHedge_BaseColor",
+    "T_PrintCourtyard_BaseColor"
+  ],
+  "colliders": [
+    "COL_PlanterPansies_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/planter_pansies.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_PlanterPansies.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

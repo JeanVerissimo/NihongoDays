@@ -18,7 +18,6 @@ namespace NihongoDays.Tooling.Editor
     {
         const string Root = "Assets/Art/Environments";
         const string PresetFolder = "Assets/Settings/Lighting";
-        const float ProbeSpacing = 0.6f;
 
         [MenuItem("Nihongo Days/Rebuild All Environments")]
         static void RebuildAll()
@@ -66,10 +65,12 @@ namespace NihongoDays.Tooling.Editor
             Debug.Log($"ND rebuilt {layout.id}");
         }
 
-        static LightingPreset LoadPreset(EnvironmentLayout layout)
+        /// <summary>The preset of this place if it has its own, or else the one of its area.</summary>
+        public static LightingPreset LoadPreset(EnvironmentLayout layout)
         {
             var path = $"{PresetFolder}/{layout.Area}.asset";
-            var preset = AssetDatabase.LoadAssetAtPath<LightingPreset>(path);
+            var own = AssetDatabase.LoadAssetAtPath<LightingPreset>($"{PresetFolder}/{layout.Area}_{layout.Place}.asset");
+            var preset = own != null ? own : AssetDatabase.LoadAssetAtPath<LightingPreset>(path);
             return preset != null ? preset : throw new InvalidOperationException($"{layout.id}: no lighting preset at {path}");
         }
 
@@ -154,7 +155,8 @@ namespace NihongoDays.Tooling.Editor
             return item;
         }
 
-        static Camera AddLightAndCamera(EnvironmentLayout layout, LightingPreset preset)
+        /// <summary>The sun, the invisible panels of a room and the light probes.</summary>
+        public static GameObject AddLight(EnvironmentLayout layout, LightingPreset preset)
         {
             var size = layout.Size;
             var lighting = new GameObject("Lighting");
@@ -168,11 +170,19 @@ namespace NihongoDays.Tooling.Editor
             sun.lightmapBakeType = LightmapBakeType.Mixed;
             sun.transform.rotation = Quaternion.LookRotation(EnvironmentLayout.Vector(layout.sun));
 
-            // The panels stand in for light that the ceiling and the floor would reflect.
-            AddPanel(lighting, "FillDown", preset.fillColor, preset.ceilingFill, size, size.y - 0.1f, Vector3.down, 0.4f);
-            AddPanel(lighting, "FillUp", preset.fillColor, preset.floorFill, size, 0.06f, Vector3.up, 0.3f);
-            Child(lighting, "Probes").gameObject.AddComponent<LightProbeGroup>().probePositions = ProbePositions(size);
+            if (!preset.outdoor)
+            {
+                // The panels stand in for light that the ceiling and the floor would reflect.
+                AddPanel(lighting, "FillDown", preset.fillColor, preset.ceilingFill, size, size.y - 0.1f, Vector3.down, 0.4f);
+                AddPanel(lighting, "FillUp", preset.fillColor, preset.floorFill, size, 0.06f, Vector3.up, 0.3f);
+            }
+            Child(lighting, "Probes").gameObject.AddComponent<LightProbeGroup>().probePositions = ProbePositions(size, preset.probeSpacing);
+            return lighting;
+        }
 
+        static Camera AddLightAndCamera(EnvironmentLayout layout, LightingPreset preset)
+        {
+            var lighting = AddLight(layout, preset);
             var volume = Child(lighting, "Post").gameObject.AddComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = preset.post;
@@ -213,21 +223,21 @@ namespace NihongoDays.Tooling.Editor
         }
 
         /// <summary>An even grid, without the points that would be inside furniture.</summary>
-        static Vector3[] ProbePositions(Vector3 size)
+        static Vector3[] ProbePositions(Vector3 size, float spacing)
         {
             Physics.SyncTransforms();
-            return (from x in Steps(size.x)
-                from y in Steps(size.y)
-                from z in Steps(size.z)
+            return (from x in Steps(size.x, spacing)
+                from y in Steps(size.y, spacing)
+                from z in Steps(size.z, spacing)
                 let point = new Vector3(-x, y, -z)
                 where !Physics.CheckSphere(point, 0.06f)
                 select point).ToArray();
         }
 
-        static IEnumerable<float> Steps(float length)
+        static IEnumerable<float> Steps(float length, float spacing)
         {
             const float margin = 0.15f;
-            var count = Mathf.Max(2, Mathf.CeilToInt((length - 2f * margin) / ProbeSpacing) + 1);
+            var count = Mathf.Max(2, Mathf.CeilToInt((length - 2f * margin) / spacing) + 1);
             return Enumerable.Range(0, count).Select(i => Mathf.Lerp(margin, length - margin, i / (count - 1f)));
         }
     }

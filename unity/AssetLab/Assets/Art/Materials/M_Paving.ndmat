@@ -1,0 +1,18 @@
+{
+  "baseColor": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "metallic": 0.0,
+  "smoothness": 0.1,
+  "emission": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "baseMap": "T_Paving_BaseColor",
+  "normalMap": "",
+  "maskMap": "",
+  "emissionMap": ""
+}

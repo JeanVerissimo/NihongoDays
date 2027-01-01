@@ -1,0 +1,18 @@
+{
+  "baseColor": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "metallic": 0.0,
+  "smoothness": 0.05,
+  "emission": [
+    0.085,
+    0.03,
+    0.045
+  ],
+  "baseMap": "T_Blossom_BaseColor",
+  "normalMap": "",
+  "maskMap": "",
+  "emissionMap": ""
+}

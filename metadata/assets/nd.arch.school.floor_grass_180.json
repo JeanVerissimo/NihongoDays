@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.school.floor_grass_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    1.8,
+    0.1
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Grass"
+  ],
+  "textures": [
+    "T_Grass_BaseColor"
+  ],
+  "colliders": [
+    "COL_FloorGrass180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/floor_grass_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_FloorGrass180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

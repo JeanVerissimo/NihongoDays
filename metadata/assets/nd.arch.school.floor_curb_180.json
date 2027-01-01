@@ -1,0 +1,33 @@
+{
+  "id": "nd.arch.school.floor_curb_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.12,
+    0.08
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Concrete"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_FloorCurb180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/floor_curb_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_FloorCurb180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

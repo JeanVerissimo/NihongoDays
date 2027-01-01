@@ -1,0 +1,33 @@
+{
+  "id": "nd.prop.school.rack_bicycle",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    2.3,
+    0.41,
+    0.3701
+  ],
+  "triangles": [
+    1336
+  ],
+  "materials": [
+    "M_Metal_Aluminum"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_RackBicycle_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/rack_bicycle.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_RackBicycle.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

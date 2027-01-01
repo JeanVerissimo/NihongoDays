@@ -183,6 +183,46 @@ namespace NihongoDays.Tooling.Tests
             }
         }
 
+        static EnvironmentLayout WithId(string id)
+        {
+            var layout = JsonUtility.FromJson<EnvironmentLayout>(File.ReadAllText(LayoutPath));
+            layout.id = id;
+            return layout;
+        }
+
+        [Test]
+        public void OnlyTheCourtyardHasItsOwnOutdoorLight()
+        {
+            Assert.That(EnvironmentBuilder.LoadPreset(WithId("nd.env.school.courtyard")).name, Is.EqualTo("school_courtyard"));
+            Assert.That(EnvironmentBuilder.LoadPreset(WithId("nd.env.school.courtyard")).outdoor, Is.True);
+            foreach (var (id, preset) in new[] { ("nd.env.school.classroom", "school"), ("nd.env.home.bedroom", "home") })
+            {
+                Assert.That(EnvironmentBuilder.LoadPreset(WithId(id)).name, Is.EqualTo(preset));
+                Assert.That(EnvironmentBuilder.LoadPreset(WithId(id)).outdoor, Is.False);
+            }
+        }
+
+        [TestCase("nd.env.home.bedroom", 2)]
+        [TestCase("nd.env.school.courtyard", 0)]
+        public void OnlyRoomsGetInvisiblePanels(string id, int panels)
+        {
+            var layout = WithId(id);
+            var preset = EnvironmentBuilder.LoadPreset(layout);
+            var lighting = EnvironmentBuilder.AddLight(layout, preset);
+            try
+            {
+                var lights = lighting.GetComponentsInChildren<Light>();
+                Assert.That(lights.Count(l => l.type == LightType.Rectangle), Is.EqualTo(panels));
+                Assert.That(lights.Single(l => l.type == LightType.Directional).lightmapBakeType, Is.EqualTo(LightmapBakeType.Mixed));
+                var heights = lighting.GetComponentInChildren<LightProbeGroup>().probePositions.Select(p => p.y).Distinct().OrderBy(y => y).ToArray();
+                Assert.That(heights[1] - heights[0], Is.LessThanOrEqualTo(preset.probeSpacing + 0.001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(lighting);
+            }
+        }
+
         [Test]
         public void MissingModelsStopTheBuildAndAreNamed()
         {

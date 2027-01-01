@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.bicycle_blue",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    0.574,
+    1.735,
+    0.9796
+  ],
+  "triangles": [
+    3552
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Courtyard",
+    "M_Seat_Brown",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_PrintCourtyard_BaseColor"
+  ],
+  "colliders": [
+    "COL_BicycleBlue_box_01",
+    "COL_BicycleBlue_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/bicycle_blue.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BicycleBlue.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

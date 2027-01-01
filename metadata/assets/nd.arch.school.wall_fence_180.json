@@ -1,0 +1,34 @@
+{
+  "id": "nd.arch.school.wall_fence_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.16,
+    1.84
+  ],
+  "triangles": [
+    216
+  ],
+  "materials": [
+    "M_Concrete",
+    "M_Paint_Green"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_WallFence180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_fence_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallFence180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

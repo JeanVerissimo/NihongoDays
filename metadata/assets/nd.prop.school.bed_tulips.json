@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.bed_tulips",
+  "version": 1,
+  "category": "vegetation",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.8,
+    0.9,
+    0.6285
+  ],
+  "triangles": [
+    3420
+  ],
+  "materials": [
+    "M_Leaves_Hedge",
+    "M_Paving",
+    "M_Print_Courtyard",
+    "M_Soil"
+  ],
+  "textures": [
+    "T_LeavesHedge_BaseColor",
+    "T_Paving_BaseColor",
+    "T_PrintCourtyard_BaseColor"
+  ],
+  "colliders": [
+    "COL_BedTulips_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/bed_tulips.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BedTulips.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

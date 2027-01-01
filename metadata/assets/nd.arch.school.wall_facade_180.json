@@ -1,0 +1,38 @@
+{
+  "id": "nd.arch.school.wall_facade_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.235,
+    3.6
+  ],
+  "triangles": [
+    32
+  ],
+  "materials": [
+    "M_Facade",
+    "M_Tile_Facade",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_Facade_BaseColor",
+    "T_TileFacade_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallFacade180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_facade_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallFacade180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

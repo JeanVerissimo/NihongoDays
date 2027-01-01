@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.clock_yard",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.67,
+    0.32,
+    3.335
+  ],
+  "triangles": [
+    1376
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Print_Home",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_ClockYard_box_01",
+    "COL_ClockYard_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/clock_yard.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ClockYard.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

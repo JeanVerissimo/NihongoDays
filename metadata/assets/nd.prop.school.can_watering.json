@@ -1,0 +1,34 @@
+{
+  "id": "nd.prop.school.can_watering",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4673,
+    0.22,
+    0.3148
+  ],
+  "triangles": [
+    628
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Paint_Green"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_CanWatering_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/can_watering.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CanWatering.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

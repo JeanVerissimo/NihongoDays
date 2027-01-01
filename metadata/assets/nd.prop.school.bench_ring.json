@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.school.bench_ring",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    2.3913,
+    2.0785,
+    0.42
+  ],
+  "triangles": [
+    2400
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_BenchRing_box_01",
+    "COL_BenchRing_box_02",
+    "COL_BenchRing_box_03",
+    "COL_BenchRing_box_04",
+    "COL_BenchRing_box_05",
+    "COL_BenchRing_box_06"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/bench_ring.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BenchRing.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

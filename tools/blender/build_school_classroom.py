@@ -83,6 +83,7 @@ def furniture() -> dict:
 
 
 def fittings() -> None:
+    env.place(ARCH + "view_outside", (0, DEPTH / 2, 0), 90)
     for k in range(5):
         env.place(SCHOOL + "curtain_classroom", (0, k * STEP, 0), 90)
     for x in (1.8, 5.4):

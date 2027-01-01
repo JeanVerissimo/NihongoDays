@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e440a2b13b47af14bb80b5181f43be1f, type: 3}
   m_Name: school
   m_EditorClassIdentifier: NihongoDays.Tooling.Editor::NihongoDays.Tooling.Editor.LightingPreset
-  sunColor: {r: 1, g: 0.98, b: 0.94, a: 1}
-  sunIntensity: 1.3
+  sunColor: {r: 1, g: 0.96, b: 0.88, a: 1}
+  sunIntensity: 1.8
   sunBounce: 1
   skyColor: {r: 0.86, g: 0.92, b: 1, a: 1}
   sideColor: {r: 0.94, g: 0.95, b: 0.96, a: 1}
@@ -23,7 +23,7 @@ MonoBehaviour:
   fillColor: {r: 0.93, g: 0.97, b: 1, a: 1}
   ceilingFill: 0.8
   floorFill: 0.8
-  characterExposure: 0.45
-  background: {r: 0.84, g: 0.92, b: 0.99, a: 1}
-  post: {fileID: 11400000, guid: 51fadee5167a50444bac11f847d3b823, type: 2}
+  characterExposure: 0.36
+  background: {r: 0.56, g: 0.78, b: 0.96, a: 1}
+  post: {fileID: 11400000, guid: b9fb1ec515e54e80917b5efadf50c743, type: 2}
   baking: {fileID: 4890085278179872738, guid: 8842414f2bc52c649b8fb862e5d4b044, type: 2}

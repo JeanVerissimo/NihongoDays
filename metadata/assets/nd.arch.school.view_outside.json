@@ -1,0 +1,37 @@
+{
+  "id": "nd.arch.school.view_outside",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    148.4431,
+    78.0,
+    20.8461
+  ],
+  "triangles": [
+    1659
+  ],
+  "materials": [
+    "M_View_Clouds",
+    "M_View_Ground",
+    "M_View_Hills",
+    "M_View_TreesFar",
+    "M_View_TreesNear"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_ViewOutside_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/view_outside.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ViewOutside.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

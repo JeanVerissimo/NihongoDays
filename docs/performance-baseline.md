@@ -53,3 +53,20 @@ Recorded 2027-01-01 with the same hardware and settings, an Intel Core i5-14400F
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 The GPU time is well below the provisional limit of 6 ms. Draw calls and triangles are higher than in the environment report because the build also counts shadows, the depth pass and screen effects.
+
+## Classroom
+
+Recorded 2027-01-01 in the same way, with 30 desks and chairs and no characters. Each value is the middle one of 3 runs.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.10 ms | 1.19 ms |
+| CPU frame, 95th percentile | 1.37 ms | 1.49 ms |
+| GPU frame, median | 1.07 ms | 1.16 ms |
+| GPU frame, 95th percentile | 1.35 ms | 1.46 ms |
+| Draw calls, highest | 337 | 350 |
+| Triangles, highest | 306,091 | 306,831 |
+| Memory used | 288 MB | 291 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+The Classroom has more than three times as many triangles as the Home Bedroom, but takes almost the same time per frame.

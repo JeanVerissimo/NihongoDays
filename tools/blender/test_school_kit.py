@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 import build_school_architecture as school  # noqa: E402
 import build_school_furniture as furniture  # noqa: E402
 import build_school_props as props  # noqa: E402
+import build_school_view as scenery  # noqa: E402
 import home_parts  # noqa: E402
 from nd_paths import load_metadata  # noqa: E402
 
@@ -22,7 +23,7 @@ WALLS = {"wall_panel_180": "WallPanel180", "wall_panel_door_180": "WallPanelDoor
 
 
 def build(short_id):
-    builders = {**school.BUILDERS, **furniture.BUILDERS, **props.BUILDERS}
+    builders = {**school.BUILDERS, **furniture.BUILDERS, **props.BUILDERS, **scenery.BUILDERS}
     asset_id = next(i for i in builders if i.endswith(f".{short_id}"))
     home_parts.create(builders, asset_id, load_metadata(asset_id))
 
@@ -177,6 +178,15 @@ class FitTests(unittest.TestCase):
             low, high = limits(f"SM_{name}_LOD0", 1)
             self.assertLess(high - low, 0.060)
             self.assertAlmostEqual(limits(f"SM_{name}_LOD0", 2)[0], 0, 5)
+
+
+    def test_view_outside_never_blocks_the_sun(self):
+        build("view_outside")
+        found = points("SM_ViewOutside_LOD0")
+        self.assertGreaterEqual(min(p.y for p in found), -1e-4, "it stays outside the room")
+        slope = 0.62 / 0.75  # How fast the sunlight rises away from the window wall
+        in_front = [p for p in found if abs(p.x) < 4.5 + p.y and p.y > 0.1]
+        self.assertTrue(all(p.z < school.WINDOW[2] + slope * p.y for p in in_front))
 
 
 if __name__ == "__main__":

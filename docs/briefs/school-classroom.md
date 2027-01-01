@@ -16,7 +16,7 @@
 
 | Group | New | Reused |
 |---|---|---|
-| Architecture | 3 walls, corner, floor, ceiling, door, 2 windows | Clear window glass |
+| Architecture | 3 walls, corner, floor, ceiling, door, 2 windows, view outside | Clear window glass |
 | Furniture | Student desk, student chair, teacher's desk, blackboard, lockers, notice board | None |
 | Props | Ceiling light, curtain, chalk and eraser, writing on the blackboard, notices | Clock, school bag, textbook, notebook, pencil, eraser, books |
 
@@ -28,7 +28,7 @@ The home kit cannot supply the architecture because its walls are 2.4 m high and
 
 ## Budget
 
-The empty room already needs 96 of the 300 draw calls in the environment report. 30 desks and 30 chairs add 60 for each material they use, so each may have two materials at most. With all the furniture it needs 228, and with the props 283.
+The empty room already needs 96 of the 300 draw calls in the environment report. 30 desks and 30 chairs add 60 for each material they use, so each may have two materials at most. With all the furniture it needs 228, with the props 283, and with the view outside 288.
 
 ## Order of work
 

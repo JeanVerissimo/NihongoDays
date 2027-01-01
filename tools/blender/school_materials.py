@@ -67,6 +67,12 @@ shared.MATERIALS.update({
     "M_Print_School": dict(maps=["T_PrintSchool_BaseColor"], roughness=0.80),
     "M_Chalk_White": dict(color=(0.80, 0.82, 0.76), roughness=0.95),
     "M_Light_Panel": dict(color=(0.90, 0.93, 0.95), emission=(0.55, 0.58, 0.60)),
+    # Painted scenery. It shines with its own color, so the light of the room does not change it.
+    "M_View_Ground": dict(color=(0, 0, 0), roughness=1, emission=(0.584, 0.462, 0.262)),
+    "M_View_Hills": dict(color=(0, 0, 0), roughness=1, emission=(0.212, 0.402, 0.539)),
+    "M_View_TreesFar": dict(color=(0, 0, 0), roughness=1, emission=(0.159, 0.366, 0.202)),
+    "M_View_TreesNear": dict(color=(0, 0, 0), roughness=1, emission=(0.072, 0.254, 0.102)),
+    "M_View_Clouds": dict(color=(0, 0, 0), roughness=1, emission=(1.3, 1.3, 1.3)),
     "M_Trim_BlueGray": dict(color=(0.17, 0.23, 0.30), roughness=0.60),
     "M_Metal_Aluminum": dict(color=(0.58, 0.62, 0.66), metallic=0.3, roughness=0.50),
     # Not see-through: nobody has to draw what is behind it, and sorting problems cannot happen.

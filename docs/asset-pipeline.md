@@ -52,6 +52,8 @@ The wood paneling lies in the same plane as the plaster. Unity bakes light only 
 
 `school_print.py` paints the printed texture, and `build_school_props.py` builds the ceiling light, curtains, notices, chalk, eraser and the writing on the blackboard. Curtains share the position of the window wall, notices that of the notice board, and the writing that of the blackboard. The writing is made of flat letter shapes, so another text needs no new texture.
 
+`build_school_view.py` builds the scenery outside the windows. Its materials shine with their own color, so the light in the room does not change them. It stays below the path of the sun, and a test checks this.
+
 ## What the exporter does
 
 - Measures size, triangles, materials, textures and colliders, and writes them to the metadata file.

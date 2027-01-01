@@ -454,7 +454,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 6. [x] Phase 4 home kit in batches → **G4** (2027-01-01), then Phase 5B
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
-9. [ ] School kit and Classroom → **G6**
+9. [x] School kit and Classroom → **G6** (2027-01-01)
 10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka → **G7a, G7b**
 11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren and Teacher → **G8**
 12. [ ] Phase 10 validation, license audit, LTS trial → **G9**

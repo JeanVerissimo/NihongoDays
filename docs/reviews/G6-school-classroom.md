@@ -58,7 +58,7 @@ The bedroom review asked to check the budgets again here. The Classroom is the r
 
 Approval also opens large-scale production: the Corridor, Kitchen and Library, and the first character.
 
-**Waiting for the owner**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none. All budgets stay as they are for the other rooms
+- **Decided by, and date:** project owner, 2027-01-01

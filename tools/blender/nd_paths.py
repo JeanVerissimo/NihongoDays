@@ -4,6 +4,7 @@
 import json
 import subprocess
 import sys
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,3 +59,9 @@ def asset_name(metadata: dict) -> str:
 def environment_name(metadata: dict) -> str:
     """The name of the folder that holds the layout."""
     return Path(metadata["export"]).parent.name
+
+
+def skip_without_art() -> None:
+    """For setUpModule: the textures are local files, so a fresh clone skips the tests that need them."""
+    if not any(TEXTURES.glob("T_*.png")):
+        raise unittest.SkipTest("the textures are local files")

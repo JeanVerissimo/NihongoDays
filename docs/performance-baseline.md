@@ -210,3 +210,37 @@ Turning once around:
 The planned class adds about 0.5 ms and the worst case about 0.9 ms of GPU time to the entrance view. Both stay well below the provisional 6 ms. Triangles include the shadow passes.
 
 Memory was 483 to 508 MB in all cases. It cannot be compared between the columns, because the whole class is loaded first and the extra characters are then removed. This computer has an RTX 5060, so the result for the minimum computer with a GTX 1660 is still unknown.
+
+## All places with seven characters
+
+Recorded 2027-01-01 for the final report, in a Windows build that holds all eight places. Haruka, with her new collision shapes, and the six classmates stand in front of the start camera, play an animation, and their hair and skirts move. Each value is the median of 3 runs. None of the 48 runs crashed. The owner's Unity editor was open in the background, so the times may be slightly too high.
+
+Entrance view:
+
+| Place | CPU median | CPU 95th percentile | GPU median | GPU 95th percentile | Draw calls, highest | Triangles, highest | Memory used |
+|---|---|---|---|---|---|---|---|
+| Bedroom | 1.72 ms | 2.21 ms | 1.57 ms | 1.97 ms | 349 | 635,085 | 519 MB |
+| Kitchen | 1.71 ms | 2.21 ms | 1.61 ms | 2.10 ms | 572 | 693,845 | 536 MB |
+| Classroom | 1.77 ms | 2.29 ms | 1.60 ms | 2.08 ms | 470 | 852,243 | 509 MB |
+| Corridor | 1.76 ms | 2.37 ms | 1.65 ms | 2.19 ms | 537 | 712,963 | 522 MB |
+| Library | 2.04 ms | 2.59 ms | 1.94 ms | 2.49 ms | 470 | 986,791 | 514 MB |
+| Cafeteria | 1.77 ms | 2.26 ms | 1.69 ms | 2.17 ms | 564 | 975,655 | 534 MB |
+| Calligraphy Club | 1.85 ms | 2.50 ms | 1.70 ms | 2.29 ms | 479 | 693,729 | 525 MB |
+| Courtyard | 1.95 ms | 2.57 ms | 1.83 ms | 2.34 ms | 524 | 1,329,875 | 527 MB |
+
+Turning once around:
+
+| Place | CPU median | CPU 95th percentile | GPU median | GPU 95th percentile | Draw calls, highest | Triangles, highest | Memory used |
+|---|---|---|---|---|---|---|---|
+| Bedroom | 1.42 ms | 1.99 ms | 1.29 ms | 1.75 ms | 478 | 859,119 | 510 MB |
+| Kitchen | 1.47 ms | 2.11 ms | 1.34 ms | 1.92 ms | 657 | 714,929 | 537 MB |
+| Classroom | 1.48 ms | 2.13 ms | 1.35 ms | 1.92 ms | 476 | 852,983 | 520 MB |
+| Corridor | 1.46 ms | 2.09 ms | 1.35 ms | 1.90 ms | 583 | 769,497 | 541 MB |
+| Library | 1.53 ms | 2.27 ms | 1.41 ms | 2.07 ms | 474 | 1,000,007 | 525 MB |
+| Cafeteria | 1.48 ms | 2.10 ms | 1.36 ms | 1.93 ms | 566 | 977,943 | 556 MB |
+| Calligraphy Club | 1.61 ms | 2.29 ms | 1.47 ms | 2.07 ms | 684 | 778,041 | 534 MB |
+| Courtyard | 1.56 ms | 2.23 ms | 1.44 ms | 2.07 ms | 529 | 1,329,875 | 522 MB |
+
+The slowest place is the Library, with 1.94 ms of GPU time. All places stay well below the provisional 6 ms. Draw calls and triangles include the characters and the shadow passes, so they cannot be compared with the budgets of the places.
+
+This computer has an RTX 5060. The result for the minimum computer with a GTX 1660 is still unknown.

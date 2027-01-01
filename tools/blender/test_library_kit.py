@@ -18,7 +18,10 @@ import build_school_library as room  # noqa: E402
 import home_parts  # noqa: E402
 import library_print as prints  # noqa: E402
 import nd_env as env  # noqa: E402
-from nd_paths import load_metadata  # noqa: E402
+from nd_paths import load_metadata, skip_without_art  # noqa: E402
+
+
+setUpModule = skip_without_art
 
 
 def build(short_id):

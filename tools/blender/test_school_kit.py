@@ -17,9 +17,12 @@ import build_school_furniture as furniture  # noqa: E402
 import build_school_props as props  # noqa: E402
 import build_school_view as scenery  # noqa: E402
 import home_parts  # noqa: E402
-from nd_paths import load_metadata  # noqa: E402
+from nd_paths import load_metadata, skip_without_art  # noqa: E402
 
 WALLS = {"wall_panel_180": "WallPanel180", "wall_panel_door_180": "WallPanelDoor180", "wall_panel_window_180": "WallPanelWindow180"}
+
+
+setUpModule = skip_without_art
 
 
 def build(short_id):

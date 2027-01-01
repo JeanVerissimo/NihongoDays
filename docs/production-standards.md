@@ -187,7 +187,7 @@ Binary art stays on the owner's computer. Git LFS is not used for now.
 | Store each texture in one place. Do not also embed it in the `.blend` or FBX | Script |
 | Never delete ignored files with commands such as `git clean -x` | Review |
 
-A fresh clone has no models. The validator reports missing files there for items marked `validated` or `approved`, and the Unity tests for the test object are skipped.
+A fresh clone has no models. The validator reports missing files there for items marked `validated` or `approved`. The Unity and Blender tests that need models or textures are skipped.
 
 ## 11. Privacy
 

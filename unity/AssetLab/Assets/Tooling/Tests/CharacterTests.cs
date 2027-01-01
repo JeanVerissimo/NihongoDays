@@ -13,11 +13,13 @@ namespace NihongoDays.Tooling.Tests
     {
         const string Folder = "Assets/Art/Characters";
 
+        /// <summary>A test without any argument counts as failed, so a fresh clone gets one empty entry and ignores it.</summary>
         static IEnumerable<string> Paths() =>
-            Directory.Exists(Folder) ? Directory.GetFiles(Folder, "*.vrm", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')) : new string[0];
+            (Directory.Exists(Folder) ? Directory.GetFiles(Folder, "*.vrm", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')) : new string[0]).DefaultIfEmpty("");
 
         static GameObject Load(string path)
         {
+            if (path == "") Assert.Ignore("The models are local files.");
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Assert.That(model, Is.Not.Null, "The VRM was not imported. Reimport the file.");
             return model;

@@ -23,9 +23,12 @@ import build_kitchen_props as props  # noqa: E402
 import home_parts  # noqa: E402
 import home_print  # noqa: E402
 import nd_env as env  # noqa: E402
-from nd_paths import load_metadata  # noqa: E402
+from nd_paths import load_metadata, skip_without_art  # noqa: E402
 
 BUILDERS = {**furniture.BUILDERS, **props.BUILDERS, **home.BUILDERS}
+
+
+setUpModule = skip_without_art
 
 
 def build(short_id):

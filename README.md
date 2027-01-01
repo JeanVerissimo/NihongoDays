@@ -2,20 +2,20 @@
 
 A desktop 3D game for learning Japanese through everyday life at home and school, built with Unity and Blender.
 
-**Status:** early 3D production. The standards, the visual direction, the bedroom assets and the pipelines for assets and rooms are done. The first room, a bedroom, is next. There is no playable game yet.
+**Status:** the 3D production is in its final check. Eight places, their 184 models, the main character Haruka and six classmates are finished. There is no playable game yet.
 
 ## What is here
 
 | Folder | Contents |
 |---|---|
-| [docs](docs) | [Production plan](docs/3d-production-plan.md), [standards](docs/production-standards.md), [art direction](docs/art-direction.md), [asset pipeline](docs/asset-pipeline.md) and [environment pipeline](docs/environment-pipeline.md) |
+| [docs](docs) | [Production plan](docs/3d-production-plan.md), [standards](docs/production-standards.md), [art direction](docs/art-direction.md), [asset pipeline](docs/asset-pipeline.md), [environment pipeline](docs/environment-pipeline.md) and [character checklist](docs/character-checklist.md) |
 | [tools/blender](tools/blender) | Python scripts that build, check, preview and export assets |
 | [tools/validate](tools/validate) | Metadata and repository checks, and the command that rebuilds a room |
 | [unity/AssetLab](unity/AssetLab) | Unity project that imports and tests the assets |
-| [metadata](metadata) | One JSON record per asset and environment |
+| [metadata](metadata) | One JSON record per asset, environment and character |
 | [licenses](licenses) | Register of third-party items |
 
-**Models and textures are not included.** Binary art is kept outside Git, so a clone contains the code and documents only. Tests that need the art are skipped.
+**Models and textures are not included.** Binary art is kept outside Git, so a clone contains the code and documents only. Tests that need the art are skipped, and the metadata check reports the missing files. The scripts that build the characters are not included either.
 
 ## Running the checks
 

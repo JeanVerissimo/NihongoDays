@@ -22,11 +22,14 @@ import build_school_courtyard as yard  # noqa: E402
 import courtyard_print as prints  # noqa: E402
 import home_parts  # noqa: E402
 import nd_env as env  # noqa: E402
-from nd_paths import load_metadata  # noqa: E402
+from nd_paths import load_metadata, skip_without_art  # noqa: E402
 from nd_text import outline  # noqa: E402
 from test_cafeteria_kit import footprint, limits, overlap  # noqa: E402
 
 STANDING = plants.BUILDERS | props.BUILDERS
+
+
+setUpModule = skip_without_art
 
 
 def build(builders, asset_id):

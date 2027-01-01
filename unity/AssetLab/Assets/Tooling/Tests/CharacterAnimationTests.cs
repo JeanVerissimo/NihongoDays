@@ -11,8 +11,9 @@ namespace NihongoDays.Tooling.Tests
     /// <summary>The clips are local files, so a fresh clone runs only the tests of the curves.</summary>
     public sealed class CharacterAnimationTests
     {
+        /// <summary>A test without any argument counts as failed, so a fresh clone gets one empty entry and ignores it.</summary>
         static IEnumerable<string> Paths() =>
-            Directory.Exists(CharacterAnimations.Output) ? Directory.GetFiles(CharacterAnimations.Output, "*.anim").Select(p => p.Replace('\\', '/')) : new string[0];
+            (Directory.Exists(CharacterAnimations.Output) ? Directory.GetFiles(CharacterAnimations.Output, "*.anim").Select(p => p.Replace('\\', '/')) : new string[0]).DefaultIfEmpty("");
 
         static float Range(AnimationClip clip, string property)
         {
@@ -48,6 +49,7 @@ namespace NihongoDays.Tooling.Tests
         [Test]
         public void ClipIsHumanAndLoops([ValueSource(nameof(Paths))] string path)
         {
+            if (path == "") Assert.Ignore("The clips are local files.");
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
             Assert.That(clip.isHumanMotion && clip.isLooping, Is.True);
             foreach (var binding in AnimationUtility.GetCurveBindings(clip))

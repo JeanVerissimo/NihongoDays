@@ -438,7 +438,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 |---|---|---|---|
 | Scripted assets look generic | High | High | G3 sample, small batches, your edits are locked in |
 | Your review time becomes the bottleneck | High | Medium | Contact sheets, one or two gates at a time |
-| Unity 6.6 receives no fixes | High | Medium | LTS trial before gameplay |
+| Unity 6.6 receives no fixes | High | Medium | LTS trial before gameplay. Unity 6.7 LTS has been available since 2026-12-09 |
 | VRoid to Blender to Unity data loss | Medium | High | Rough test character in the pilot |
 | VRoid models exceed budget | Medium | Medium | Hair and material limits in the design sheet |
 | Single-drive failure or accidental overwrite destroys art | Medium | High | Review the backup approach before VRoid work starts |
@@ -461,6 +461,6 @@ For every gate the agent gives you files to open, steps, expected result and kno
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
-10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b** (2027-01-01)
-11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**
-12. [ ] Phase 10 validation, license audit, LTS trial → **G9**
+10. [x] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b** (2027-01-01)
+11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**. All three places and the six classmates are approved (2027-01-01). Ren and the Teacher are paused by the owner
+12. [ ] Phase 10 validation, license audit, LTS trial → **G9**. See the [final report](reviews/G9-final-report.md)

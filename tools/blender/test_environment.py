@@ -17,7 +17,10 @@ import bpy  # noqa: E402
 import build_environment_test as test_room  # noqa: E402
 import nd_build as build  # noqa: E402
 import nd_layout  # noqa: E402
-from nd_paths import ROOT, load_metadata  # noqa: E402
+from nd_paths import ROOT, load_metadata, skip_without_art  # noqa: E402
+
+
+setUpModule = skip_without_art
 
 
 def placed(name):

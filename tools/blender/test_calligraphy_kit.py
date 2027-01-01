@@ -20,11 +20,14 @@ import build_school_club as room  # noqa: E402
 import calligraphy_print as prints  # noqa: E402
 import home_parts  # noqa: E402
 import nd_env as env  # noqa: E402
-from nd_paths import load_metadata  # noqa: E402
+from nd_paths import load_metadata, skip_without_art  # noqa: E402
 from nd_text import outline  # noqa: E402
 from test_cafeteria_kit import footprint, limits, overlap  # noqa: E402
 
 ON_WALL = ("scroll_", "banner_", "works_", "sign_", "notices_")
+
+
+setUpModule = skip_without_art
 
 
 def build(asset_id):

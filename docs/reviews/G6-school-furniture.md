@@ -47,4 +47,7 @@
 
 ## Decision
 
-Waiting for the owner.
+**Approved**
+
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

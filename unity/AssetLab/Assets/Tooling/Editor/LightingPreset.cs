@@ -1,0 +1,37 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace NihongoDays.Tooling.Editor
+{
+    /// <summary>
+    /// The light of one area, such as home or school. The direction of the sun comes from the layout.
+    /// Presets are in Assets/Settings/Lighting and are named after their area.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Nihongo Days/Lighting Preset")]
+    public sealed class LightingPreset : ScriptableObject
+    {
+        [Header("Sun")]
+        public Color sunColor = new(1f, 0.94f, 0.84f);
+        public float sunIntensity = 1.5f;
+        public float sunBounce = 1.5f;
+
+        [Header("Light from all sides")]
+        public Color skyColor = new(0.80f, 0.86f, 1f);
+        public Color sideColor = new(0.95f, 0.92f, 0.90f);
+        public Color groundColor = new(0.90f, 0.80f, 0.70f);
+        [Tooltip("Strength of the light that enters through the windows while baking.")]
+        public float ambientWhileBaking = 1.9f;
+        [Tooltip("Strength afterwards, for objects that have no baked light.")]
+        public float ambientAfterBaking = 0.57f;
+
+        [Header("Invisible baked panels")]
+        public Color fillColor = new(0.97f, 0.98f, 1f);
+        public float ceilingFill = 1.2f;
+        public float floorFill = 0.8f;
+
+        [Header("Camera and baking")]
+        public Color background = new(0.84f, 0.92f, 0.99f);
+        public VolumeProfile post;
+        public LightingSettings baking;
+    }
+}

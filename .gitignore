@@ -42,6 +42,10 @@ LightingData.asset.meta
 /unity/*/Assets/Art/Textures/
 /unity/*/Assets/Art/Textures.meta
 
+# Rebuilt from the layout file by EnvironmentBuilder
+/unity/*/Assets/Art/Environments/*/Generated/
+/unity/*/Assets/Art/Environments/*/Generated.meta
+
 # Blender backups and preview renders
 *.blend[0-9]*
 /renders/

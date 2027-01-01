@@ -18,12 +18,13 @@ def script_args() -> list[str]:
     return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 
-def metadata_path(asset_id: str) -> Path:
-    return ROOT / "metadata/assets" / f"{asset_id}.json"
+def metadata_path(item_id: str) -> Path:
+    folder = "environments" if item_id.startswith("nd.env.") else "assets"
+    return ROOT / "metadata" / folder / f"{item_id}.json"
 
 
-def load_metadata(asset_id: str) -> dict:
-    return json.loads(metadata_path(asset_id).read_text(encoding="utf-8"))
+def load_metadata(item_id: str) -> dict:
+    return json.loads(metadata_path(item_id).read_text(encoding="utf-8"))
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -32,8 +33,16 @@ def write_json(path: Path, data: dict) -> None:
 
 
 def metadata_errors(metadata: dict) -> list[str]:
-    """Ask the validator, which is a separate program under another license. Never import it here."""
-    result = subprocess.run([sys.executable, str(VALIDATOR), "asset"], input=json.dumps(metadata),
+    return ask_validator("asset", metadata)
+
+
+def environment_errors(metadata: dict, layout: dict) -> list[str]:
+    return ask_validator("environment", {"metadata": metadata, "layout": layout})
+
+
+def ask_validator(command: str, data: dict) -> list[str]:
+    """The validator is a separate program under another license. Never import it here."""
+    result = subprocess.run([sys.executable, str(VALIDATOR), command], input=json.dumps(data),
                             capture_output=True, text=True, encoding="utf-8", timeout=60)
     errors = [line.removeprefix("ERROR ") for line in result.stdout.splitlines() if line.startswith("ERROR ")]
     if result.returncode != (1 if errors else 0):
@@ -44,3 +53,8 @@ def metadata_errors(metadata: dict) -> list[str]:
 def asset_name(metadata: dict) -> str:
     """The <Name> in SM_<Name>.fbx."""
     return Path(metadata["export"]).stem.removeprefix("SM_")
+
+
+def environment_name(metadata: dict) -> str:
+    """The name of the folder that holds the layout."""
+    return Path(metadata["export"]).parent.name

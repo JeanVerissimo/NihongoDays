@@ -99,6 +99,59 @@ class MetadataTests(unittest.TestCase):
                 self.assertIn(expected, self.errors_after(folder, **changes))
                 self.write(folder, EXAMPLES[folder])
 
+    def layout_errors(self, change=None, **metadata):
+        """Errors of a small room with one desk and one lamp, after one change."""
+        lamp = {**DESK, "id": "nd.prop.home.lamp", "interactive": True, "export": "unity/AssetLab/Assets/SM_Lamp.fbx"}
+        wall = {**DESK, "id": "nd.arch.home.wall", "size_class": "module", "export": "unity/AssetLab/Assets/SM_Wall.fbx"}
+        records = {a["id"]: a for a in (lamp, wall)}
+        place = {"position": [-0.9, 0.0, -0.45], "rotation": [0.0, 0.707107, 0.0, 0.707107]}
+        assets = [{"name": f"{n}_01", "id": r["id"], "model": r["export"].removeprefix("unity/AssetLab/"), "light": "probe",
+                   "scale": [1.0, 1.0, 1.0], **copy.deepcopy(place)} for n, r in (("Lamp", lamp), ("Wall", wall))]
+        anchors = [{"name": f"ANC_{t}_A_01", "target": "Lamp_01" if t == "INT" else "", **copy.deepcopy(place)}
+                   for t in ("CAM", "CHR", "EXT", "INT")]
+        environment = {**CLASSROOM, "dependencies": list(records), **metadata}
+        layout = {"format": 1, "id": CLASSROOM["id"], "name": "Classroom", "size_m": [7.2, 9.0, 3.0],
+                  "sun": [0.0, -1.0, 0.0], "unique": "", "assets": assets, "anchors": anchors}
+        if change:
+            change(layout)
+        return "\n".join(validate.check_layout(layout, environment, records))
+
+    def test_layout_faults_are_caught(self):
+        def put(group, index, **values):
+            return lambda layout: layout[group][index].update(values)
+
+        self.assertEqual(self.layout_errors(), "")
+        cases = [
+            (lambda layout: layout.pop("sun"), "missing field 'sun'"),
+            (put("assets", 0, scale=None), "wrong type"),
+            (lambda layout: layout.update(size_m=[1, 1, 1]), "another environment or size"),
+            (lambda layout: layout["assets"].pop(), "dependencies do not match"),
+            (put("assets", 0, id="nd.prop.home.gone"), "unknown asset ID 'nd.prop.home.gone'"),
+            (put("assets", 0, model="Assets/SM_Old.fbx"), "model path changed"),
+            (put("assets", 0, name="Lamp.001"), "two-digit number"),
+            (put("assets", 0, scale=[-1, 1, 1]), "mirrored"),
+            (put("assets", 0, position=[0.5, 0, -1]), "outside the room"),
+            (put("assets", 1, position=[-1.0, 0, -0.45]), "modules must sit"),
+            (put("assets", 1, rotation=[0, 0.1, 0, 0.995]), "modules must sit"),
+            (put("anchors", 0, name="ANC_CAM_A_1"), "bad anchor name"),
+            (put("anchors", 0, name="ANC_FOO_A_01"), "bad anchor name"),
+            (put("anchors", 1, name="ANC_CAM_A_01"), "duplicate name"),
+            (put("anchors", 3, target=""), "needs an interactive asset"),
+            (put("anchors", 3, target="Wall_01"), "needs an interactive asset"),
+            (put("anchors", 1, target="Gone_01"), "unknown target"),
+            (lambda layout: layout["anchors"].pop(2), "missing anchor of type EXT"),
+        ]
+        for change, expected in cases:
+            with self.subTest(expected):
+                self.assertIn(expected, self.layout_errors(change))
+
+    def test_a_finished_room_needs_finished_assets(self):
+        room = {**CLASSROOM, "status": "approved", "dependencies": [DESK["id"]]}
+        records = {DESK["id"]: DESK}
+        self.assertIn("only draft", "\n".join(validate.check_built_environment(room, records, self.root)))
+        records = {DESK["id"]: {**DESK, "status": "approved"}}
+        self.assertEqual(validate.check_built_environment(room, records, self.root), [])
+
     def test_missing_field(self):
         data = copy.deepcopy(DESK)
         del data["source"]

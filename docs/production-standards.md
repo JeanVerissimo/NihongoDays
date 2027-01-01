@@ -4,8 +4,8 @@ Rules for every asset, environment and character. Status: **approved at gate G2 
 
 Each rule says how it is checked:
 
-- **Script**: checked today by `tools/validate/validate.py`, by the Blender exporter or by the Unity import rules and tests.
-- **Script (5B or 8)**: a script built in that phase will check it. Until then, check by hand.
+- **Script**: checked today by `tools/validate/validate.py` and `environment.py`, by the Blender exporters or by the Unity import rules and tests.
+- **Script (8)**: a script built in Phase 8 will check it. Until then, check by hand.
 - **Review**: a person checks it at the approval gate.
 
 Limits that scripts use are stored only in [`standards.json`](../tools/validate/standards.json). Change them there first, then update the tables here.
@@ -17,7 +17,8 @@ Limits that scripts use are stored only in [`standards.json`](../tools/validate/
 | 1 unit is 1 meter. Object scale is 1 and rotation is applied before export | Script |
 | Model Z-up in Blender. The shared export preset converts to Unity Y-up | Script |
 | The front of an object faces -Y in Blender | Review |
-| Architecture snaps to a 0.90 m grid, with 0.45 m subdivisions | Script for the width of `module` assets, Review for the rest |
+| Architecture snaps to a 0.90 m grid, with 0.45 m subdivisions | Script, for the width and the position of `module` assets |
+| Modules for walls, floors and ceilings have an ID name that starts with `wall_`, `floor_` or `ceiling_`, because Unity merges them before baking | Review |
 
 Working sizes, to be confirmed in the first blockout:
 
@@ -53,9 +54,15 @@ An ID looks like `nd.<type>.<area>.<name>`, for example `nd.prop.school.desk_stu
 | Collider | `COL_<Name>_<box or convex>_<nn>` | `COL_DeskStudentA_box_01` | Script |
 | Material | `M_<Surface>_<Variant>` | `M_Wood_Light` | Script |
 | Texture | `T_<Name>_<BaseColor, Normal, Mask or Emission>` | `T_TrimSchool_BaseColor` | Script |
-| Anchor | `ANC_<TYPE>_<Name>_<nn>` | `ANC_INT_DeskChair_01` | Script (5B) |
+| Anchor | `ANC_<TYPE>_<Name>_<nn>` | `ANC_INT_DeskChair_01` | Script |
 
 Anchor types: `CAM` camera spawn, `CHR` character spot, `INT` interaction, `DLG` dialogue position, `EXT` exit.
+
+| Rule | Check |
+|---|---|
+| Every environment has at least one `CAM`, one `CHR` and one `EXT` anchor | Script |
+| Every `INT` anchor has an interactive asset as its target | Script |
+| A person fits at every `CHR`, `DLG` and `EXT` anchor | Script, as a warning |
 
 ## 3. Geometry and pivots
 

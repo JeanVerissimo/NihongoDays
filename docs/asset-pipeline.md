@@ -1,6 +1,6 @@
 # Asset Pipeline
 
-How one asset gets from Blender to Unity. Environments and characters get their own pipelines in Phases 5B and 8. The rules themselves are in the [production standards](production-standards.md).
+How one asset gets from Blender to Unity. Rooms have their own [environment pipeline](environment-pipeline.md), and characters get one in Phase 8. The rules themselves are in the [production standards](production-standards.md).
 
 ## Steps for a new asset
 

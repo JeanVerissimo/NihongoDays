@@ -1,5 +1,6 @@
 {
   "name": "NihongoDays.Tooling.Editor",
   "rootNamespace": "NihongoDays.Tooling.Editor",
+  "references": ["NihongoDays.Tooling", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
   "includePlatforms": ["Editor"]
 }

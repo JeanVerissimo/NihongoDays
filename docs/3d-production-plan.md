@@ -451,7 +451,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 3. [x] Phase 2 standards → **G2** (2027-01-01)
 4. [x] *In parallel:* Phase 3 style samples and Phase 5A tooling
 5. [x] **G3:** visual direction (2027-01-01)
-6. [ ] Phase 4 home kit in batches → **G4**, with Phase 5B alongside
+6. [x] Phase 4 home kit in batches → **G4** (2027-01-01), then Phase 5B
 7. [ ] Bedroom blockout → **G5a**
 8. [ ] Bedroom final, test character, profiling, revised budgets → **G5b**
 9. [ ] School kit and Classroom → **G6**

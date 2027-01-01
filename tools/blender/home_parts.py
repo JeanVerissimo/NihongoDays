@@ -34,7 +34,8 @@ def span(low, high):
 
 def colliders(name, parts, target):
     for number, part in enumerate(parts, 1):
-        build.boxes(f"COL_{name}_box_{number:02}", [part], target)
+        box = build.boxes(f"COL_{name}_box_{number:02}", [part], target)
+        box.display_type, box.hide_render = "WIRE", True  # Otherwise it hides the asset.
 
 
 def create(builders: dict, asset_id: str, metadata: dict):

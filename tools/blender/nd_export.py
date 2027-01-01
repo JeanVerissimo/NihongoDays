@@ -27,10 +27,8 @@ def export_asset(metadata: dict, update_materials: bool = False) -> list[str]:
     updated = {**metadata, **report.measured}
     if not report.errors:
         report.errors = metadata_errors(updated)
-    descriptions = {} if report.errors else {m: describe_material(bpy.data.materials[m]) for m in updated["materials"]}
-    if not update_materials:
-        report.errors += [f"{m} differs from the shared material. Rename it, or use --update-materials"
-                          for m, d in descriptions.items() if changed(m, d)]
+    if not report.errors:
+        descriptions, report.errors = shared_materials(updated["materials"], update_materials)
     if report.errors:
         raise SystemExit("\n".join(f"ERROR {e}" for e in report.errors))
 
@@ -39,6 +37,13 @@ def export_asset(metadata: dict, update_materials: bool = False) -> list[str]:
         write_json(MATERIALS / f"{material}.ndmat", description)
     write_json(metadata_path(metadata["id"]), updated)
     return report.warnings
+
+
+def shared_materials(names: list[str], update: bool) -> tuple[dict, list[str]]:
+    """Descriptions of the materials, and an error for each that would change a shared one."""
+    descriptions = {name: describe_material(bpy.data.materials[name]) for name in names}
+    return descriptions, [f"{m} differs from the shared material. Rename it, or use --update-materials"
+                          for m, d in descriptions.items() if not update and changed(m, d)]
 
 
 def write_fbx(target, path) -> None:

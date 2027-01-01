@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e440a2b13b47af14bb80b5181f43be1f, type: 3}
+  m_Name: home
+  m_EditorClassIdentifier: NihongoDays.Tooling.Editor::NihongoDays.Tooling.Editor.LightingPreset
+  sunColor: {r: 1, g: 0.94, b: 0.84, a: 1}
+  sunIntensity: 1.5
+  sunBounce: 1.5
+  skyColor: {r: 0.8, g: 0.86, b: 1, a: 1}
+  sideColor: {r: 0.95, g: 0.92, b: 0.9, a: 1}
+  groundColor: {r: 0.9, g: 0.8, b: 0.7, a: 1}
+  ambientWhileBaking: 1.9
+  ambientAfterBaking: 0.57
+  fillColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+  ceilingFill: 1.2
+  floorFill: 0.8
+  background: {r: 0.84, g: 0.92, b: 0.99, a: 1}
+  post: {fileID: 11400000, guid: 51fadee5167a50444bac11f847d3b823, type: 2}
+  baking: {fileID: 4890085278179872738, guid: 8842414f2bc52c649b8fb862e5d4b044, type: 2}

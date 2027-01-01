@@ -1,0 +1,123 @@
+using System;
+using System.IO;
+using System.Linq;
+using NihongoDays.Tooling.Editor;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace NihongoDays.Tooling.Tests
+{
+    /// <summary>
+    /// Rebuilds the test room and compares it with the numbers in build_environment_test.py.
+    /// A Blender position (x, y, z) must arrive in Unity as (-x, z, -y).
+    /// </summary>
+    public sealed class EnvironmentBuilderTests
+    {
+        const string LayoutPath = "Assets/Art/Environments/HomePipelineTest/home_pipeline_test.layout.json";
+        const string Folder = "Assets/_EnvironmentTest";
+
+        EnvironmentLayout _layout;
+        GameObject _room;
+
+        [OneTimeSetUp]
+        public void BuildRoom()
+        {
+            _layout = EnvironmentLayout.Load(LayoutPath);
+            if (_layout.Problems().Count > 0) Assert.Ignore("Binary art is not in Git. Build and export the assets first.");
+            AssetDatabase.CreateFolder("Assets", "_EnvironmentTest");
+            _room = EnvironmentBuilder.Assemble(_layout, Folder);
+        }
+
+        [OneTimeTearDown]
+        public void DeleteRoom()
+        {
+            if (_room != null) Object.DestroyImmediate(_room);
+            AssetDatabase.DeleteAsset(Folder);
+        }
+
+        Transform Find(string path)
+        {
+            var found = _room.transform.Find(path);
+            Assert.That(found, Is.Not.Null, path);
+            return found;
+        }
+
+        static void AreClose(Vector3 actual, Vector3 expected) =>
+            Assert.That(Vector3.Distance(actual, expected), Is.LessThan(0.001f), $"{actual:F4} instead of {expected:F4}");
+
+        [Test]
+        public void AssetsStandWhereBlenderPutThem()
+        {
+            var chair = Find("Assets/ChairStudy_01");
+            AreClose(chair.position, new Vector3(-0.95f, 0f, -1.60f));
+            Assert.That(Quaternion.Angle(chair.rotation, Quaternion.Euler(0f, 70f, 0f)), Is.LessThan(0.1f));
+            // The lamp is placed relative to the desk, which is turned by 90 degrees.
+            AreClose(Find("Assets/LampDesk_01").position, new Vector3(-(0.325f - 0.08f), 0.72f, -(1.72f - 0.46f)));
+        }
+
+        [Test]
+        public void AnchorsFaceTheirSubjectAndKnowTheirTarget()
+        {
+            var camera = Find("Anchors/ANC_CAM_Entrance_01");
+            AreClose(camera.position, new Vector3(-1.45f, 1.55f, -0.30f));
+            var subject = new Vector3(-0.35f, 0.85f, -1.95f);
+            Assert.That(Vector3.Angle(camera.forward, subject - camera.position), Is.LessThan(0.1f));
+            Assert.That(Vector3.Dot(camera.up, Vector3.up), Is.GreaterThan(0.5f));
+
+            var lamp = Find("Anchors/ANC_INT_Lamp_01").GetComponent<EnvironmentAnchor>();
+            Assert.That(lamp.type, Is.EqualTo(AnchorType.INT));
+            Assert.That(lamp.target, Is.EqualTo(Find("Assets/LampDesk_01")));
+            Assert.That(lamp.id, Is.EqualTo("nd.env.home.pipeline_test/ANC_INT_Lamp_01"));
+        }
+
+        [Test]
+        public void MeshesAreSharedWithTheLibrary()
+        {
+            foreach (var filter in Find("Assets").GetComponentsInChildren<MeshFilter>())
+                Assert.That(AssetDatabase.GetAssetPath(filter.sharedMesh), Does.StartWith("Assets/Art/Library/"), filter.name);
+            var pencils = new[] { "Pencil_01", "Pencil_02" }
+                .Select(n => Find($"Assets/{n}").GetComponentInChildren<MeshFilter>().sharedMesh).Distinct();
+            Assert.That(pencils.Count(), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void OnlyTheShellIsMerged()
+        {
+            foreach (var entry in _layout.assets)
+            {
+                var renderers = Find($"Assets/{entry.name}").GetComponentsInChildren<MeshRenderer>();
+                Assert.That(renderers.All(r => r.enabled == (entry.light != "shell")), entry.name);
+            }
+            Find("HomePipelineTest_Shell/HomePipelineTest_Shell_Surface");
+        }
+
+        [Test]
+        public void BlockedSpotsAreReported()
+        {
+            Assert.That(EnvironmentReport.Measure(_room).warnings, Is.Empty);
+            var spot = Find("Anchors/ANC_CHR_Student_01");
+            var before = spot.position;
+            spot.position = Find("Assets/DeskStudy_01").position;
+            try
+            {
+                Assert.That(EnvironmentReport.Measure(_room).warnings.Single(), Does.StartWith("ANC_CHR_Student_01 is blocked by"));
+            }
+            finally
+            {
+                spot.position = before;
+            }
+        }
+
+        [Test]
+        public void MissingModelsStopTheBuildAndAreNamed()
+        {
+            var broken = JsonUtility.FromJson<EnvironmentLayout>(File.ReadAllText(LayoutPath));
+            broken.assets[0].model = "Assets/Art/Library/Gone.fbx";
+            broken.assets[1].model = "Assets/Art/Library/Lost.fbx";
+            var error = Assert.Throws<InvalidOperationException>(() => EnvironmentBuilder.Assemble(broken, Folder));
+            Assert.That(error.Message, Does.Contain(broken.assets[0].id).And.Contain(broken.assets[1].id));
+        }
+    }
+}

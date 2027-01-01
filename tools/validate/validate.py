@@ -1,7 +1,8 @@
 """Check project metadata and Git storage against docs/production-standards.md.
 
 Usage: python tools/validate/validate.py [metadata|storage|licenses]
-       python tools/validate/validate.py asset   reads one asset record as JSON from standard input
+       python tools/validate/validate.py asset         reads one asset record as JSON from standard input
+       python tools/validate/validate.py environment   reads {"metadata": ..., "layout": ...} the same way
 Needs Python 3.10 or newer and no extra packages. Exit code 1 means errors.
 """
 from __future__ import annotations
@@ -20,6 +21,7 @@ NAME = r"[A-Z][A-Za-z0-9]*"
 MESH_PATTERN = re.compile(rf"SM_({NAME})")
 MATERIAL_PATTERN = re.compile(rf"M_{NAME}(?:_{NAME})*")
 TEXTURE_PATTERN = re.compile(rf"T_{NAME}_(?:BaseColor|Normal|Mask|Emission)")
+ANCHOR_PATTERN = re.compile(rf"ANC_([A-Z]{{3}})_{NAME}_\d\d")
 FOLDERS = {"assets": ("arch", "prop"), "environments": ("env",), "characters": ("char",)}
 STATUSES = ("draft", "validated", "approved")
 
@@ -32,6 +34,10 @@ FIELDS = {
     "characters": {**COMMON, "vroid_source": str, "height_m": (int, float), "triangles": int,
                    "materials": list, "max_texture_px": int, "expressions": list, "dependencies": list},
 }
+LAYOUT = {"format": int, "id": str, "name": str, "size_m": list, "sun": list, "unique": str,
+          "assets": list, "anchors": list}
+ANCHOR = {"name": str, "target": str, "position": list, "rotation": list}
+PLACED = {"name": str, "id": str, "model": str, "light": str, "position": list, "rotation": list, "scale": list}
 
 
 def is_type(value, expected) -> bool:
@@ -104,6 +110,68 @@ def check_environment(data: dict) -> list[str]:
             for key, limit in budgets.items():
                 errors += over(key, data["measured"][key], limit)
     return errors
+
+
+def check_layout(layout: dict, environment: dict, assets: dict[str, dict]) -> list[str]:
+    """Check a layout against its environment and the asset records. Positions use Unity axes."""
+    errors = check_fields(layout, LAYOUT)
+    if not errors:
+        for entry, fields in [(a, PLACED) for a in layout["assets"]] + [(a, ANCHOR) for a in layout["anchors"]]:
+            errors += [f"layout entry {entry.get('name')}: {e}" for e in check_fields(entry, fields)]
+    if errors:
+        return errors
+    if layout["id"] != environment["id"] or layout["size_m"] != environment["size_m"]:
+        errors.append("the layout belongs to another environment or size. Export it again")
+    if sorted({a["id"] for a in layout["assets"]}) != sorted(environment["dependencies"]):
+        errors.append("dependencies do not match the layout. Export it again")
+    names = [e["name"] for e in layout["assets"] + layout["anchors"]]
+    errors += [f"duplicate name '{n}' in the layout" for n in sorted({n for n in names if names.count(n) > 1})]
+
+    width, depth, height = environment["size_m"]
+    for entry in layout["assets"] + layout["anchors"]:
+        x, y, z = entry["position"]
+        if not (-0.01 <= -x <= width + 0.01 and -0.01 <= y <= height + 0.01 and -0.01 <= -z <= depth + 0.01):
+            errors.append(f"{entry['name']} is outside the room")
+    for entry in layout["assets"]:
+        errors += check_placed(entry, assets.get(entry["id"]))
+    return errors + check_anchors(layout, assets)
+
+
+def check_placed(entry: dict, record: dict | None) -> list[str]:
+    name = entry["name"]
+    if record is None:
+        return [f"{name}: unknown asset ID '{entry['id']}'"]
+    errors = []
+    if f"unity/AssetLab/{entry['model']}" != record["export"]:
+        errors.append(f"{name}: the model path changed. Export the layout again")
+    if not re.fullmatch(rf"{Path(record['export']).stem.removeprefix('SM_')}_\d\d", name):
+        errors.append(f"{name}: the name must be the asset name plus a two-digit number")
+    if min(entry["scale"]) <= 0:
+        errors.append(f"{name}: must not be mirrored")
+    if record["size_class"] == "module":
+        grid, (x, _, z) = STANDARDS["module_grid_m"], entry["position"]
+        turn = [abs(v) for v in entry["rotation"]]
+        straight = turn[0] == turn[2] == 0 and min(abs(turn[1] - t) for t in (0, 0.5 ** 0.5, 1)) < 1e-5
+        if not straight or any(abs(v / grid - round(v / grid)) * grid > 0.001 for v in (x, z)):
+            errors.append(f"{name}: modules must sit on the {grid} m grid, in steps of 90 degrees")
+    return errors
+
+
+def check_anchors(layout: dict, assets: dict[str, dict]) -> list[str]:
+    errors, found = [], set()
+    placed = {a["name"]: a["id"] for a in layout["assets"]}
+    for anchor in layout["anchors"]:
+        match = ANCHOR_PATTERN.fullmatch(anchor["name"])
+        if not match or match[1] not in STANDARDS["anchor_types"]:
+            errors.append(f"bad anchor name '{anchor['name']}'")
+            continue
+        found.add(match[1])
+        target = assets.get(placed.get(anchor["target"], ""))
+        if match[1] == "INT" and not (target and target["interactive"]):
+            errors.append(f"{anchor['name']}: needs an interactive asset as its target")
+        elif anchor["target"] and target is None:
+            errors.append(f"{anchor['name']}: unknown target '{anchor['target']}'")
+    return errors + [f"missing anchor of type {t}" for t in STANDARDS["required_anchors"] if t not in found]
 
 
 def check_character(data: dict) -> list[str]:
@@ -183,9 +251,38 @@ def check_metadata(root: Path) -> list[str]:
                     found.append(f"duplicate id, also used by {owners[data['id']]}")
                 owners.setdefault(data["id"], where)
             errors += [f"{where}: {message}" for message in found]
+    records = {data["id"]: data for _, data in entries}
     for where, data in entries:
         errors += [f"{where}: unknown dependency '{d}'" for d in data["dependencies"] if d not in owners]
+        if data["id"].startswith("nd.env."):
+            errors += [f"{where}: {message}" for message in check_built_environment(data, records, root)]
     return errors
+
+
+def check_built_environment(data: dict, records: dict[str, dict], root: Path) -> list[str]:
+    """A finished room needs finished assets, and its layout must fit the records."""
+    rank = {status: number for number, status in enumerate(STATUSES)}
+    errors = [f"depends on '{d}', which is only {records[d]['status']}" for d in data["dependencies"]
+              if d in records and rank.get(records[d]["status"], 0) < rank.get(data["status"], 0)]
+    path = root / data["export"]
+    if path.is_file():
+        try:
+            layout = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as error:
+            return errors + [f"invalid layout ({error})"]
+        errors += check_layout(layout, data, records)
+    return errors
+
+
+def asset_records(root: Path) -> dict[str, dict]:
+    records = (json.loads(p.read_text(encoding="utf-8")) for p in (root / "metadata/assets").glob("*.json"))
+    return {r["id"]: r for r in records}
+
+
+def check_one_environment(data: dict, root: Path) -> list[str]:
+    metadata = data["metadata"]
+    return check_fields(metadata, FIELDS["environments"]) or check_environment(metadata) \
+        + check_layout(data["layout"], metadata, asset_records(root))
 
 
 def check_id(identifier: str, folder: str, stem: str) -> list[str]:
@@ -249,6 +346,8 @@ def main(argv: list[str]) -> int:
     checks = {"metadata": check_metadata, "storage": check_storage, "licenses": check_licenses}
     if which == "asset":
         errors = check_one_asset(json.loads(sys.stdin.buffer.read()), ROOT)
+    elif which == "environment":
+        errors = check_one_environment(json.loads(sys.stdin.buffer.read()), ROOT)
     elif which == "all":
         errors = [error for check in checks.values() for error in check(ROOT)]
     elif which in checks:

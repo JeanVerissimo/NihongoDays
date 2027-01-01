@@ -17,6 +17,7 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | The project is proprietary, All Rights Reserved. This replaces the MIT License used in the first public commit. Only the Blender scripts in `tools/blender` use the GPL, version 3 or later |
 | 2027-01-01 | Japanese text may use an open-licensed (OFL) font |
 | 2027-01-01 | The library has one `.blend` per asset, not one per category |
+| 2027-01-01 | Proposed: characters are built from a shared kit with recipes, and 5 to 10 background students are added. See the [character kit plan](character-kit-plan.md) |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -193,6 +194,8 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 | 7 | Courtyard | 19.8 × 25.2 m | Only exterior: vegetation, sky, realtime sun. Spring, with cherry trees in bloom |
 
 ## 10. Character Pipeline
+
+> **Proposed change, waiting for approval:** the [character kit plan](character-kit-plan.md) replaces steps 2 to 4 with shared bases, parts and recipes, and starts with a test. Sections 10 and 11 and Phases 8 and 9 below are updated once it is approved.
 
 1. Agent writes a design sheet. **You approve it.**
 2. You build the base in VRoid, following the sheet, and save the `.vroid`.

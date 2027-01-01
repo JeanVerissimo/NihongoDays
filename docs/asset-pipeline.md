@@ -19,6 +19,7 @@ blender --background --python-exit-code 1 --python tools/blender/preview_asset.p
 blender --background --python-exit-code 1 --python tools/blender/test_blender_tools.py
 blender --background --python-exit-code 1 --python tools/blender/test_home_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_school_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_kitchen_kit.py
 python tools/validate/validate.py
 ```
 
@@ -41,6 +42,14 @@ Previews go to `renders/`, which Git ignores.
 All text sits in one texture, `T_PrintHome_BaseColor`, which `home_print.py` paints. To change a title or a language, edit the text there, build and export again. The models stay the same.
 
 The text uses the open font Zen Maru Gothic. Font files stay local, so a new clone needs `ZenMaruGothic-Medium.ttf` in `art/fonts` before it can paint this texture. The source and license are in the [third-party register](../licenses/third-party-register.md).
+
+### Kitchen
+
+`build_kitchen_furniture.py` builds the sink and stove units, hood, fridge, dish cupboard, table and lamp. `build_kitchen_props.py` builds the appliances, pots, dishes, food, calendar and other small things. `test_kitchen_kit.py` checks that doors and lids open freely, that everything fits, and that no dishes overlap on the table.
+
+- Units against a wall have their back at y = 0. The hood uses the same position as the stove.
+- All food takes its color from the printed texture of the home, so a full table needs few draw calls. An area of that texture must be at least as large as the piece that uses it, or the neighboring color shows at the ends. The names that end in `_long` are for long pieces.
+- The calendar shows April with the 7th marked, the same day as on the blackboard in the Classroom.
 
 ## School kit
 

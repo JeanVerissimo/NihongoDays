@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.home.dish_rack",
+  "version": 1,
+  "category": "household",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.424,
+    0.324,
+    0.2417
+  ],
+  "triangles": [
+    1540
+  ],
+  "materials": [
+    "M_Accent_Wine",
+    "M_Ceramic_White",
+    "M_Metal_Aluminum"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_DishRack_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/dish_rack.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_DishRack.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

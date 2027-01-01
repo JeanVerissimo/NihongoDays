@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.home.milk_carton",
+  "version": 1,
+  "category": "food",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.07,
+    0.07,
+    0.196
+  ],
+  "triangles": [
+    68
+  ],
+  "materials": [
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_MilkCarton_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/milk_carton.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_MilkCarton.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.home.counter_sink",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.8,
+    0.65,
+    1.1209
+  ],
+  "triangles": [
+    5768
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Paint_Sage",
+    "M_Tile_Cream",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_TileHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_CounterSink_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/counter_sink.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CounterSink.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

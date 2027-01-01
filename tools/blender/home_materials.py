@@ -69,8 +69,22 @@ def paint_floor(color=(0.80, 0.64, 0.46), px=1024, rows=18):
     return color * (1 - 0.26 * gap[..., None] * np.array([0.8, 1, 1.1]))
 
 
+def paint_tile(color, joint, seed, px=512, tiles=10):
+    """Square tiles of 0.10 m."""
+    rng = np.random.default_rng(seed)
+    edges = np.round(np.linspace(0, px, tiles + 1)).astype(int)
+    shade, gap = np.zeros((px, px)), np.zeros((px, px))
+    for low, high in zip(edges, edges[1:]):
+        for left, right in zip(edges, edges[1:]):
+            shade[low:high, left:right] = rng.normal() * 0.018
+        gap[low:low + 2] = gap[:, low:low + 2] = 1
+    color = tint(color, shade + noise(rng, px, 12, 12) * 0.006)
+    return color * (1 - gap[..., None]) + np.array(joint) * gap[..., None]
+
+
 TEXTURES = {"T_WallHome_BaseColor": paint_wall, "T_WoodLight_BaseColor": paint_wood,
             "T_FloorHome_BaseColor": paint_floor, "T_ClothGreen_BaseColor": paint_cloth,
+            "T_TileHome_BaseColor": lambda: paint_tile((0.93, 0.90, 0.82), (0.80, 0.76, 0.68), 53),
             "T_ClothCream_BaseColor": lambda: paint_cloth((0.92, 0.87, 0.77))}
 
 # Flat colors are linear RGB.
@@ -84,6 +98,8 @@ MATERIALS = {
     "M_Cloth_Cream": dict(maps=["T_ClothCream_BaseColor"], roughness=0.95),
     "M_Fabric_Navy": dict(color=(0.030, 0.043, 0.095), roughness=0.80),
     "M_Paint_Green": dict(color=(0.18, 0.34, 0.26), roughness=0.50),
+    "M_Paint_Sage": dict(color=(0.42, 0.53, 0.38), roughness=0.55),
+    "M_Tile_Cream": dict(maps=["T_TileHome_BaseColor"], roughness=0.35),
     "M_Ceramic_White": dict(color=(0.86, 0.83, 0.75), roughness=0.35),
     "M_Accent_Wine": dict(color=(0.30, 0.035, 0.050), roughness=0.60),
     "M_Ink_Dark": dict(color=(0.045, 0.040, 0.048), roughness=0.60),

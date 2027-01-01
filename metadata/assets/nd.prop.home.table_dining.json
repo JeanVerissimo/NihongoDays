@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.home.table_dining",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.2,
+    0.8,
+    0.7
+  ],
+  "triangles": [
+    1052
+  ],
+  "materials": [
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_TableDining_box_01",
+    "COL_TableDining_box_02",
+    "COL_TableDining_box_03",
+    "COL_TableDining_box_04",
+    "COL_TableDining_box_05"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/table_dining.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_TableDining.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

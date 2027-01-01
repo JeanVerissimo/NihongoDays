@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.home.pot_cooking",
+  "version": 1,
+  "category": "household",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.192,
+    0.341,
+    0.132
+  ],
+  "triangles": [
+    928
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_PotCooking_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/pot_cooking.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_PotCooking.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

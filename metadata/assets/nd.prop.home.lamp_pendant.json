@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.lamp_pendant",
+  "version": 1,
+  "category": "household",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.388,
+    0.388,
+    0.72
+  ],
+  "triangles": [
+    896
+  ],
+  "materials": [
+    "M_Bulb_Warm",
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Paint_Green"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_LampPendant_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/lamp_pendant.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_LampPendant.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

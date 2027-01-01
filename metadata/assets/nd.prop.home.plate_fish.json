@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.plate_fish",
+  "version": 1,
+  "category": "food",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.2,
+    0.2,
+    0.027
+  ],
+  "triangles": [
+    408
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_PlateFish_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/plate_fish.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_PlateFish.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

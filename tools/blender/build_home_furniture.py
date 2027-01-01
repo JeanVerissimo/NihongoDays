@@ -29,14 +29,14 @@ def mirrored(low, high):
     return [span(low, high), span((-high[0], *low[1:]), (-low[0], *high[1:]))]
 
 
-def framed_panel(x0, x1, z0, z1, y, rails, target, stile=0.07, thick=0.02, recess=0.007):
+def framed_panel(x0, x1, z0, z1, y, rails, target, stile=0.07, thick=0.02, recess=0.007, material="M_Wood_Light"):
     """A door with boards around recessed panels. rails are the heights of extra cross boards."""
     levels = [(z0, z0 + stile), *((z, z + stile) for z in rails), (z1 - stile, z1)]
     parts = [span((x0, y, z0), (x0 + stile, y + thick, z1)), span((x1 - stile, y, z0), (x1, y + thick, z1))]
     parts += [span((x0 + stile, y, a), (x1 - stile, y + thick, b)) for a, b in levels]
     parts += [span((x0 + stile - 0.004, y + recess, a - 0.004), (x1 - stile + 0.004, y + thick - 0.003, b + 0.004))
               for (_, a), (b, _) in zip(levels, levels[1:])]
-    return wood(parts, target, 0.003)
+    return wood(parts, target, 0.003, material)
 
 
 def over_edge(distance, half, radius):

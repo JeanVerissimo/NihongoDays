@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.chopsticks",
+  "version": 1,
+  "category": "household",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.215,
+    0.032,
+    0.0121
+  ],
+  "triangles": [
+    172
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_Chopsticks_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/chopsticks.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_Chopsticks.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

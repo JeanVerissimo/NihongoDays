@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.bowl_soup",
+  "version": 1,
+  "category": "food",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.112,
+    0.112,
+    0.058
+  ],
+  "triangles": [
+    408
+  ],
+  "materials": [
+    "M_Accent_Wine",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_BowlSoup_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/bowl_soup.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_BowlSoup.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

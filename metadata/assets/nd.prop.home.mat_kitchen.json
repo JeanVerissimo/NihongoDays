@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.home.mat_kitchen",
+  "version": 1,
+  "category": "decoration",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.2,
+    0.45,
+    0.01
+  ],
+  "triangles": [
+    472
+  ],
+  "materials": [
+    "M_Cloth_Cream",
+    "M_Cloth_Green"
+  ],
+  "textures": [
+    "T_ClothCream_BaseColor",
+    "T_ClothGreen_BaseColor"
+  ],
+  "colliders": [
+    "COL_MatKitchen_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/mat_kitchen.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_MatKitchen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

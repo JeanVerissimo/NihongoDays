@@ -1,0 +1,42 @@
+{
+  "id": "nd.prop.home.counter_stove",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    0.9,
+    0.6525,
+    1.6
+  ],
+  "triangles": [
+    3952
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Paint_Sage",
+    "M_Tile_Cream",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_TileHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_CounterStove_box_01",
+    "COL_CounterStove_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/counter_stove.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CounterStove.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

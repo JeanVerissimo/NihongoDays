@@ -49,25 +49,11 @@ def paint_blackboard(px=1024):
     return shared.tint((0.225, 0.345, 0.300), wiped)
 
 
-
-def paint_tile(px=512, tiles=10):
-    """Square tiles of 0.10 m in pale blue."""
-    rng = np.random.default_rng(47)
-    edges = np.round(np.linspace(0, px, tiles + 1)).astype(int)
-    shade, gap = np.zeros((px, px)), np.zeros((px, px))
-    for low, high in zip(edges, edges[1:]):
-        for left, right in zip(edges, edges[1:]):
-            shade[low:high, left:right] = rng.normal() * 0.018
-        gap[low:low + 2] = gap[:, low:low + 2] = 1
-    color = shared.tint((0.72, 0.82, 0.85), shade + shared.noise(rng, px, 12, 12) * 0.006)
-    return color * (1 - gap[..., None]) + np.array((0.90, 0.90, 0.87)) * gap[..., None]
-
-
 TEXTURES = {"T_WallSchool_BaseColor": lambda: shared.paint_wall((0.940, 0.935, 0.910)),
             "T_PanelSchool_BaseColor": paint_panel,
             "T_FloorSchool_BaseColor": lambda: shared.paint_floor((0.77, 0.66, 0.53), rows=24),
             "T_CeilingSchool_BaseColor": paint_ceiling,
-            "T_TileSchool_BaseColor": paint_tile,
+            "T_TileSchool_BaseColor": lambda: shared.paint_tile((0.72, 0.82, 0.85), (0.90, 0.90, 0.87), 47),
             "T_Blackboard_BaseColor": paint_blackboard,
             "T_WoodPale_BaseColor": lambda: shared.paint_wood(PALE)}
 

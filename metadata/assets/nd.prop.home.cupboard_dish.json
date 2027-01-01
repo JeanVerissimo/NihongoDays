@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.home.cupboard_dish",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    0.9,
+    0.464,
+    1.85
+  ],
+  "triangles": [
+    7380
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Glass_Clear",
+    "M_Metal_Satin",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_CupboardDish_box_01",
+    "COL_CupboardDish_box_02",
+    "COL_CupboardDish_box_03",
+    "COL_CupboardDish_box_04"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/cupboard_dish.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CupboardDish.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

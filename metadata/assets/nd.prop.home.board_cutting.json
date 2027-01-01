@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.home.board_cutting",
+  "version": 1,
+  "category": "household",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.34,
+    0.22,
+    0.044
+  ],
+  "triangles": [
+    376
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Home",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_BoardCutting_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/board_cutting.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_BoardCutting.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

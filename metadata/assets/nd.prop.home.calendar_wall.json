@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.home.calendar_wall",
+  "version": 1,
+  "category": "decoration",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.216,
+    0.016,
+    0.316
+  ],
+  "triangles": [
+    192
+  ],
+  "materials": [
+    "M_Metal_Satin",
+    "M_Paint_Sage",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_CalendarWall_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/calendar_wall.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CalendarWall.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

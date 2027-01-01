@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.cup_tea",
+  "version": 1,
+  "category": "food",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.072,
+    0.072,
+    0.075
+  ],
+  "triangles": [
+    336
+  ],
+  "materials": [
+    "M_Paint_Sage",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_CupTea_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/cup_tea.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CupTea.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

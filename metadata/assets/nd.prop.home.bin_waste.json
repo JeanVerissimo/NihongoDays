@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.bin_waste",
+  "version": 1,
+  "category": "household",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.268,
+    0.379,
+    0.474
+  ],
+  "triangles": [
+    528
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Paint_Sage"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_BinWaste_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/bin_waste.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_BinWaste.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

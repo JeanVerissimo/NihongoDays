@@ -129,3 +129,20 @@ Recorded 2027-01-01 in the same way, with full shelves and no characters. Each v
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 The Library has the most triangles of the five rooms so far and is the slowest, but it stays far below the provisional budget of 6 ms. The entrance view costs more than turning, because it shows most of the shelves at once.
+
+## Cafeteria
+
+Recorded 2027-01-01 in the same way, at lunch time with all chairs and meals and no characters. Each value is the median of 4 runs. None of the 8 runs crashed.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.12 ms | 1.13 ms |
+| CPU frame, 95th percentile | 1.52 ms | 1.52 ms |
+| GPU frame, median | 1.08 ms | 1.10 ms |
+| GPU frame, 95th percentile | 1.50 ms | 1.50 ms |
+| Draw calls, highest | 431 | 433 |
+| Triangles, highest | 429,503 | 431,791 |
+| Memory used | 293 MB | 296 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+The Cafeteria is the largest room and has the most draw calls in the environment report, but it is faster than the Library and about as fast as the Classroom.

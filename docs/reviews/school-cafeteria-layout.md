@@ -69,7 +69,7 @@ All 291 meshes match between Blender and Unity within 0.2 mm, and all anchors ca
 
 Approval freezes the list of props for this room.
 
-**Waiting for the owner**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

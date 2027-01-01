@@ -58,4 +58,7 @@ The full numbers are in the [performance baseline](../performance-baseline.md).
 
 Approval finishes the Kitchen and locks the room.
 
-*Waiting for the project owner.*
+**Approved**
+
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

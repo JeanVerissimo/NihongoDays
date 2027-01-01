@@ -51,7 +51,7 @@ The room now has 1 CAM, 1 EXT, 3 CHR, 2 DLG and 7 INT anchors: both doors, black
 
 ## Decision
 
-**Waiting for the owner**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

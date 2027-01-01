@@ -446,7 +446,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 
 | Question | Needed by |
 |---|---|
-| Teacher's gender and age, plus hair and personality ideas for all three | Phase 8 |
+| Hair and personality ideas for Ren and the Teacher (a woman of about 29) | Phase 9 |
 
 ## 18. Execution Checklist
 

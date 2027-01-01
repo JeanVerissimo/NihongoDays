@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.test_girl_a",
+  "level": "main",
+  "body": "student_girl",
+  "height_m": 1.58,
+  "face": "soft",
+  "eyes": "amber",
+  "hair": ["bangs_soft", "twin_tails_long"],
+  "hair_color": "coral_red",
+  "outfit": "uniform_girl",
+  "accessories": ["ribbon_black", "bow_red"],
+  "animations": "cheerful"
+}

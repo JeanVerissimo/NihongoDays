@@ -67,6 +67,8 @@ Worst case for one classroom: 3 main characters and 10 background students are 2
 
 ## Test first
 
+**Done on 2027-01-01 with the VRoid sample girl as a stand-in, waiting for the owner's decision.** See the [test review](reviews/character-kit-test.md). The owner makes the plain girl base later. Finished characters wait for it.
+
 The test answers one question: **can the kit make two girls who look good and clearly different?** It uses one plain base and no final character.
 
 | Step | Work | Passes when |
@@ -134,6 +136,7 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 | Point | Needed by |
 |---|---|
 | **VRoid terms.** The [official guidelines](https://vroid.com/en/studio/guidelines) block automated reading. Search extracts of that page say that commercial use and editing in other software are allowed, unless an item has special clauses. Nobody has checked the full page for this project yet, including the use of one base for several characters. Please read it once | Before the kit test |
-| Teacher: gender and approximate age | Before step 7 |
 | The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
 | Number of background students | Before step 8 |
+
+Answered: the Teacher is a woman of about 29.

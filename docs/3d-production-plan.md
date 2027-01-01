@@ -25,7 +25,7 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
 - Original assets only, except VRoid bases and Mixamo animations.
-- Keep Unity 6000.6.0f1 for this phase and choose an LTS before gameplay starts.
+- Use Unity 6.7 LTS (6000.7.1f1). Production was done with 6000.6.0f1, and the switch came on 2027-01-01, before gameplay.
 - Plan all eight environments. Produce the Home Bedroom pilot, then the Classroom, then review before the other six.
 - Use a rough test character during the pilot. Final characters come later.
 - Characters start in VRoid and are finished in Blender. The school uniform is a vest over a white shirt.
@@ -61,8 +61,8 @@ Inspected on 2027-01-01.
 
 ## 2. Unity Assessment
 
-- **Use 6000.6.0f1 for this phase.** URP 17.6 and Addressables 2.11.2 are available for it, and recent UniVRM includes a 6.6 fix.
-- **Risk:** [6.6 support is listed as ended](https://endoflife.date/unity). Choose an LTS before gameplay starts.
+- **Use Unity 6.7 LTS, 6000.7.1f1, with URP 17.7.** It replaced 6000.6.0f1 after the [trial](reviews/unity-lts-trial.md).
+- **Updates:** stay on 6.7 LTS and test each new 6000.7 version on a copy first.
 - **Limiting the impact:** sources stay in Blender and VRoid, and Unity holds only imports, prefabs and validation scenes. Upgrading then means a re-import and a new light bake.
 - Addressables is **not installed now**. Independent environment folders and stable IDs are enough preparation.
 
@@ -439,7 +439,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 |---|---|---|---|
 | Scripted assets look generic | High | High | G3 sample, small batches, your edits are locked in |
 | Your review time becomes the bottleneck | High | Medium | Contact sheets, one or two gates at a time |
-| Unity 6.6 receives no fixes | High | Medium | Switch to Unity 6.7 LTS before gameplay. The [trial](reviews/unity-lts-trial.md) on a copy worked, and the owner decides |
+| A new Unity version changes the art | Medium | Medium | Test it on a copy and compare pictures of every place, as in the [LTS trial](reviews/unity-lts-trial.md) |
 | VRoid to Blender to Unity data loss | Medium | High | Rough test character in the pilot |
 | VRoid models exceed budget | Medium | Medium | Hair and material limits in the design sheet |
 | Single-drive failure or accidental overwrite destroys art | Medium | High | Review the backup approach before VRoid work starts |

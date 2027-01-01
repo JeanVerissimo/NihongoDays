@@ -12,7 +12,7 @@ namespace NihongoDays.Tooling.Editor
     /// Builds a URP Lit material from the .ndmat file that Blender exports.
     /// Blender stays the only place where a shared material is edited.
     /// </summary>
-    [ScriptedImporter(2, "ndmat")]
+    [ScriptedImporter(3, "ndmat")]
     public sealed class NdMaterialImporter : ScriptedImporter
     {
         const string ShaderPath = "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader";
@@ -72,7 +72,13 @@ namespace NihongoDays.Tooling.Editor
             if (emission.maxColorComponent > 0f)
             {
                 material.EnableKeyword("_EMISSION");
+#if UNITY_6000_7_OR_NEWER
+                // Since 6.7 a surface only glows on screen with its own flag.
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmission
+                    | MaterialGlobalIlluminationFlags.RealtimeDirectEmission;
+#else
                 material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+#endif
                 material.SetColor("_EmissionColor", emission.gamma);
                 SetTexture(context, material, description.emissionMap, "_EmissionMap", null);
             }

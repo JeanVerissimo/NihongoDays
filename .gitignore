@@ -7,6 +7,7 @@
 /unity/*/[Bb]uilds/
 /unity/*/[Uu]ser[Ss]ettings/
 /unity/*/[Mm]emoryCaptures/
+/unity/*/ProjectSettings/PackageManager.policy
 /unity/*/*.csproj
 /unity/*/*.sln
 /unity/*/*.slnx

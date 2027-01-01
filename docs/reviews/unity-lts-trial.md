@@ -1,6 +1,6 @@
-# Trial of Unity 6.7 LTS
+# Trial of Unity 6.7 LTS and the switch
 
-**Status: waiting for the owner's decision.** Tested on 2027-01-01 with Unity 6000.7.1f1 on a copy of the project. The project itself still uses 6000.6.0f1.
+**Status: the owner approved the switch on 2027-01-01. The switched project waits for the owner's review.** The trial used Unity 6000.7.1f1 on a copy of the project. The result of the switch is [at the end](#the-switch).
 
 ## Recommendation
 
@@ -32,23 +32,31 @@ Windows build, 1920 × 1080, seven characters, still camera. Values are the medi
 
 1. **Sky, clouds and distant scenery were black or gray.** Since 6.7, a glowing material needs the extra flag `RealtimeDirectEmission` to glow on screen. Two small changes in `NdMaterialImporter.cs` fix it: the flag, and a new importer version. Tested in the copy.
 2. **All 14 character files failed in the first import.** UniVRM read them before its shader was ready. Importing them again fixed all of them. This can also happen on a fresh copy of the project.
-3. **The speed test reported twice the real number of draw calls.** Unity 6.7 has a new counter that already holds the total, and `FrameTimeProbe.cs` added it to the others. The fix is to leave that counter out. It is not written yet.
+3. **The speed test reported twice the real number of draw calls.** Unity 6.7 has a new counter that already holds the total, and `FrameTimeProbe.cs` added it to the others. The fix leaves that counter out.
 
 The crashes and wrong textures that [some users report](https://discussions.unity.com/t/what-the-hell-happened-to-unity-6-7-lts-import-workers-crash-textures-import-wrong-the-cache-is-broken-and-6000-7-1f1-fixes-nothing/1745216) did not appear here.
 
-## Not tested
+## The switch
 
-- Working in the editor window by hand. Every check ran from the command line
-- A light bake of the other 7 places
-- Whether the [rare crash of the Windows build](../performance-baseline.md#crash-while-measuring) is gone. Nine runs are too few to show that
+The project now uses Unity 6000.7.1f1 with URP 17.7.0. UniVRM stays at 0.131.5. Before the switch, all local art was copied to the backup folder and compared file by file.
 
-## What a switch would do
+The three problems above are corrected in the project. `VrmImportRetry.cs` now imports a character again by itself when its first import fails. In an import from zero it repaired all 14 files.
 
-1. Close the Unity editor and back up the local art.
-2. Make the corrections above and update the version, the packages and the project settings.
-3. Import everything again, which takes a few minutes, and import the character files a second time if needed.
-4. Run all tests, compare the pictures of every place again, and ask for approval before the push.
+| Check after the switch | Result |
+|---|---|
+| Blender, Python and Unity tests | All pass, 453 of them in Unity |
+| Pictures of all 8 places | 31 pictures, largest average difference to 6.6 is still 0.44 of 255 |
+| Speed in all 8 places, still and turning | At most 1.81 ms on the GPU, at most 592 MB of memory |
+| Draw calls | The speed test shows the same numbers as with 6.6 again |
+| Crashes | None in 16 runs |
+| Rebuild and light bake of all 8 places, done in the trial copy | Triangles, draw calls and texture memory equal the approved records. 9 pictures, largest average difference 0.39 of 255 |
 
-Unity 6.7 asks for its terms to be accepted when it is first opened. Only the owner can do that.
+## Good to know
+
+- Unity 6.7 asks for its terms to be accepted when it is first opened. Only the owner can do that
+- The first import prints errors about `.vrm` files before the repair. That is expected
+- `ProjectSettings/PackageManager.policy` is created by Unity and cannot be read as text. It stays out of Git, because it is not clear what it contains
+- Nobody has worked in the 6.7 editor window by hand yet. Every check ran from the command line
+- The [rare crash of the Windows build](../performance-baseline.md#crash-while-measuring) did not appear in 25 runs with 6.7, which are too few to prove that it is gone
 
 Going back is possible: restore the previous commit and import again with 6.6. Version 6.6 should stay installed until the switch is approved.

@@ -107,13 +107,16 @@ namespace NihongoDays.Tooling
             Application.Quit(cpu.Count > 0 ? 0 : 1);
         }
 
-        /// <summary>Unity counts the draw calls of each kind separately, so the total is the sum of all kinds.</summary>
+        /// <summary>
+        /// Unity counts the draw calls of each kind separately, so the total is the sum of all kinds.
+        /// Since 6.7 there is also a counter with the total, which must not be added again.
+        /// </summary>
         static List<ProfilerRecorder> DrawCallCounters()
         {
             var handles = new List<ProfilerRecorderHandle>();
             ProfilerRecorderHandle.GetAvailable(handles);
             return handles.Select(ProfilerRecorderHandle.GetDescription)
-                .Where(d => d.Category == ProfilerCategory.Render && d.Name.EndsWith("Draw Calls Count"))
+                .Where(d => d.Category == ProfilerCategory.Render && d.Name.EndsWith(" Draw Calls Count"))
                 .Select(d => ProfilerRecorder.StartNew(d.Category, d.Name))
                 .ToList();
         }

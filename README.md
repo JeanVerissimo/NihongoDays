@@ -21,7 +21,7 @@ A desktop 3D game for learning Japanese through everyday life at home and school
 
 Except for the GPL scripts in `tools/blender`, these steps are for the owner and for people who have written permission.
 
-You need Python 3.10 or later for the checks, Blender 5.2 for the asset tools and Unity 6000.6.0f1 for the Unity project. Exact versions are in [tool versions](docs/tool-versions.md).
+You need Python 3.10 or later for the checks, Blender 5.2 for the asset tools and Unity 6000.7.1f1 for the Unity project. Exact versions are in [tool versions](docs/tool-versions.md).
 
 ```sh
 python tools/validate/validate.py

@@ -4,9 +4,9 @@ Recorded 2027-01-01. Update this file whenever a tool is upgraded.
 
 | Tool | Version | Notes |
 |---|---|---|
-| Unity Editor | 6000.6.0f1 | Kept for the 3D phase. [Unity 6.7 LTS was tested](reviews/unity-lts-trial.md) on a copy |
+| Unity Editor | 6000.7.1f1 LTS | Replaced 6000.6.0f1 on 2027-01-01 after a [trial](reviews/unity-lts-trial.md) |
 | Unity Hub | 4.0.4 | |
-| URP | 17.6.0 | |
+| URP | 17.7.0 | |
 | UniVRM | 0.131.5 | VRM 1.0 packages `com.vrmc.gltf` and `com.vrmc.vrm`, pinned by Git tag |
 | Blender | 5.2.1 LTS | Embedded Python 3.13.13 |
 | Blender VRM add-on | 4.10.2 | |
@@ -23,7 +23,7 @@ git config core.longpaths true
 git config core.hooksPath tools/githooks
 ```
 
-Then open `unity/AssetLab` with Unity 6000.6.0f1.
+Then open `unity/AssetLab` with Unity 6000.7.1f1. In the first import, errors about `.vrm` files are normal. The project imports those files a second time by itself and logs the result.
 
 ## Files kept outside Git
 

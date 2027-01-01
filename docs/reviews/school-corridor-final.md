@@ -59,4 +59,7 @@ Approved rooms could not be rebuilt in a fresh clone, because the build scripts 
 
 Approval finishes the Corridor and locks the room.
 
-*Waiting for the project owner.*
+**Approved**
+
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

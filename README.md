@@ -17,7 +17,9 @@ A desktop 3D game for learning Japanese through everyday life at home and school
 
 **Models and textures are not included.** Binary art is kept outside Git, so a clone contains the code and documents only. Tests that need the art are skipped.
 
-## Try it
+## Running the checks
+
+These steps are for the owner and for people who have written permission.
 
 You need Python 3.10 or later for the checks, Blender 5.2 for the asset tools and Unity 6000.6.0f1 for the Unity project. Exact versions are in [tool versions](docs/tool-versions.md).
 
@@ -30,10 +32,12 @@ Open `unity/AssetLab` from Unity Hub. The [asset pipeline](docs/asset-pipeline.m
 
 ## License
 
-The code and documents in this repository are under the [MIT License](LICENSE). You may use, change and share them if you keep the copyright notice.
+**Copyright (c) 2027 Jean Verissimo. All Rights Reserved.**
 
-The license does not cover models, textures, characters or other art that is not in this repository. Third-party items, including Unity packages and Unity template files, keep their own licenses.
+This repository is public for viewing only. You may not use, copy, modify or distribute the code, documents or assets without the owner's explicit written permission. See the [license](LICENSE).
+
+Third-party items, including Unity packages and Unity template files, keep their own licenses.
 
 ## Contributions
 
-This is a personal portfolio project, so pull requests are not accepted. You are welcome to fork it. The assets and tools are built with AI assistance and reviewed by the project owner.
+This is a personal portfolio project, so pull requests are not accepted. The assets and tools are built with AI assistance and reviewed by the project owner.

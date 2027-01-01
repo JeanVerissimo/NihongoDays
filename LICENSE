@@ -1,21 +1,35 @@
-MIT License
+Nihongo Days
+Copyright (c) 2027 Jean Verissimo. All Rights Reserved.
 
-Copyright (c) 2027 Jean Verissimo
+PROPRIETARY LICENSE
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Ownership. This repository and everything in it, including source code,
+   scripts, documents, designs, metadata, models, textures, characters, audio
+   and other assets (the "Work"), belongs to Jean Verissimo (the "Owner"),
+   except for the third-party material described in section 5.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. No permission granted. The Work is published for viewing only. Without the
+   Owner's prior, explicit, written permission, you may not:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   a. use or run the Work, in whole or in part, for any purpose;
+   b. copy, reproduce or download it, except as needed to view it on GitHub;
+   c. modify, translate, adapt or create derivative works from it;
+   d. publish, distribute, sublicense, sell, rent or share it;
+   e. use it to train, test or build datasets for machine learning systems.
+
+3. Requesting permission. Ask the Owner through the GitHub account
+   JeanVerissimo. Permission is valid only if the Owner gives it in writing,
+   and only for the use it describes. Silence is not permission.
+
+4. GitHub. Publishing on GitHub gives other GitHub users the limited rights
+   stated in the GitHub Terms of Service, such as viewing and forking the
+   repository within GitHub. This license grants nothing beyond those rights.
+
+5. Third-party material. Third-party software, packages and template files
+   remain under their own licenses. This license does not claim ownership of
+   them and does not limit any right that those licenses give you. Rights that
+   the law grants and that cannot be excluded are also not affected.
+
+6. No warranty. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE OWNER IS NOT LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE WORK.

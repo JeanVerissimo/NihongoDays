@@ -15,6 +15,8 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | The project will become a public portfolio repository that only the owner can edit |
 | 2027-01-01 | The public repository starts with a fresh history |
 | 2027-01-01 | The project is proprietary, All Rights Reserved. This replaces the MIT License used in the first public commit. Only the Blender scripts in `tools/blender` use the GPL, version 3 or later |
+| 2027-01-01 | Japanese text may use an open-licensed (OFL) font |
+| 2027-01-01 | The library has one `.blend` per asset, not one per category |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -144,7 +146,7 @@ Approved on 2027-01-01. The full rules are in [art direction](art-direction.md).
 
 ## 6. Modular Asset Library
 
-**Blender setup:** one `.blend` per category, assets marked for the Asset Browser, environments use linked collection instances with relative paths.
+**Blender setup:** one `.blend` per asset, so each can be locked separately, assets marked for the Asset Browser, environments use linked collection instances with relative paths.
 
 | Group | Contents | First needed by |
 |---|---|---|
@@ -439,7 +441,6 @@ For every gate the agent gives you files to open, steps, expected result and kno
 
 | Question | Needed by |
 |---|---|
-| Font: allow an open-licensed (OFL) Japanese font, or hand-drawn lettering only? | Phase 4 |
 | Teacher's gender and age, plus hair and personality ideas for all three | Phase 8 |
 | Which club is the Club Room for? | That room's brief |
 

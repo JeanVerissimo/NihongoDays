@@ -1,0 +1,36 @@
+{
+  "id": "nd.arch.home.wall_solid_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.12,
+    2.4
+  ],
+  "triangles": [
+    44
+  ],
+  "materials": [
+    "M_Trim_White",
+    "M_Wall_Cream"
+  ],
+  "textures": [
+    "T_WallHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallSolid180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/wall_solid_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_WallSolid180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

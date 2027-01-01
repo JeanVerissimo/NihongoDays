@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.home.window_sliding",
+  "version": 1,
+  "category": "architecture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.36,
+    0.155,
+    1.185
+  ],
+  "triangles": [
+    968
+  ],
+  "materials": [
+    "M_Glass_Clear",
+    "M_Metal_Satin",
+    "M_Trim_White"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_WindowSliding_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/window_sliding.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_WindowSliding.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

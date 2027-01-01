@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.home.wall_corner",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.1,
+    0.1,
+    2.4
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Wall_Cream"
+  ],
+  "textures": [
+    "T_WallHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallCorner_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/wall_corner.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_WallCorner.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

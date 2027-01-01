@@ -95,7 +95,7 @@ def describe_material(material) -> dict:
     def color(socket, factor=1.0):
         return [round(c * factor, 5) for c in shader[socket].default_value[:3]]
 
-    return {
+    description = {
         "baseColor": [1.0, 1.0, 1.0] if "BaseColor" in images else color("Base Color"),
         "metallic": round(shader["Metallic"].default_value, 4),
         "smoothness": round(1 - shader["Roughness"].default_value, 4),
@@ -105,6 +105,8 @@ def describe_material(material) -> dict:
         "maskMap": images.get("Mask", ""),
         "emissionMap": images.get("Emission", ""),
     }
+    opacity = round(shader["Alpha"].default_value, 4)
+    return description if opacity == 1 else {**description, "opacity": opacity}
 
 
 def changed(material: str, description: dict) -> bool:

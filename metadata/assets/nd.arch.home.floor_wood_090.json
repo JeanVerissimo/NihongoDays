@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.home.floor_wood_090",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.9,
+    0.1
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Floor_Oak"
+  ],
+  "textures": [
+    "T_FloorHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_FloorWood090_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/floor_wood_090.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_FloorWood090.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

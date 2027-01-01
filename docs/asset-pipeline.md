@@ -17,10 +17,20 @@ How one asset gets from Blender to Unity. Environments and characters get their 
 blender --background --python-exit-code 1 --python tools/blender/export_asset.py -- <id>
 blender --background --python-exit-code 1 --python tools/blender/preview_asset.py -- <id>
 blender --background --python-exit-code 1 --python tools/blender/test_blender_tools.py
+blender --background --python-exit-code 1 --python tools/blender/test_home_kit.py
 python tools/validate/validate.py
 ```
 
 Previews go to `renders/`, which Git ignores.
+
+## Home kit
+
+`home_materials.py` paints the shared textures, and `build_home_architecture.py` builds the walls, floor, ceiling, door and window. Each asset has its own `.blend` in `art/library/home`, so one asset can be edited and locked without blocking the others.
+
+- Modules start at a grid corner. Walls run along x, and their room side faces -Y at y = 0.
+- The door and the window use the same position as their wall module.
+- Place ceiling modules at the ceiling height. Their pivot is on the underside.
+- Put `wall_corner` behind every outer corner, so that no light leaks in.
 
 ## What the exporter does
 
@@ -34,6 +44,8 @@ Previews go to `renders/`, which Git ignores.
 - `NdMaterialImporter` builds a URP Lit material from each `.ndmat` file. These materials are read-only in Unity. Change them in Blender and export again.
 
 Models, textures and `.blend` files stay local and are not in Git. Keep each `.meta` file next to its asset when you copy or back it up, because it holds the links between models and materials.
+
+- `RoomShell.Merge` joins placed wall, floor and ceiling modules into continuous surfaces before light baking. Without it, every joint shows up as a line. White trim, doors, windows and other thin parts use light probes instead of lightmaps.
 
 ## Axes
 

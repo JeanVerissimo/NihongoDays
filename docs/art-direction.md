@@ -13,7 +13,7 @@ Status: **approved at gate G3 on 2027-01-01.** The project owner chose style A, 
 | Bake soft light with tinted shadows | Use black shadows or leave dark smudges in corners |
 | Use MToon with thin outlines on characters, lit so that skin keeps its natural color | Let sunlight or room light burn out a character |
 
-The samples still have dark smudges where walls meet. The pilot room must fix them.
+The samples had dark smudges where walls meet. They came from the strong default ambient occlusion effect and from separate lightmap patches. Keep the effect weak and short (0.3 strength, 0.1 m radius in `PC_Renderer`) and merge the room shell before baking.
 
 ## Style samples
 

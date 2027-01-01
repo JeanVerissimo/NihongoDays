@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Painted textures and shared materials for the home.
+
+Run it to paint the textures again:
+blender --background --python-exit-code 1 --python tools/blender/home_materials.py
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+
+import nd_build as build  # noqa: E402
+
+# Repeats per meter. Floor and paint repeat with the 0.90 m grid, so modules join without a visible step.
+FLOOR_SCALE, PAINT_SCALE, WOOD_SCALE = 1 / 1.8, 1 / 0.9, 1 / 2
+
+
+def noise(rng, px, blur_x, blur_y):
+    """Seamless noise with mean 0 and deviation 1. The blur is in pixels."""
+    wave = np.fft.fftfreq(px)
+    smooth = np.exp(-2 * np.pi ** 2 * ((wave[None] * blur_x) ** 2 + (wave[:, None] * blur_y) ** 2))
+    values = np.real(np.fft.ifft2(np.fft.fft2(rng.normal(size=(px, px))) * smooth))
+    return (values - values.mean()) / values.std()
+
+
+def tint(color, shade, strength=(1, 1, 1)):
+    return np.array(color) * (1 + shade[..., None] * np.array(strength))
+
+
+def grain(rng, px):
+    """Faint lines along u."""
+    return noise(rng, px, 60, 1.2) * 0.018 + noise(rng, px, 140, 3) * 0.018 + noise(rng, px, 45, 22) * 0.028
+
+
+def paint_wall(px=512):
+    rng = np.random.default_rng(11)
+    shade = noise(rng, px, 46, 34) * 0.006 + noise(rng, px, 14, 10) * 0.003
+    return tint((0.955, 0.925, 0.855), shade, (0.8, 1, 1.25))
+
+
+def paint_wood(px=1024):
+    return tint((0.84, 0.68, 0.49), grain(np.random.default_rng(5), px))
+
+
+def paint_floor(px=1024, rows=18):
+    """Boards 0.10 m wide and 0.90 m long, with staggered ends."""
+    rng = np.random.default_rng(7)
+    edges = np.round(np.linspace(0, px, rows + 1)).astype(int)
+    shade, warmth, gap = np.zeros((px, px)), np.zeros((px, px)), np.zeros((px, px))
+    for low, high in zip(edges, edges[1:]):
+        start = rng.integers(0, px)
+        for half in range(2):
+            columns = (start + half * px // 2 + np.arange(px // 2)) % px
+            shade[low:high, columns] = rng.normal() * 0.030
+            warmth[low:high, columns] = rng.normal() * 0.008
+            gap[low:high, columns[:3]] = 1
+        gap[low:low + 3] = 1
+    color = tint((0.80, 0.64, 0.46), shade + grain(rng, px))
+    color *= 1 + warmth[..., None] * np.array([1, 0, -1])
+    return color * (1 - 0.26 * gap[..., None] * np.array([0.8, 1, 1.1]))
+
+
+TEXTURES = {"T_WallHome_BaseColor": paint_wall, "T_WoodLight_BaseColor": paint_wood,
+            "T_FloorHome_BaseColor": paint_floor}
+
+# Flat colors are linear RGB.
+MATERIALS = {
+    "M_Wall_Cream": dict(maps=["T_WallHome_BaseColor"], roughness=0.92),
+    "M_Floor_Oak": dict(maps=["T_FloorHome_BaseColor"], roughness=0.66),
+    "M_Wood_Light": dict(maps=["T_WoodLight_BaseColor"], roughness=0.72),
+    "M_Trim_White": dict(color=(0.93, 0.89, 0.79), roughness=0.65),
+    "M_Metal_Satin": dict(color=(0.48, 0.40, 0.28), metallic=0.6, roughness=0.45),
+    "M_Glass_Clear": dict(color=(0.80, 0.90, 0.95), roughness=0.08, opacity=0.14),
+}
+
+
+def get(name: str) -> bpy.types.Material:
+    """A shared material, created on first use in the open file."""
+    if name not in bpy.data.materials:
+        values = dict(MATERIALS[name])
+        values["maps"] = [bpy.data.images.get(m) or build.load_image(m) for m in values.pop("maps", [])]
+        build.material(name, **values)
+    return bpy.data.materials[name]
+
+
+def paint_textures() -> None:
+    for name, paint in TEXTURES.items():
+        color = np.clip(paint(), 0, 1)
+        image = bpy.data.images.new(name, color.shape[1], color.shape[0])
+        image.pixels.foreach_set(np.dstack([color, np.ones(color.shape[:2])]).astype(np.float32).ravel())
+        build.save_image(image)
+        print("PAINTED", name)
+
+
+if __name__ == "__main__":
+    paint_textures()

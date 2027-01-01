@@ -30,10 +30,10 @@ def render(metadata: dict) -> None:
     radius = float(((high - low) ** 2).sum() ** 0.5) / 2
 
     world = bpy.data.worlds.new("Preview")
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.75, 0.80, 0.86, 1)
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.50, 0.54, 0.60, 1)
     scene.world = world
     sun = bpy.data.objects.new("Preview_Sun", bpy.data.lights.new("Preview_Sun", "SUN"))
-    sun.data.energy = 3
+    sun.data.energy = 1.6
     sun.rotation_euler = (0.7, 0.2, 0.6)
     camera = bpy.data.objects.new("Preview_Camera", bpy.data.cameras.new("Preview_Camera"))
     for obj in (sun, camera):

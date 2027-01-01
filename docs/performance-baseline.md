@@ -28,3 +28,28 @@ These results come from an RTX 5060. They do not show how the project runs on th
 ```sh
 Builds/Probe/AssetLab.exe -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -ndProbe result.json
 ```
+
+To measure one room, rebuild it first, then build the player for its scene with the project closed. Run from `unity/AssetLab`:
+
+```sh
+Unity.exe -batchmode -quit -projectPath . -executeMethod NihongoDays.Tooling.Editor.ProbeBuild.Build -ndScene Assets/Art/Environments/HomeBedroom/Generated/HomeBedroom.unity
+```
+
+Add `-ndProbeTurn` to the player command to turn the camera once around during the samples.
+
+## Home Bedroom
+
+Recorded 2027-01-01 with the same hardware and settings, an Intel Core i5-14400F, and no characters in the room. Each value is the middle one of 3 runs. The runs differed by 0.05 ms or less.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.08 ms | 1.11 ms |
+| CPU frame, 95th percentile | 1.45 ms | 1.46 ms |
+| GPU frame, median | 1.04 ms | 1.09 ms |
+| GPU frame, 95th percentile | 1.42 ms | 1.43 ms |
+| Draw calls, highest | 216 | 308 |
+| Triangles, highest | 88,933 | 142,805 |
+| Memory used | 294 MB | 296 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+The GPU time is well below the provisional limit of 6 ms. Draw calls and triangles are higher than in the environment report because the build also counts shadows, the depth pass and screen effects.

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Write the layout of an environment for Unity. All numbers in the layout use Unity axes."""
 import json
+import math
 from pathlib import Path
 
 import bpy
@@ -47,11 +48,17 @@ def light_mode(record: dict) -> str:
     return "lightmap" if not record["interactive"] and max(record["dimensions_m"]) >= LIGHTMAP_SIZE else "probe"
 
 
+def part_name(part) -> str:
+    """The name in the library. Copies of posed parts may have a number at the end."""
+    return part.name if part.library else part.data.name
+
+
 def find_record(obj, records: dict) -> tuple[dict | None, str]:
     """The library record of a placed object, or what is wrong with it."""
     source = obj.instance_collection
     # Either the whole collection is linked, or a local one holds the linked meshes.
-    linked = {source.library} if source and source.library else {o.library for o in source.all_objects} if source else {None}
+    linked = {source.library} if source and source.library else \
+        {o.library or (o.data and o.data.library) for o in source.all_objects} if source else {None}
     if obj.type != "EMPTY" or len(linked) != 1 or None in linked:
         return None, "is not a linked library asset"
     path = linked.pop().filepath
@@ -61,7 +68,7 @@ def find_record(obj, records: dict) -> tuple[dict | None, str]:
     if not path.startswith("//"):
         return None, f"link must be relative: {path}"
     record = records.get(file)
-    if record is None or f"SM_{asset_name(record)}_LOD0" not in source.all_objects:
+    if record is None or f"SM_{asset_name(record)}_LOD0" not in {part_name(o) for o in source.all_objects}:
         return None, f"no asset ID for {source.name} in {path}"
     return record, ""
 
@@ -81,13 +88,16 @@ def read_placed(records: dict) -> tuple[list[dict], list[dict], list[str]]:
         entries.append({
             "name": obj.name, "id": record["id"], "model": record["export"].removeprefix("unity/AssetLab/"),
             "light": light_mode(record), "position": unity_point(position),
-            "rotation": unity_rotation(rotation.to_matrix()), "scale": numbers((scale.x, scale.z, scale.y))})
-        for part in sorted(obj.instance_collection.all_objects, key=lambda o: o.name):
-            if part.name.endswith("_LOD0"):
+            "rotation": unity_rotation(rotation.to_matrix()), "scale": numbers((scale.x, scale.z, scale.y)),
+            "parts": [{"name": part_name(p), "position": unity_point(p.location),
+                       "rotation": unity_rotation(p.matrix_basis.to_3x3())}
+                      for p in sorted(obj.instance_collection.all_objects, key=part_name) if p.get("posed")]})
+        for part in sorted(obj.instance_collection.all_objects, key=part_name):
+            if part_name(part).endswith("_LOD0"):
                 # Library objects have no parents, so their own transform is enough.
                 matrix = obj.matrix_world @ part.matrix_basis
                 corners = [unity_point(matrix @ Vector(c)) for c in part.bound_box]
-                parts.append({"name": f"{obj.name}/{part.name}", "corners": [v for c in corners for v in c]})
+                parts.append({"name": f"{obj.name}/{part_name(part)}", "corners": [v for c in corners for v in c]})
     return entries, parts, errors
 
 
@@ -98,6 +108,19 @@ def read_anchors() -> list[dict]:
         target = obj.get("target")
         result.append({"name": obj.name, "target": target.name if target else "", "position": unity_point(position),
                        "rotation": unity_rotation(rotation.to_matrix())})
+    return result
+
+
+def read_lights() -> list[dict]:
+    result = []
+    for obj in sorted(bpy.data.collections["Lights"].all_objects, key=lambda o: o.name):
+        light, matrix = obj.data, obj.matrix_world
+        result.append({
+            "name": obj.name, "target": obj.parent.name if obj.parent else "", "position": unity_point(matrix.translation),
+            "direction": unity_point((matrix.to_3x3() @ Vector((0, 0, -1))).normalized()), "color": numbers(light.color),
+            # Blender uses watts in all directions, Unity the brightness of a white surface at 1 m.
+            "intensity": round(light.energy / (4 * math.pi ** 2), 4), "range": round(light.cutoff_distance, 4),
+            "angle": round(math.degrees(light.spot_size), 2)})
     return result
 
 
@@ -115,7 +138,7 @@ def layout_text(layout: dict) -> str:
 
 def export_environment(metadata: dict, update_materials: bool = False) -> list[str]:
     """Check and export the open environment. Returns warnings and writes nothing if a check fails."""
-    missing = [c for c in ("Placed", "Anchors", "Preview") if c not in bpy.data.collections]
+    missing = [c for c in ("Placed", "Anchors", "Lights", "Preview") if c not in bpy.data.collections]
     if missing or "Sun" not in bpy.data.objects:
         raise SystemExit("ERROR this file does not follow the environment template")
     bpy.context.view_layer.update()
@@ -128,10 +151,10 @@ def export_environment(metadata: dict, update_materials: bool = False) -> list[s
         errors += report.errors + different
         warnings = report.warnings
     layout = {
-        "format": 1, "id": metadata["id"], "name": name, "size_m": metadata["size_m"],
+        "format": 2, "id": metadata["id"], "name": name, "size_m": metadata["size_m"],
         "sun": unity_point(bpy.data.objects["Sun"].matrix_world.to_3x3() @ Vector((0, 0, -1))),
         "unique": (export.parent / f"SM_{name}.fbx").as_posix().removeprefix("unity/AssetLab/") if descriptions else "",
-        "assets": entries, "anchors": read_anchors()}
+        "assets": entries, "anchors": read_anchors(), "lights": read_lights()}
     updated = {**metadata, "dependencies": sorted({e["id"] for e in entries})}
     if not errors:
         errors = environment_errors(updated, layout)

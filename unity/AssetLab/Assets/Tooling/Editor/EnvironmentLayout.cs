@@ -10,13 +10,31 @@ namespace NihongoDays.Tooling.Editor
     [Serializable]
     public sealed class EnvironmentLayout
     {
-        public const int Format = 1;
+        public const int Format = 2;
 
         [Serializable]
         public sealed class Placed
         {
             public string name, id, model, light;
             public float[] position, rotation, scale;
+            public Part[] parts;
+        }
+
+        /// <summary>A moving part in another pose than in the model, relative to its asset.</summary>
+        [Serializable]
+        public sealed class Part
+        {
+            public string name;
+            public float[] position, rotation;
+        }
+
+        /// <summary>A spotlight that belongs to a placed asset, such as the bulb of a lamp.</summary>
+        [Serializable]
+        public sealed class Spotlight
+        {
+            public string name, target;
+            public float[] position, direction, color;
+            public float intensity, range, angle;
         }
 
         [Serializable]
@@ -31,6 +49,7 @@ namespace NihongoDays.Tooling.Editor
         public float[] size_m, sun;
         public Placed[] assets;
         public Anchor[] anchors;
+        public Spotlight[] lights;
 
         /// <summary>Width, height and depth. The room reaches from the origin toward -X and -Z.</summary>
         public Vector3 Size => new(size_m[0], size_m[2], size_m[1]);

@@ -44,6 +44,8 @@ def room(metadata: dict) -> None:
     env.place(HOME + "chair_study", (0.95, 1.60, 0), -70)
     env.place(HOME + "curtain_window", (0, 0.9, 0), 90)
     lamp = env.place(HOME + "lamp_desk", (-0.46, 0.08, 0.72), on=desk)
+    env.spotlight("LampLight", (0.12, -0.06, 0.36), (0.37, 0, -0.93), lamp, (1, 0.7, 0.4), 3, 0.8, 110)
+    env.place(HOME + "clock_wall", (0.9, 2.7, 1.85), pose={"HandHour": (0, 215, 0), "HandMinute": (0, 60, 0)})
     book = env.place(SHARED + "book_japanese", (0.05, -0.08, 0.72), 5, on=desk)
     env.place(SHARED + "pencil", (0.03, 0.02, 0.016), 38, on=book)
     # A pencil that leans in every direction tests the full rotation.

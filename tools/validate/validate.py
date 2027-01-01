@@ -35,9 +35,13 @@ FIELDS = {
                    "materials": list, "max_texture_px": int, "expressions": list, "dependencies": list},
 }
 LAYOUT = {"format": int, "id": str, "name": str, "size_m": list, "sun": list, "unique": str,
-          "assets": list, "anchors": list}
+          "assets": list, "anchors": list, "lights": list}
 ANCHOR = {"name": str, "target": str, "position": list, "rotation": list}
-PLACED = {"name": str, "id": str, "model": str, "light": str, "position": list, "rotation": list, "scale": list}
+PLACED = {"name": str, "id": str, "model": str, "light": str, "position": list, "rotation": list, "scale": list,
+          "parts": list}
+PART = {"name": str, "position": list, "rotation": list}
+LIGHT = {"name": str, "target": str, "position": list, "direction": list, "color": list,
+         "intensity": (int, float), "range": (int, float), "angle": (int, float)}
 
 
 def is_type(value, expected) -> bool:
@@ -116,7 +120,10 @@ def check_layout(layout: dict, environment: dict, assets: dict[str, dict]) -> li
     """Check a layout against its environment and the asset records. Positions use Unity axes."""
     errors = check_fields(layout, LAYOUT)
     if not errors:
-        for entry, fields in [(a, PLACED) for a in layout["assets"]] + [(a, ANCHOR) for a in layout["anchors"]]:
+        entries = [(e, kind) for group, kind in (("assets", PLACED), ("anchors", ANCHOR), ("lights", LIGHT))
+                   for e in layout[group]]
+        entries += [(p, PART) for a in layout["assets"] if isinstance(a.get("parts"), list) for p in a["parts"]]
+        for entry, fields in entries:
             errors += [f"layout entry {entry.get('name')}: {e}" for e in check_fields(entry, fields)]
     if errors:
         return errors
@@ -124,7 +131,7 @@ def check_layout(layout: dict, environment: dict, assets: dict[str, dict]) -> li
         errors.append("the layout belongs to another environment or size. Export it again")
     if sorted({a["id"] for a in layout["assets"]}) != sorted(environment["dependencies"]):
         errors.append("dependencies do not match the layout. Export it again")
-    names = [e["name"] for e in layout["assets"] + layout["anchors"]]
+    names = [e["name"] for e in layout["assets"] + layout["anchors"] + layout["lights"]]
     errors += [f"duplicate name '{n}' in the layout" for n in sorted({n for n in names if names.count(n) > 1})]
 
     width, depth, height = environment["size_m"]
@@ -134,6 +141,8 @@ def check_layout(layout: dict, environment: dict, assets: dict[str, dict]) -> li
             errors.append(f"{entry['name']} is outside the room")
     for entry in layout["assets"]:
         errors += check_placed(entry, assets.get(entry["id"]))
+    placed = {a["name"] for a in layout["assets"]}
+    errors += [f"{e['name']}: a light needs a placed asset as its owner" for e in layout["lights"] if e["target"] not in placed]
     return errors + check_anchors(layout, assets)
 
 
@@ -148,6 +157,8 @@ def check_placed(entry: dict, record: dict | None) -> list[str]:
         errors.append(f"{name}: the name must be the asset name plus a two-digit number")
     if min(entry["scale"]) <= 0:
         errors.append(f"{name}: must not be mirrored")
+    if entry["parts"] and not record["interactive"]:
+        errors.append(f"{name}: only interactive assets have moving parts")
     if record["size_class"] == "module":
         grid, (x, _, z) = STANDARDS["module_grid_m"], entry["position"]
         turn = [abs(v) for v in entry["rotation"]]

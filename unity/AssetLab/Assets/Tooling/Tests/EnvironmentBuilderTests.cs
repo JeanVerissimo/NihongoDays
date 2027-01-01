@@ -73,6 +73,55 @@ namespace NihongoDays.Tooling.Tests
         }
 
         [Test]
+        public void MovingPartsKeepTheirPose()
+        {
+            // Ten past seven: seen from the room, which is toward Unity's +Z here, the hands turn clockwise.
+            var clock = Find("Assets/ClockWall_01");
+            var right = Vector3.Cross(clock.forward, Vector3.up); // The viewer's right
+            foreach (var (part, degrees) in new[] { ("HandHour", 215f), ("HandMinute", 60f) })
+            {
+                var hand = clock.Find($"SM_ClockWall_{part}_LOD0");
+                var expected = right * Mathf.Sin(degrees * Mathf.Deg2Rad) + Vector3.up * Mathf.Cos(degrees * Mathf.Deg2Rad);
+                Assert.That(Vector3.Angle(hand.up, expected), Is.LessThan(0.1f), part);
+            }
+        }
+
+        [Test]
+        public void LampLightBelongsToTheLampAndShinesDown()
+        {
+            var light = Find("Assets/LampDesk_01/LampLight").GetComponent<Light>();
+            Assert.That(light.type, Is.EqualTo(LightType.Spot));
+            Assert.That(Vector3.Dot(light.transform.forward, Vector3.down), Is.GreaterThan(0.9f));
+            Assert.That(light.transform.position.y, Is.EqualTo(0.72f + 0.36f).Within(0.001f));
+        }
+
+        [Test]
+        public void CharacterExposureDimsColorsAndCanBeUndone()
+        {
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var material = new Material(Shader.Find("VRM10/Universal Render Pipeline/MToon10")) { color = Color.white };
+            try
+            {
+                var item = body.GetComponent<MeshRenderer>();
+                item.sharedMaterial = material;
+                var block = new MaterialPropertyBlock();
+                var exposure = body.AddComponent<CharacterExposure>();
+                exposure.Apply(0.5f);
+                item.GetPropertyBlock(block, 0);
+                Assert.That(block.GetColor("_Color").linear.r, Is.EqualTo(0.5f).Within(0.01f));
+                Assert.That(material.color, Is.EqualTo(Color.white), "the material itself stays the same");
+                exposure.Apply(1f);
+                item.GetPropertyBlock(block, 0);
+                Assert.That(block.GetColor("_Color").linear.r, Is.EqualTo(1f).Within(0.01f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(body);
+                Object.DestroyImmediate(material);
+            }
+        }
+
+        [Test]
         public void MeshesAreSharedWithTheLibrary()
         {
             foreach (var filter in Find("Assets").GetComponentsInChildren<MeshFilter>())

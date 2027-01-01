@@ -29,6 +29,10 @@ namespace NihongoDays.Tooling.Editor
         public float ceilingFill = 1.2f;
         public float floorFill = 0.8f;
 
+        [Header("Characters")]
+        [Tooltip("Share of the light that MToon characters take, so that skin and white cloth keep their color.")]
+        [Range(0f, 1f)] public float characterExposure = 0.45f;
+
         [Header("Camera and baking")]
         public Color background = new(0.84f, 0.92f, 0.99f);
         public VolumeProfile post;

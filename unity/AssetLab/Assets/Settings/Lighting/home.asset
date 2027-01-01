@@ -23,6 +23,7 @@ MonoBehaviour:
   fillColor: {r: 0.97, g: 0.98, b: 1, a: 1}
   ceilingFill: 1.2
   floorFill: 0.8
+  characterExposure: 0.45
   background: {r: 0.84, g: 0.92, b: 0.99, a: 1}
   post: {fileID: 11400000, guid: 51fadee5167a50444bac11f847d3b823, type: 2}
   baking: {fileID: 4890085278179872738, guid: 8842414f2bc52c649b8fb862e5d4b044, type: 2}

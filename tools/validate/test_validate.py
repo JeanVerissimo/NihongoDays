@@ -106,12 +106,14 @@ class MetadataTests(unittest.TestCase):
         records = {a["id"]: a for a in (lamp, wall)}
         place = {"position": [-0.9, 0.0, -0.45], "rotation": [0.0, 0.707107, 0.0, 0.707107]}
         assets = [{"name": f"{n}_01", "id": r["id"], "model": r["export"].removeprefix("unity/AssetLab/"), "light": "probe",
-                   "scale": [1.0, 1.0, 1.0], **copy.deepcopy(place)} for n, r in (("Lamp", lamp), ("Wall", wall))]
+                   "scale": [1.0, 1.0, 1.0], "parts": [], **copy.deepcopy(place)} for n, r in (("Lamp", lamp), ("Wall", wall))]
         anchors = [{"name": f"ANC_{t}_A_01", "target": "Lamp_01" if t == "INT" else "", **copy.deepcopy(place)}
                    for t in ("CAM", "CHR", "EXT", "INT")]
         environment = {**CLASSROOM, "dependencies": list(records), **metadata}
-        layout = {"format": 1, "id": CLASSROOM["id"], "name": "Classroom", "size_m": [7.2, 9.0, 3.0],
-                  "sun": [0.0, -1.0, 0.0], "unique": "", "assets": assets, "anchors": anchors}
+        light = {"name": "LampLight", "target": "Lamp_01", "position": [-0.9, 1.0, -0.45], "direction": [0.0, -1.0, 0.0],
+                 "color": [1.0, 0.7, 0.4], "intensity": 0.1, "range": 1.0, "angle": 90.0}
+        layout = {"format": 2, "id": CLASSROOM["id"], "name": "Classroom", "size_m": [7.2, 9.0, 3.0],
+                  "sun": [0.0, -1.0, 0.0], "unique": "", "assets": assets, "anchors": anchors, "lights": [light]}
         if change:
             change(layout)
         return "\n".join(validate.check_layout(layout, environment, records))
@@ -133,6 +135,10 @@ class MetadataTests(unittest.TestCase):
             (put("assets", 0, position=[0.5, 0, -1]), "outside the room"),
             (put("assets", 1, position=[-1.0, 0, -0.45]), "modules must sit"),
             (put("assets", 1, rotation=[0, 0.1, 0, 0.995]), "modules must sit"),
+            (put("assets", 1, parts=[{"name": "SM_Wall_Door_LOD0"}]), "missing field 'position'"),
+            (put("assets", 1, parts=[{"name": "SM_Wall_Door_LOD0", "position": [0, 0, 0], "rotation": [0, 0, 0, 1]}]),
+             "only interactive assets have moving parts"),
+            (put("lights", 0, target=""), "needs a placed asset as its owner"),
             (put("anchors", 0, name="ANC_CAM_A_1"), "bad anchor name"),
             (put("anchors", 0, name="ANC_FOO_A_01"), "bad anchor name"),
             (put("anchors", 1, name="ANC_CAM_A_01"), "duplicate name"),

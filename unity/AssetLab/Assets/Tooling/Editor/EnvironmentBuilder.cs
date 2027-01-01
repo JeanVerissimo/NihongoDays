@@ -92,6 +92,13 @@ namespace NihongoDays.Tooling.Editor
                 var item = Instantiate(entry.model, entry.name, assets, entry.light == "lightmap");
                 item.transform.SetPositionAndRotation(EnvironmentLayout.Vector(entry.position), EnvironmentLayout.Rotation(entry.rotation));
                 item.transform.localScale = EnvironmentLayout.Vector(entry.scale);
+                foreach (var pose in entry.parts)
+                {
+                    var part = item.transform.Find(pose.name);
+                    if (part == null) throw new InvalidOperationException($"{entry.name}: the model has no part {pose.name}");
+                    part.localPosition = EnvironmentLayout.Vector(pose.position);
+                    part.localRotation = EnvironmentLayout.Rotation(pose.rotation);
+                }
                 placed.Add(entry.name, item.transform);
                 if (entry.light == "shell") shell.Add(item);
             }
@@ -108,7 +115,23 @@ namespace NihongoDays.Tooling.Editor
                 anchor.type = Enum.Parse<AnchorType>(entry.name.Split('_')[1]);
                 if (entry.target != "") anchor.target = placed[entry.target];
             }
+            foreach (var entry in layout.lights) AddSpotlight(entry, placed[entry.target]);
             return root;
+        }
+
+        static void AddSpotlight(EnvironmentLayout.Spotlight entry, Transform owner)
+        {
+            var light = new GameObject(entry.name).AddComponent<Light>();
+            light.transform.SetParent(owner);
+            light.transform.SetPositionAndRotation(EnvironmentLayout.Vector(entry.position),
+                Quaternion.LookRotation(EnvironmentLayout.Vector(entry.direction)));
+            light.type = LightType.Spot;
+            light.color = new Color(entry.color[0], entry.color[1], entry.color[2]).gamma;
+            light.intensity = entry.intensity;
+            light.range = entry.range;
+            light.spotAngle = entry.angle;
+            light.innerSpotAngle = entry.angle * 0.5f;
+            light.lightmapBakeType = LightmapBakeType.Realtime; // So that it can be switched off.
         }
 
         static Transform Child(GameObject parent, string name)
@@ -135,6 +158,7 @@ namespace NihongoDays.Tooling.Editor
         {
             var size = layout.Size;
             var lighting = new GameObject("Lighting");
+            lighting.AddComponent<RoomLight>().characterExposure = preset.characterExposure;
             var sun = Child(lighting, "Sun").gameObject.AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.color = preset.sunColor;

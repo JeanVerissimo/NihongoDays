@@ -39,12 +39,15 @@ Later changes can also be made by hand in Blender. Set `locked: true` in the met
 |---|---|
 | `Placed` | Linked library assets, one instance per object. Assets dragged in from the Asset Browser as linked collections work too |
 | `Anchors` | Arrows that point where the camera, character or player faces |
+| `Lights` | Spotlights that belong to a placed asset, such as the light of a lamp |
 | `Preview` | The sun. Only its direction is exported |
 | `SM_<Name>` | Geometry that only this room has. It may be empty |
 
 - The room starts at the origin and grows along +X and +Y.
 - Name placed objects after their asset plus a number, such as `DeskStudy_01`.
 - An object can be the parent of another one. Move the desk, and the lamp on it moves too.
+- To show a moving part in another position, use `pose`, for example `place(..., pose={"HandHour": (0, 215, 0)})`. Only interactive assets have moving parts.
+- To add a light, call `nd_env.spotlight`. Its position is relative to the asset that carries it, so it follows the lamp. In Unity these lights cast no shadows.
 - An `INT` anchor has a custom property `target` that points to its asset.
 
 ## What Unity creates
@@ -61,9 +64,13 @@ Every anchor becomes an object with an `EnvironmentAnchor` component. It holds t
 
 The light comes from a preset named after the area, such as `Assets/Settings/Lighting/home.asset`. All home rooms share it. The school preset follows with the Classroom.
 
+## Characters in a room
+
+The materials of VRM characters take in more light than the materials of the room, so skin and white cloth would burn out in the sun. Add the `CharacterExposure` component to the top object of the character. It reads `characterExposure` from the light preset of the room and dims the character without changing its materials.
+
 ## Measurements
 
-The report counts everything in the room at full detail, without culling or batching and without shadows. Real draw calls also depend on the camera and the shadows, so Phase 6 measures them in a build.
+The report counts everything in the room at full detail, without culling or batching and without shadows. Real draw calls also depend on the camera and the shadows, so they are measured in a Windows build. See [performance baseline](performance-baseline.md).
 
 ## The test room
 

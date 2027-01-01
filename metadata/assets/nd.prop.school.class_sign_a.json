@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.class_sign_a",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.016,
+    0.212,
+    0.432
+  ],
+  "triangles": [
+    112
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Print_School"
+  ],
+  "textures": [
+    "T_PrintSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_ClassSignA_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/class_sign_a.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ClassSignA.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

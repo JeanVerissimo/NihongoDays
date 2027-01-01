@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2027 Jean Verissimo
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build the ceiling light, curtains, notices, chalk and the writing on the blackboard.
+"""Build the small things of the school: lights, curtains, notices, chalk, signs, the sink and the fire extinguisher.
 Paint the textures first with school_materials.py and school_print.py.
 
 blender --background --python-exit-code 1 --python tools/blender/build_school_props.py [-- <id> ...]
@@ -21,7 +21,8 @@ from mathutils import Matrix  # noqa: E402
 import home_materials as shared  # noqa: E402
 import nd_build as build  # noqa: E402
 import nd_text  # noqa: E402
-from build_small_props import FRONT, block, rod  # noqa: E402
+from build_school_furniture import tube  # noqa: E402
+from build_small_props import FRONT, block, rod, turned  # noqa: E402
 from home_parts import boards, build_all, colliders, finish, span, surface  # noqa: E402
 from home_print import FONT, SIZE  # noqa: E402
 from school_print import REGIONS, project  # noqa: E402
@@ -123,10 +124,66 @@ def eraser(name, target):
     colliders(name, [span((-0.078, -0.028, 0), (0.078, 0.028, 0.036))], target)
 
 
+
+def class_sign(name, target, region):
+    """A plate that stands out from the wall, with the class on both sides."""
+    pieces = [boards([span((-0.008, -0.212, z), (0.008, 0, z + 0.016)) for z in (-0.216, 0.200)], target, METAL, 0.002)]
+    for turn in (-90, 90):
+        plate = printed(block((-0.0732, -0.006, -0.1953), (0.0732, -0.0005, 0.1953), target), region, FRONT, "navy")
+        x, y, width, height = REGIONS["navy"]
+        for face in plate.data.polygons:  # The edges are longer than the navy area, so they use only its middle.
+            if face.normal.y > -0.5:
+                for loop in face.loop_indices:
+                    uv = plate.data.uv_layers["UV0"].data[loop].uv
+                    for axis, center in enumerate(((x + width / 2) / SIZE, (y + height / 2) / SIZE)):
+                        uv[axis] = center + (uv[axis] - center) * 0.2
+        plate.data.transform(Matrix.Translation((0, -0.125, 0)) @ Matrix.Rotation(math.radians(turn), 4, "Z"))
+        pieces.append(plate)
+    finish(pieces, f"SM_{name}_LOD0")
+    colliders(name, [span((-0.008, -0.212, -0.216), (0.008, 0, 0.216))], target)
+
+
+def sink(name, target):
+    """A tiled wash stand with four taps. It fits below a window."""
+    end, deep = 0.84, 0.48
+    outline = [(0, 0.08), (-deep, 0.08), (-deep, 0.80), (-0.42, 0.80), (-0.42, 0.62), (-0.08, 0.62), (-0.08, 0.86), (0, 0.86)]
+    pieces = [surface(build.prism("Trough", outline, -end, end, target), "M_Tile_Pale", bevel=0.004),
+              boards([span((min(x, x + 0.05), -deep - 0.006, 0.08), (max(x, x + 0.05), 0, 0.865)) for x in (-end - 0.05, end)],
+                     target, "M_Ceramic_White", 0.010, 2),
+              boards([span((-end, -0.42, 0), (end, -0.02, 0.082))], target, "M_Ink_Dark", 0),
+              boards([span((-end + 0.001, -0.419, 0.618), (end - 0.001, -0.081, 0.626))], target, METAL, 0.002)]
+    for x in (-0.63, -0.21, 0.21, 0.63):
+        pieces.append(tube([(x, -0.078, 0.795), (x, -0.215, 0.795), (x, -0.215, 0.735)], target, 0.011, 0.03))
+        pieces.append(turned([(0.007, 0), (0.007, 0.018), (0.021, 0.020), (0.021, 0.032), (0.016, 0.036)], target, METAL,
+                             (x, -0.13, 0.800), sides=10))
+    finish(pieces, f"SM_{name}_LOD0")
+    colliders(name, [span((-end - 0.05, -deep, 0), (end + 0.05, 0, 0.865))], target)
+
+
+def extinguisher(name, target):
+    """It stands on the floor below its sign, with its back to the wall."""
+    at, dark = (0, -0.115), "M_Ink_Dark"
+    pieces = [turned([(0.088, 0), (0.088, 0.018), (0.080, 0.022)], target, dark, (*at, 0), sides=16),
+              turned([(0.066, 0.020), (0.072, 0.030), (0.072, 0.350), (0.060, 0.392), (0.028, 0.418), (0.028, 0.440)], target,
+                     "M_Paint_Red", (*at, 0), sides=16),
+              boards([span((-0.020, -0.135, 0.438), (0.020, -0.095, 0.468)), span((-0.011, -0.205, 0.474), (0.011, -0.095, 0.482)),
+                      span((-0.011, -0.195, 0.450), (0.011, -0.137, 0.458))], target, dark, 0.002),
+              tube([(0.015, at[1], 0.452), (0.098, at[1], 0.452), (0.098, at[1], 0.130)], target, 0.008, sides=6, material=dark),
+              printed(block((-0.073, -0.004, 1.02), (0.073, 0, 1.116), target), "extinguisher", FRONT, "white")]
+    finish(pieces, f"SM_{name}_LOD0")
+    colliders(name, [span((-0.088, -0.205, 0), (0.108, -0.027, 0.482))], target)
+
+
 PREFIX = "nd.prop.school."
 SHEETS_A = [("club", -0.56, 0.03, -0.8), ("timetable", 0.0, 0.17, 0.6), ("goal", 0.50, 0.12, -0.5)]
 SHEETS_B = [("kana", -0.47, 0.13, 0.5), ("library", 0.06, 0.08, -0.9), ("duty", 0.50, 0.12, 0.8)]
+SHEETS_HALL = [("library", -0.58, 0.08, 0.7), ("club", -0.08, 0.02, -0.6), ("goal", 0.50, 0.10, 0.5)]
 BUILDERS = {
+    f"{PREFIX}notices_hall": lambda n, t: notices(n, t, SHEETS_HALL),
+    f"{PREFIX}class_sign_a": lambda n, t: class_sign(n, t, "class_a"),
+    f"{PREFIX}class_sign_b": lambda n, t: class_sign(n, t, "class_b"),
+    f"{PREFIX}sink_hall": sink,
+    f"{PREFIX}fire_extinguisher": extinguisher,
     f"{PREFIX}ceiling_light": ceiling_light,
     f"{PREFIX}curtain_classroom": curtain,
     f"{PREFIX}notices_a": lambda n, t: notices(n, t, SHEETS_A),

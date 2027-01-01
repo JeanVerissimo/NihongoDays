@@ -189,6 +189,34 @@ class FitTests(unittest.TestCase):
         self.assertTrue(all(p.z < school.WINDOW[2] + slope * p.y for p in in_front))
 
 
+    def test_short_wall_continues_the_long_one(self):
+        outlines = []
+        for short_id, name, width in (("wall_panel_180", "WallPanel180", 1.8), ("wall_panel_045", "WallPanel045", 0.45)):
+            build(short_id)
+            self.assertAlmostEqual(limits(f"SM_{name}_LOD0", 0)[1], width, 5)
+            outlines.append({(round(p.y, 4), round(p.z, 4)) for p in points(f"SM_{name}_LOD0") if abs(p.x - width) < 1e-4})
+        self.assertEqual(*outlines)
+
+    def test_hall_door_leaves_fit_the_frame(self):
+        build("door_hall")
+        left, right = (limits(f"SM_DoorHall_Leaf{side}_LOD0", 0) for side in ("Left", "Right"))
+        self.assertGreater(left[0], school.DOOR[0] + 0.03)
+        self.assertLess(right[1], school.DOOR[1] - 0.03)
+        self.assertGreater(left[1], right[0], "no light between the leaves")
+
+    def test_sink_fits_below_a_window(self):
+        build("sink_hall")
+        name = "SM_SinkHall_LOD0"
+        self.assertAlmostEqual(limits(name, 2)[0], 0, 4)
+        self.assertLess(limits(name, 2)[1], school.PANEL - 0.022, "below the sill")
+        self.assertLessEqual(limits(name, 0)[1], school.WIDTH / 2)
+
+    def test_class_signs_hang_above_people(self):
+        for letter in "AB":
+            build(f"class_sign_{letter.lower()}")
+            self.assertGreater(2.36 + limits(f"SM_ClassSign{letter}_LOD0", 2)[0], 2.1)
+
+
 if __name__ == "__main__":
     result = unittest.main(argv=["blender"], exit=False).result
     sys.exit(0 if result.wasSuccessful() else 1)

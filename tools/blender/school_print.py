@@ -28,6 +28,7 @@ BLUE, GREEN, RED = (0.42, 0.55, 0.68), (0.46, 0.62, 0.55), (0.78, 0.42, 0.38)
 REGIONS = {
     **{name: (k * 200, 0, 196, 96) for k, name in enumerate(COLORS)},
     "duty": (0, 104, 215, 304), "library": (219, 104, 213, 304), "kana": (436, 104, 430, 304),
+    "class_a": (870, 104, 150, 400), "class_b": (870, 508, 150, 400), "extinguisher": (870, 912, 150, 100),
     "club": (0, 416, 430, 608), "goal": (436, 416, 430, 200), "timetable": (436, 720, 430, 304),
 }
 WEEK = {"月": "国数英理体音", "火": "英国社数美美", "水": "理英国体数社", "木": "数理音国英家", "金": "社体数英国理"}
@@ -92,6 +93,15 @@ def paint():
     draw(canvas, font, "部員", (x + width / 2, y + 340), 96, COLORS["navy"])
     draw(canvas, font, "募集中！", (x + width / 2, y + 236), 62, COLORS["navy"])
     draw(canvas, font, "見学はいつでもどうぞ", (x + width / 2, y + 78), 36, INK)
+
+    for name, text in (("class_a", "二年一組"), ("class_b", "二年二組")):
+        x, y, width, height = REGIONS[name]
+        fill(canvas, box(x, y, width, height), COLORS["navy"])
+        fill(canvas, box(x + 7, y + 7, width - 14, height - 14), COLORS["white"])
+        draw(canvas, font, text, (x + width / 2, y + height / 2), 86, COLORS["navy"], vertical=True)
+    x, y, width, height = REGIONS["extinguisher"]
+    fill(canvas, box(x, y, width, height), (0.76, 0.20, 0.17))
+    draw(canvas, font, "消火器", (x + width / 2, y + height / 2), 42, COLORS["white"])
 
     for name in ("timetable", "goal", "kana", "duty", "library", "club"):  # Pins
         x, y, width, height = REGIONS[name]

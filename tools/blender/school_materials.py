@@ -49,10 +49,25 @@ def paint_blackboard(px=1024):
     return shared.tint((0.225, 0.345, 0.300), wiped)
 
 
+
+def paint_tile(px=512, tiles=10):
+    """Square tiles of 0.10 m in pale blue."""
+    rng = np.random.default_rng(47)
+    edges = np.round(np.linspace(0, px, tiles + 1)).astype(int)
+    shade, gap = np.zeros((px, px)), np.zeros((px, px))
+    for low, high in zip(edges, edges[1:]):
+        for left, right in zip(edges, edges[1:]):
+            shade[low:high, left:right] = rng.normal() * 0.018
+        gap[low:low + 2] = gap[:, low:low + 2] = 1
+    color = shared.tint((0.72, 0.82, 0.85), shade + shared.noise(rng, px, 12, 12) * 0.006)
+    return color * (1 - gap[..., None]) + np.array((0.90, 0.90, 0.87)) * gap[..., None]
+
+
 TEXTURES = {"T_WallSchool_BaseColor": lambda: shared.paint_wall((0.940, 0.935, 0.910)),
             "T_PanelSchool_BaseColor": paint_panel,
             "T_FloorSchool_BaseColor": lambda: shared.paint_floor((0.77, 0.66, 0.53), rows=24),
             "T_CeilingSchool_BaseColor": paint_ceiling,
+            "T_TileSchool_BaseColor": paint_tile,
             "T_Blackboard_BaseColor": paint_blackboard,
             "T_WoodPale_BaseColor": lambda: shared.paint_wood(PALE)}
 
@@ -64,6 +79,8 @@ shared.MATERIALS.update({
     "M_Ceiling_School": dict(maps=["T_CeilingSchool_BaseColor"], roughness=0.95),
     "M_Wood_Pale": dict(maps=["T_WoodPale_BaseColor"], roughness=0.70),
     "M_Blackboard_Green": dict(maps=["T_Blackboard_BaseColor"], roughness=0.85),
+    "M_Tile_Pale": dict(maps=["T_TileSchool_BaseColor"], roughness=0.35),
+    "M_Paint_Red": dict(color=(0.47, 0.030, 0.028), roughness=0.40),
     "M_Print_School": dict(maps=["T_PrintSchool_BaseColor"], roughness=0.80),
     "M_Chalk_White": dict(color=(0.80, 0.82, 0.76), roughness=0.95),
     "M_Light_Panel": dict(color=(0.90, 0.93, 0.95), emission=(0.55, 0.58, 0.60)),

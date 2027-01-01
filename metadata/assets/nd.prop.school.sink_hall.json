@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.sink_hall",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.78,
+    0.486,
+    0.865
+  ],
+  "triangles": [
+    1244
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Tile_Pale"
+  ],
+  "textures": [
+    "T_TileSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_SinkHall_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sink_hall.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SinkHall.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

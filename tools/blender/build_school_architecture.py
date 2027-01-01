@@ -30,10 +30,10 @@ RAIL = [(0, PANEL - 0.035), (-0.014, PANEL - 0.035), (-0.018, PANEL - 0.030), (-
 CORNICE = [(0, HEIGHT - 0.03), (-0.015, HEIGHT - 0.03), (-0.015, HEIGHT), (0, HEIGHT)]
 
 
-def wall(name, target, opening=None):
+def wall(name, target, opening=None, width=WIDTH):
     """A wall with wood paneling in the same plane as the plaster, so that both get baked light."""
-    xs, zs, holes, trims = [0, WIDTH], [0, PANEL, HEIGHT], [], [(0, WIDTH)]
-    blocks = [((0, 0, 0), (WIDTH, THICKNESS, HEIGHT))]
+    xs, zs, holes, trims = [0, width], [0, PANEL, HEIGHT], [], [(0, width)]
+    blocks = [((0, 0, 0), (width, THICKNESS, HEIGHT))]
     if opening:
         left, right, bottom, top = opening
         xs, zs = [0, left, right, WIDTH], [0, PANEL, top, HEIGHT]
@@ -49,7 +49,7 @@ def wall(name, target, opening=None):
     for face in body.data.polygons:
         if face.normal.y < -0.9 and face.center.z < PANEL:
             face.material_index = 1
-    pieces = [body, surface(build.prism("Cornice", CORNICE, 0, WIDTH, target), "M_Trim_BlueGray")]
+    pieces = [body, surface(build.prism("Cornice", CORNICE, 0, width, target), "M_Trim_BlueGray")]
     for shape in (SKIRTING, RAIL):
         pieces += [surface(build.prism("Trim", shape, *ends, target), "M_Trim_BlueGray") for ends in trims]
     finish(pieces, f"SM_{name}_LOD0")
@@ -63,9 +63,9 @@ def wall_corner(name, target):
     colliders(name, [block], target)
 
 
-def slab(name, target, material, scale, low):
+def slab(name, target, material, scale, low, depth=WIDTH):
     """Floor tops and ceiling undersides are at z = 0."""
-    block = span((0, 0, low), (WIDTH, WIDTH, low + THICKNESS))
+    block = span((0, 0, low), (WIDTH, depth, low + THICKNESS))
     finish([surface(build.boxes("Slab", [block], target), material, scale)], f"SM_{name}_LOD0")
     colliders(name, [block], target)
 
@@ -171,15 +171,49 @@ def door(name, target):
     colliders(name, blocks, target)
 
 
+
+def door_hall(name, target):
+    """The double swing door between a corridor and the stairs. It fits the same wall as the classroom door."""
+    left, right, _, top = DOOR
+    edge, middle, low, high, y, thick = 0.03, (left + right) / 2, 0.008, DOOR_HEAD - 0.004, 0.030, 0.040
+    pieces = [boards(frame(DOOR, edge, 0, THICKNESS), target, "M_Trim_BlueGray"),
+              boards(casing(DOOR, -0.012, 0) + casing(DOOR, THICKNESS, THICKNESS + 0.012), target, "M_Trim_BlueGray"),
+              boards([span((left, 0, -0.02), (right, THICKNESS, 0.002))], target, "M_Trim_BlueGray", 0.001)]
+    finish(pieces + top_lights(DOOR, DOOR_HEAD, edge, 0.038, target, "M_Glass_Frosted", "M_Trim_BlueGray"), f"SM_{name}_LOD0")
+    blocks = [span((left, 0, 0), (left + edge, THICKNESS, top)), span((right - edge, 0, 0), (right, THICKNESS, top)),
+              span((left, 0, DOOR_HEAD), (right, THICKNESS, top))]
+    for part, x0, x1, grip, hinge in (("LeafLeft", left + edge + 0.002, middle - 0.002, middle - 0.065, left + edge),
+                                      ("LeafRight", middle + 0.002, right - edge - 0.002, middle + 0.065, right - edge)):
+        parts, glass = glazed(x0, x1, low, high, y, thick, 0.13, 0.95)
+        handles = []
+        for face, out in ((y, -1), (y + thick, 1)):  # An upright bar on both sides
+            handles.append(span((grip - 0.012, min(face, face + out * 0.045), 0.90), (grip + 0.012, max(face, face + out * 0.045), 0.93)))
+            handles.append(span((grip - 0.012, min(face, face + out * 0.045), 1.27), (grip + 0.012, max(face, face + out * 0.045), 1.30)))
+            handles.append(span((grip - 0.014, min(face + out * 0.040, face + out * 0.060), 0.87),
+                                (grip + 0.014, max(face + out * 0.040, face + out * 0.060), 1.33)))
+        if part == "LeafLeft":  # Covers the gap between the leaves.
+            parts.append(span((middle - 0.020, y - 0.004, low), (middle + 0.014, y, high)))
+        # Flush plates without a bevel, so no seam shows.
+        finish([boards(parts, target, METAL, 0), pane([glass], target, "M_Glass_Frosted"),
+                boards(handles, target, "M_Ink_Dark", 0.003)], f"SM_{name}_{part}_LOD0", (hinge, y + thick / 2, low))
+        blocks.append(span((x0, y, low), (x1, y + thick, high)))
+    colliders(name, blocks, target)
+
+
 PREFIX = "nd.arch.school."
 BUILDERS = {
     f"{PREFIX}wall_panel_180": wall,
     f"{PREFIX}wall_panel_door_180": lambda n, t: wall(n, t, DOOR),
     f"{PREFIX}wall_panel_window_180": lambda n, t: wall(n, t, WINDOW),
+    f"{PREFIX}wall_panel_045": lambda n, t: wall(n, t, width=0.45),
     f"{PREFIX}wall_corner_300": wall_corner,
     f"{PREFIX}floor_board_180": lambda n, t: slab(n, t, "M_Floor_School", shared.FLOOR_SCALE, -THICKNESS),
     f"{PREFIX}ceiling_tile_180": lambda n, t: slab(n, t, "M_Ceiling_School", school.CEILING_SCALE, 0),
+    # Half as deep. The boards run along the long side.
+    f"{PREFIX}floor_board_090": lambda n, t: slab(n, t, "M_Floor_School", shared.FLOOR_SCALE, -THICKNESS, WIDTH / 2),
+    f"{PREFIX}ceiling_tile_090": lambda n, t: slab(n, t, "M_Ceiling_School", school.CEILING_SCALE, 0, WIDTH / 2),
     f"{PREFIX}door_classroom": door,
+    f"{PREFIX}door_hall": door_hall,
     f"{PREFIX}window_classroom": lambda n, t: window(n, t, "M_Glass_Clear"),
     f"{PREFIX}window_corridor": lambda n, t: window(n, t, "M_Glass_Frosted"),
 }

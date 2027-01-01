@@ -38,7 +38,7 @@ def rounded(path, radius, steps=3):
     return result + [points[-1]]
 
 
-def tube(path, target, radius=0.011, bend=0.04, sides=8):
+def tube(path, target, radius=0.011, bend=0.04, sides=8, material=METAL):
     """A steel tube along a path that lies in one plane."""
     points = rounded(path, bend)
     steps = [(b - a).normalized() for a, b in zip(points, points[1:])]
@@ -56,7 +56,7 @@ def tube(path, target, radius=0.011, bend=0.04, sides=8):
     mesh.faces.new(rings[0])
     mesh.faces.new(rings[-1])
     build.bmesh.ops.recalc_face_normals(mesh, faces=mesh.faces)
-    return surface(build.add_object("Tube", mesh, target), METAL, bevel=0)
+    return surface(build.add_object("Tube", mesh, target), material, bevel=0)
 
 
 def foot(x, y, target, radius=0.015):

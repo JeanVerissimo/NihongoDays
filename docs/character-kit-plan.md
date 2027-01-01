@@ -67,7 +67,7 @@ Worst case for one classroom: 3 main characters and 10 background students are 2
 
 ## Test first
 
-**Done on 2027-01-01 with the VRoid sample girl as a stand-in, waiting for the owner's decision.** See the [test review](reviews/character-kit-test.md). The owner makes the plain girl base later. Finished characters wait for it.
+**Done on 2027-01-01 with the owner's plain girl base and five Mixamo animations, waiting for the owner's decision.** See the [test review](reviews/character-kit-test.md).
 
 The test answers one question: **can the kit make two girls who look good and clearly different?** It uses one plain base and no final character.
 

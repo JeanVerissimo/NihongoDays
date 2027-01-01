@@ -75,7 +75,7 @@ def dome(part, middle, out, radius, height, area, weight) -> None:
 
 
 def uniform_girl(part: Part, source) -> None:
-    """source.top copies weights from the jacket, source.skin from the body."""
+    """source copies joint weights from the skin."""
     count = 24 if part.simple else 48
     heights = [.902, .95, 1.0, 1.06, 1.12, 1.17, 1.2, 1.23, 1.255, 1.276] if part.simple else [
         .902, .93, .96, 1.0, 1.04, 1.08, 1.12, 1.155, 1.18, 1.2, 1.22, 1.24, 1.255, 1.268, 1.276]
@@ -84,9 +84,9 @@ def uniform_girl(part: Part, source) -> None:
         front = not count // 4 <= part.face_column < count * 3 // 4
         return ("vest_front" if front else "vest_back", .5 + point.x / VEST_SPAN, (point.z - VEST_LOW) / VEST_SPAN)
 
-    part.grid([ring(TORSO, z, 0, count) for z in heights[4:]], "shirt", source.top,
+    part.grid([ring(TORSO, z, 0, count) for z in heights[4:]], "shirt", source,
               uv=lambda i, k, p: ("shirt", .5, .35))
-    part.grid([ring(TORSO, z, .0065, count) for z in heights], "vest_front", source.top, uv=vest_uv,
+    part.grid([ring(TORSO, z, .0065 + .004 * float(smoothstep(1.12, 1.18, z)), count) for z in heights], "vest_front", source, uv=vest_uv,
               keep=None)
 
     for side in (1, -1):
@@ -94,12 +94,12 @@ def uniform_girl(part: Part, source) -> None:
         for i in range(steps):
             t = i / (steps - 1)
             x = .070 + t * .462
-            r = float(np.interp(x, (.07, .095, .125, .24, .31, .42, .490, .498, .532), (.034, .0395, .0485, .0405, .0385, .0400, .0410, .0310, .0300)))
+            r = float(np.interp(x, (.07, .095, .125, .24, .31, .42, .490, .498, .532), (.030, .0365, .0475, .0405, .0385, .0400, .0410, .0310, .0300)))
             fold = .0022 * math.sin(x * 90) * (1 if x < .48 else 0)
             lift = float(np.interp(x, (.07, .12, .2, .6), (-.012, -.004, 0, 0)))
             rows.append([(side * x, .024 + (r + fold * math.sin(a * 2 + x * 30)) * math.sin(a), 1.2265 + lift + (r * 1.02 + fold) * math.cos(a))
                          for a in (side * 2 * math.pi * k / around for k in range(around))])
-        part.grid(rows, "shirt", source.top, uv=lambda i, k, p: ("shirt", k / around, 1 - (abs(p.x) - .07) / .47))
+        part.grid(rows, "shirt", source, uv=lambda i, k, p: ("shirt", k / around, 1 - (abs(p.x) - .07) / .47))
 
     # Collar: a stand around the neck, folded outwards, with two points in front.
     rows = [[], [], [], []]
@@ -110,13 +110,13 @@ def uniform_girl(part: Part, source) -> None:
             drop = near * (.040 if z == 1.270 else .026 if z > 1.29 else .012)
             wide = 1 + (near * .30 if z == 1.270 else 0)
             row.append((s * rx * wide, .019 + c * (ry + (near * .022 if z == 1.270 else 0)), z - drop))
-    part.grid([r[::-1] for r in rows][::-1], "shirt", source.top, closed=False, uv=lambda i, k, p: ("white", .5, .25 + .2 * i))
+    part.grid([r[::-1] for r in rows][::-1], "shirt", source, closed=False, uv=lambda i, k, p: ("white", .5, .25 + .2 * i))
 
-    bow(part, (0, -.061, 1.246), (1, 0, 0), (0, .62, 1), .066, "navy", source.top, tails=.078)
+    bow(part, (0, -.061, 1.246), (1, 0, 0), (0, .62, 1), .066, "navy", source, tails=.078)
     for x in (-.021, .021):
         for z in (1.035, .985):
             y = min(p[1] for p in ring(TORSO, z, .0065, count) if abs(p[0] - x) < .02)
-            dome(part, (x, y + .0015, z), (0, -1, 0), .0068, .004, "gold", source.top)
+            dome(part, (x, y + .0015, z), (0, -1, 0), .0068, .004, "gold", source)
 
     # Pleated skirt.
     # While sitting, the lower part lies close to the thighs instead of standing out like a cone.
@@ -126,7 +126,7 @@ def uniform_girl(part: Part, source) -> None:
         z = WAIST + (HEM - WAIST) * i / levels
         depth = .0015 + .012 * (i / levels) ** 1.1
         row, close = [], 1 - float(smoothstep(.77, .90, z))
-        behind = .092 + .042 * float(smoothstep(.66, .80, z))
+        behind = (.104 if part.simple else .092) + .042 * float(smoothstep(.66, .80, z))
         flat = ring(((z, .158, -.082, behind), (z + 1, .158, -.082, behind)), z, 0, columns, 3)
         for k, point in enumerate(ring(SKIRT, z, 0, columns, 2.1)):
             p, phase = Vector(point), k % 4
@@ -153,7 +153,7 @@ def skirt_weight(point, *_) -> dict:
     result = {"J_Bip_C_Hips": 1 - leg}
     for chain, share in ((chains[first % 6], 1 - blend), (chains[(first + 1) % 6], blend)):
         result[f"J_Sec_{chain}_01"] = leg * share * (1 - low)
-        result[f"J_Sec_{chain}_end_01"] = leg * share * low
+        result[f"J_Sec_{chain}_02"] = leg * share * low
     return {j: w for j, w in result.items() if w > .001} or {"J_Bip_C_Hips": 1}
 
 
@@ -168,7 +168,7 @@ def shoe(part, side, source) -> None:
                      for a in (2 * math.pi * k / 16 for k in range(16))])
     if side > 0:
         rows = [row[::-1] for row in rows]
-    weight = source.shoe
+    weight = source
     part.grid(rows, "shoe", weight, uv=lambda i, k, p: ("sole" if p.z < .012 else "shoe", .5, min(1, p.z / .085)))
     for i in range(3):
         y, top = -.018 - .016 * i, .0715 - .0066 * i

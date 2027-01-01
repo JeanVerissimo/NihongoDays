@@ -128,9 +128,9 @@ class WeightSource:
 
     def __call__(self, point, *_) -> dict:
         result = {}
-        for _, i, distance in self.tree.find_n(point, 4):
+        for _, i, distance in self.tree.find_n(point, 24):  # Many points, so that layers of clothing bend alike.
             for joint, value in self.data[i].items():
-                result[joint] = result.get(joint, 0) + value / (distance + 0.002)
+                result[joint] = result.get(joint, 0) + value / (distance + 0.015)
         top = dict(sorted(result.items(), key=lambda item: -item[1])[:4])
         total = sum(top.values())
         return {joint: value / total for joint, value in top.items()}

@@ -1,6 +1,6 @@
 # Plain Girl Base: Steps for VRoid Studio
 
-**Status: approved on 2027-01-01 with the [character kit plan](../character-kit-plan.md). Ready to start.**
+**Status: approved on 2027-01-01 with the [character kit plan](../character-kit-plan.md). Done: the base and the five animations were received and checked on the same day.**
 
 This makes the body that Haruka and every other girl student will share. It should look plain. Hair, uniform and colors are added later by scripts.
 

@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from character_mesh import HAIR_AREAS, HAIR_SIZE, Part, curve, rgb, smoothstep, soft_noise
 from character_outfit import bow
@@ -149,6 +150,30 @@ def bob_short(part, chains) -> None:
                  .062, .011, weight=joints[near], steps=13, root=.5, tip=5, end=.16)
 
 
+def scalp_layer(part: Part, surfaces) -> None:
+    """Thin colored layer on the head, so that no skin shows between the locks."""
+    points, faces = [], []
+    for obj in surfaces:
+        start = len(points)
+        points += [v.co.copy() for v in obj.data.vertices]
+        faces += [[start + v for v in p.vertices] for p in obj.data.polygons]
+    tree = BVHTree.FromPolygons(points, faces)
+    rows = 6 if part.simple else 9
+    hairline = ((0, 47), (35, 42), (62, 26), (80, 8), (100, 2), (122, -34), (150, -54), (180, -64))
+    grid = []
+    for i in range(rows):
+        row = []
+        for k in range(36):
+            around = 10 * k
+            low = float(np.interp(min(around, 360 - around), *zip(*hairline)))
+            aim = scalp(around, low + (89.5 - low) * i / (rows - 1)) - CENTER
+            hit = tree.ray_cast(CENTER + aim * 2, -aim)[0]
+            reach = min((hit - CENTER).length, aim.length * 1.05) if hit else aim.length
+            row.append(CENTER + aim.normalized() * (reach + .0022))
+        grid.append(row)
+    part.grid(grid, "scalp", still)
+
+
 def ties(part: Part, kind: str) -> None:
     """Ribbon or bow at both ponytails."""
     for side in (1, -1):
@@ -167,15 +192,15 @@ def ties(part: Part, kind: str) -> None:
 
 def glasses(part: Part) -> None:
     for side in (1, -1):
-        center = Vector((side * .036, -.085, 1.398))
+        center = Vector((side * .039, -.085, 1.394))
         rows = []
         for k in range(25):
             a = 2 * math.pi * k / 24
-            at = center + Vector((math.copysign(abs(math.cos(a)) ** .75, math.cos(a)) * .0265, .010 * (side * math.cos(a)) ** 2 + .006 * side * math.cos(a), math.copysign(abs(math.sin(a)) ** .75, math.sin(a)) * .0205))
+            at = center + Vector((math.copysign(abs(math.cos(a)) ** .75, math.cos(a)) * .0285, .010 * (side * math.cos(a)) ** 2 + .006 * side * math.cos(a), math.copysign(abs(math.sin(a)) ** .75, math.sin(a)) * .0205))
             away = (at - center).normalized()
             rows.append([at + away * .0013 * math.cos(b) + Vector((0, -1, 0)) * .0013 * math.sin(b) for b in (2 * math.pi * j / 5 for j in range(5))])
         part.grid(rows, "frame", still)
-        for path in ([(side * .0098, -.0805, 1.402), (0, -.0845, 1.405)], [(side * .0605, -.0745, 1.404), (side * .0745, -.042, 1.405), (side * .086, .010, 1.402)]):
+        for path in ([(side * .0108, -.0805, 1.398), (0, -.0845, 1.401)], [(side * .0655, -.0745, 1.400), (side * .0775, -.042, 1.401), (side * .087, .010, 1.400)]):
             path = [Vector(p) for p in path]
             part.grid([[p + Vector((.0011 * math.cos(b), 0, .0013 * math.sin(b))) for b in (2 * math.pi * j / 5 for j in range(5))] for p in path], "frame", still)
 
@@ -183,7 +208,7 @@ def glasses(part: Part) -> None:
 PARTS = {"bangs_soft": bangs_soft, "bangs_side": bangs_side, "twin_tails_long": twin_tails_long, "bob_short": bob_short}
 
 
-def hair_texture(base: str, shade: str, tips: str | None, scalp_alpha: np.ndarray) -> np.ndarray:
+def hair_texture(base: str, shade: str, tips: str | None) -> np.ndarray:
     sheet = np.ones((HAIR_SIZE, HAIR_SIZE, 4))
     for name in ("lock", "tail"):
         left, bottom, width, height = HAIR_AREAS[name]
@@ -204,5 +229,4 @@ def hair_texture(base: str, shade: str, tips: str | None, scalp_alpha: np.ndarra
         sheet[bottom:bottom + height, left:left + width, :3] = color
     left, bottom, width, height = HAIR_AREAS["scalp"]
     sheet[bottom:bottom + height, left:left + width, :3] = rgb(base) * .6 + rgb(shade) * .4
-    sheet[bottom:bottom + height, left:left + width, 3] = scalp_alpha
     return sheet

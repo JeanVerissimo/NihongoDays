@@ -1,6 +1,6 @@
 # Review: The Teacher
 
-**Status: waiting for the project owner.** Built on 2027-01-01 from the owner's adult woman model and the [design](../characters/teacher.md).
+**Status: approved by the project owner on 2027-01-01.** Built on the same day from the owner's adult woman model and the [design](../characters/teacher.md).
 
 - **Item ID:** `nd.char.teacher.teacher_01`
 - **Pictures:** `renders/teacher/` (local only)
@@ -43,9 +43,5 @@ The general walk has long steps that stretch a pencil skirt. She has her own cli
 
 ## Open
 
-- **The VRoid file of this model is missing.** Only the exported `.vrm` was found. Without the `.vroid`, her face cannot be edited in VRoid Studio later
+- **The VRoid file of this model no longer exists.** Only the exported `.vrm` is left, and her record names it as the source. The owner accepts this and plans to change her later. That change then needs a new VRoid model
 - She has no name
-
-## Your decision
-
-Is the Teacher approved, or what should change?

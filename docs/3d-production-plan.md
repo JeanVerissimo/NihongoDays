@@ -464,5 +464,5 @@ For every gate the agent gives you files to open, steps, expected result and kno
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
 10. [x] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b** (2027-01-01)
-11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**. All three places and the six classmates are approved (2027-01-01). The Teacher is built and waits for approval. Ren is paused by the owner
-12. [ ] Phase 10 validation, license audit, LTS trial → **G9**. See the [final report](reviews/G9-final-report.md)
+11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**. All three places and the six classmates are approved (2027-01-01). The Teacher is approved too. Ren is paused by the owner
+12. [x] Phase 10 validation and license audit → **G9** (2027-01-01). The LTS trial follows. See the [final report](reviews/G9-final-report.md)

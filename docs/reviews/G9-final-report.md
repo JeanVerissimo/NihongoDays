@@ -1,6 +1,6 @@
 # Review G9: Final Report of the 3D Production
 
-**Status: waiting for the project owner.** Checked on 2027-01-01.
+**Status: approved by the project owner on 2027-01-01.** Checked on the same day.
 
 - **Pictures:** `renders/phase-10/` (local only)
 
@@ -13,7 +13,7 @@
 | Places | 8: Bedroom, Kitchen, Classroom, Corridor, Library, Cafeteria, Calligraphy Club and Courtyard |
 | Models | 184 approved |
 | Characters | 7 approved: Haruka with her own animations, and six classmates |
-| Waiting for approval | The Teacher, built after this report was first written, see her [review](teacher.md). The measurements below do not include her |
+| Added last | The Teacher, approved, see her [review](teacher.md). The checks and measurements below were made before her and do not include her |
 | **Missing from the plan** | **Ren.** Paused by the owner. The plan asked for three main characters |
 
 ## Checks
@@ -60,7 +60,7 @@ Only one model is not used in any place: `nd.prop.shared.pipeline_test`. It is t
 
 ## Unity version
 
-The LTS trial has **not been done**, because it needs a second Unity installation. [Unity 6.7 LTS](https://unity.com/releases/unity-6) came out on 2026-12-09 and has two years of support. Some users [report import problems](https://discussions.unity.com/t/what-the-hell-happened-to-unity-6-7-lts-import-workers-crash-textures-import-wrong-the-cache-is-broken-and-6000-7-1f1-fixes-nothing/1745216) with it. A trial on a copy would show whether this project is affected, and the project itself would stay on 6000.6.0f1.
+The LTS trial had **not been done** when this report was approved, because it needs a second Unity installation. [Unity 6.7 LTS](https://unity.com/releases/unity-6) came out on 2026-12-09 and has two years of support. Some users [report import problems](https://discussions.unity.com/t/what-the-hell-happened-to-unity-6-7-lts-import-workers-crash-textures-import-wrong-the-cache-is-broken-and-6000-7-1f1-fixes-nothing/1745216) with it. A trial on a copy would show whether this project is affected, and the project itself would stay on 6000.6.0f1.
 
 ## Known flaws
 
@@ -73,8 +73,8 @@ The LTS trial has **not been done**, because it needs a second Unity installatio
 
 Smaller flaws are listed in the review of each place and character.
 
-## Your decisions
+## Decisions of the owner
 
-1. Is the library approved as final, with Ren left for later?
-2. Keep the test object and its test room? Recommended: yes.
-3. May Unity 6.7 LTS be installed next to the current version for a trial on a copy?
+1. The library is approved as final. Ren comes later.
+2. The test object and its test room stay.
+3. Unity 6.7 LTS may be installed next to the current version for a trial on a copy.

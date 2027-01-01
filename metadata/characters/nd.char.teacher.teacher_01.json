@@ -27,7 +27,7 @@
     "blinkRight"
   ],
   "dependencies": [],
-  "vroid_source": "art/characters/bases/woman/woman_base.vroid",
+  "vroid_source": "art/characters/bases/woman/woman_base.vrm",
   "source": "art/characters/teacher/teacher_01/teacher_01.blend",
   "export": "unity/AssetLab/Assets/Art/Characters/Teacher01/teacher_01.vrm",
   "provenance": {
@@ -37,7 +37,10 @@
       "VRoid Studio presets"
     ]
   },
-  "status": "draft",
-  "locked": false,
-  "approval": null
+  "status": "approved",
+  "locked": true,
+  "approval": {
+    "gate": "G8",
+    "date": "2027-01-01"
+  }
 }

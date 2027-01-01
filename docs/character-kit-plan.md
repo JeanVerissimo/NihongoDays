@@ -100,7 +100,7 @@ The test answers one question: **can the kit make two girls who look good and cl
 
 **Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only. It started with more [kit parts](reviews/kit-parts-and-class-speed.md), and the [six classmates](reviews/G8-classmates.md) are built and approved. [Haruka's own animations](reviews/haruka-animations.md) are approved too.
 
-**Second change on 2027-01-01:** only Ren is paused. The [Teacher](reviews/teacher.md) is built on the adult woman. Her body differs from the girl's, so she has her own clothes, but hair, expressions and animations work for both bodies.
+**Second change on 2027-01-01:** only Ren is paused. The [Teacher](reviews/teacher.md) is built on the adult woman and approved. Her body differs from the girl's, so she has her own clothes, but hair, expressions and animations work for both bodies.
 
 | Step | Result | Your approval |
 |---|---|---|

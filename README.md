@@ -2,7 +2,7 @@
 
 A desktop 3D game for learning Japanese through everyday life at home and school, built with Unity and Blender.
 
-**Status:** the 3D production is in its final check. Eight places, their 184 models, the main character Haruka and six classmates are finished. There is no playable game yet.
+**Status:** the 3D library is finished: eight places, their 184 models, the main character Haruka, the Teacher and six classmates. One main character, Ren, comes later. There is no playable game yet.
 
 ## What is here
 

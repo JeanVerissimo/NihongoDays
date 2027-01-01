@@ -1,6 +1,6 @@
 # Character Design: Teacher
 
-**Status: appearance written by the project owner on 2027-01-01. The finished model is waiting for approval, see the [review](../reviews/teacher.md).**
+**Status: appearance written by the project owner on 2027-01-01. The finished model was approved on the same day, see the [review](../reviews/teacher.md).** The owner plans to change her later.
 
 The Teacher is a woman of about 29. She has no name yet, so her files are called `teacher_01`.
 

@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.paper_ei",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.29,
+    0.37,
+    0.0138
+  ],
+  "triangles": [
+    100
+  ],
+  "materials": [
+    "M_Fabric_Navy",
+    "M_Print_Calligraphy"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor"
+  ],
+  "colliders": [
+    "COL_PaperEi_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/paper_ei.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_PaperEi.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

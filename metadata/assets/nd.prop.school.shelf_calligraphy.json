@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.school.shelf_calligraphy",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.516,
+    0.368,
+    1.05
+  ],
+  "triangles": [
+    4428
+  ],
+  "materials": [
+    "M_Fabric_Navy",
+    "M_Print_Calligraphy",
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor",
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_ShelfCalligraphy_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/shelf_calligraphy.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ShelfCalligraphy.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku",
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

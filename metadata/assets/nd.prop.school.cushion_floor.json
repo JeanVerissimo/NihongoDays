@@ -1,0 +1,33 @@
+{
+  "id": "nd.prop.school.cushion_floor",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.55,
+    0.55,
+    0.0646
+  ],
+  "triangles": [
+    318
+  ],
+  "materials": [
+    "M_Accent_Wine"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_CushionFloor_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/cushion_floor.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CushionFloor.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

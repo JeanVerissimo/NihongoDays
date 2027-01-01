@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.school.scroll_once",
+  "version": 1,
+  "category": "decoration",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.48,
+    0.0315,
+    1.5004
+  ],
+  "triangles": [
+    156
+  ],
+  "materials": [
+    "M_Cloth_Green",
+    "M_Print_Works",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_ClothGreen_BaseColor",
+    "T_PrintWorks_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_ScrollOnce_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/scroll_once.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ScrollOnce.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

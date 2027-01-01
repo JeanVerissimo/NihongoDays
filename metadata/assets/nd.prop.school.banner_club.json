@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.school.banner_club",
+  "version": 1,
+  "category": "decoration",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    1.95,
+    0.022,
+    0.968
+  ],
+  "triangles": [
+    228
+  ],
+  "materials": [
+    "M_Print_Works",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintWorks_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_BannerClub_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/banner_club.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_BannerClub.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

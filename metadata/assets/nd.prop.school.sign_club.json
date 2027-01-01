@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.sign_club",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.196,
+    0.026,
+    0.704
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Print_Calligraphy"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor"
+  ],
+  "colliders": [
+    "COL_SignClub_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sign_club.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SignClub.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

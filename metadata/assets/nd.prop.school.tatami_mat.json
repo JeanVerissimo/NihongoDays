@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.school.tatami_mat",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.796,
+    1.796,
+    0.031
+  ],
+  "triangles": [
+    264
+  ],
+  "materials": [
+    "M_Paint_Green",
+    "M_Tatami"
+  ],
+  "textures": [
+    "T_Tatami_BaseColor"
+  ],
+  "colliders": [
+    "COL_TatamiMat_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/tatami_mat.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_TatamiMat.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

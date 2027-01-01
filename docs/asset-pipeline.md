@@ -22,6 +22,7 @@ blender --background --python-exit-code 1 --python tools/blender/test_school_kit
 blender --background --python-exit-code 1 --python tools/blender/test_kitchen_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_library_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_cafeteria_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_calligraphy_kit.py
 python tools/validate/validate.py
 ```
 
@@ -85,6 +86,14 @@ The Corridor added a 0.45 m wall, floor and ceiling modules that are 0.90 m deep
 - Signs are read from far away, so their texture has 560 pixels per meter instead of 1024. The `project` function there makes a print smaller when the piece is larger than its area, so no neighboring color shows.
 - A whole meal with its tray is one mesh with one material. The chair also has only one material, because the room has 54 of them.
 - Hanging signs have their pivot on the ceiling and can be read from both sides.
+
+### Calligraphy club
+
+`calligraphy_print.py` paints the works, the tools and the tatami, and `build_calligraphy_kit.py` builds the furniture, tools and works. `test_calligraphy_kit.py` checks that both fonts have every letter, that nothing overlaps, and that every writing place has room for a person.
+
+- The brush writing uses the open font Yuji Boku. A new clone needs `YujiBoku-Regular.ttf` in `art/fonts` before it can paint these textures. The source and license are in the [third-party register](../licenses/third-party-register.md).
+- Tatami mats and floor cushions have nearly flat colliders, so people walk onto them without a step.
+- Whoever writes sits toward -Y of a low desk. Paper, inkstone and brush are separate assets, so each can be used on its own.
 
 ## What the exporter does
 

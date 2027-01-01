@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.rack_brushes",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.404,
+    0.13,
+    0.34
+  ],
+  "triangles": [
+    1728
+  ],
+  "materials": [
+    "M_Print_Calligraphy",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_RackBrushes_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/rack_brushes.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_RackBrushes.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.inkstone",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.122,
+    0.132,
+    0.03
+  ],
+  "triangles": [
+    328
+  ],
+  "materials": [
+    "M_Print_Calligraphy"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor"
+  ],
+  "colliders": [
+    "COL_Inkstone_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/inkstone.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_Inkstone.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

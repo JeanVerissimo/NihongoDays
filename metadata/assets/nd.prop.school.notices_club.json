@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.notices_club",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    1.5264,
+    0.0016,
+    0.6259
+  ],
+  "triangles": [
+    36
+  ],
+  "materials": [
+    "M_Print_Calligraphy"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor"
+  ],
+  "colliders": [
+    "COL_NoticesClub_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/notices_club.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_NoticesClub.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku",
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

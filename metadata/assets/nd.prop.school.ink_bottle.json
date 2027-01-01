@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.school.ink_bottle",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.06,
+    0.0435,
+    0.152
+  ],
+  "triangles": [
+    144
+  ],
+  "materials": [
+    "M_Print_Calligraphy"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor"
+  ],
+  "colliders": [
+    "COL_InkBottle_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/ink_bottle.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_InkBottle.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

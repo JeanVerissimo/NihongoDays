@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.paper_large",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    1.34,
+    0.41,
+    0.0188
+  ],
+  "triangles": [
+    144
+  ],
+  "materials": [
+    "M_Fabric_Navy",
+    "M_Print_Calligraphy",
+    "M_Print_Works"
+  ],
+  "textures": [
+    "T_PrintCalligraphy_BaseColor",
+    "T_PrintWorks_BaseColor"
+  ],
+  "colliders": [
+    "COL_PaperLarge_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/paper_large.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_PaperLarge.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.rack_drying",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.618,
+    0.418,
+    1.3
+  ],
+  "triangles": [
+    1360
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Print_Works"
+  ],
+  "textures": [
+    "T_PrintWorks_BaseColor"
+  ],
+  "colliders": [
+    "COL_RackDrying_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/rack_drying.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_RackDrying.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

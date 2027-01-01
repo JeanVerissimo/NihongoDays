@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.school.works_nature",
+  "version": 1,
+  "category": "decoration",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    1.56,
+    0.012,
+    0.43
+  ],
+  "triangles": [
+    288
+  ],
+  "materials": [
+    "M_Cloth_Green",
+    "M_Print_Works",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_ClothGreen_BaseColor",
+    "T_PrintWorks_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_WorksNature_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/works_nature.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WorksNature.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Yuji Boku"
+    ]
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

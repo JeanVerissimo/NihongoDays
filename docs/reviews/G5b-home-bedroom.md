@@ -57,4 +57,7 @@ Proposal: keep all budgets, and state that the 300 draw calls apply to the envir
 
 ## Decision
 
-Waiting for the owner.
+**Approved**
+
+- **Changes requested:** none. All budgets stay as they are, and the 300 draw calls apply to the environment report
+- **Decided by, and date:** project owner, 2027-01-01

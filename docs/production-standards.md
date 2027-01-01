@@ -97,7 +97,7 @@ Anchor types: `CAM` camera spawn, `CHR` character spot, `INT` interaction, `DLG`
 
 ## 6. Budgets
 
-These are starting values. The pilot environment will confirm or change them.
+The Home Bedroom pilot confirmed these values on 2027-01-01. The draw calls are the ones in the environment report, which counts the room without shadows and screen effects. A Windows build is judged by its frame time.
 
 | Size class | LOD0 triangles | Typical use |
 |---|---|---|

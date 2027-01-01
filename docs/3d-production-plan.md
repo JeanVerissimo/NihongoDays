@@ -123,11 +123,11 @@ IDs never change or get reused, even if a file is renamed.
 
 **Source of truth:** scripts create the first version. Once you edit or approve a `.blend`, it is marked `locked` and scripts may not regenerate it.
 
-**Starting budgets** (confirmed in the pilot)
+**Budgets** (confirmed in the pilot on 2027-01-01)
 
 | Item | Budget |
 |---|---|
-| Visible environment, without characters | 300k triangles, 300 draw calls, 512 MB textures |
+| Visible environment, without characters | 300k triangles, 300 draw calls in the environment report, 512 MB textures |
 | Small / medium / large prop | 500 / 2,500 / 8,000 triangles |
 | Architecture module | 1,000 triangles |
 | Character LOD0 | 40k triangles, 8 materials, 2K textures maximum |
@@ -453,7 +453,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 5. [x] **G3:** visual direction (2027-01-01)
 6. [x] Phase 4 home kit in batches → **G4** (2027-01-01), then Phase 5B
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
-8. [ ] Bedroom final, test character, profiling, revised budgets → **G5b**
+8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [ ] School kit and Classroom → **G6**
 10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka → **G7a, G7b**
 11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren and Teacher → **G8**

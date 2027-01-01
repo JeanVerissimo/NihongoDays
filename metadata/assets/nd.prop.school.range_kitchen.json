@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.school.range_kitchen",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    1.79,
+    0.8,
+    2.45
+  ],
+  "triangles": [
+    3360
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Food"
+  ],
+  "textures": [
+    "T_PrintFood_BaseColor"
+  ],
+  "colliders": [
+    "COL_RangeKitchen_box_01",
+    "COL_RangeKitchen_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/range_kitchen.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_RangeKitchen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,34 @@
+{
+  "id": "nd.prop.school.chair_cafeteria",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.41,
+    0.4408,
+    0.7781
+  ],
+  "triangles": [
+    488
+  ],
+  "materials": [
+    "M_Paint_Sage"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_ChairCafeteria_box_01",
+    "COL_ChairCafeteria_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/chair_cafeteria.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_ChairCafeteria.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

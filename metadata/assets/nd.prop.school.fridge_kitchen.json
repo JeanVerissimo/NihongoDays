@@ -1,0 +1,34 @@
+{
+  "id": "nd.prop.school.fridge_kitchen",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    0.88,
+    0.795,
+    1.9
+  ],
+  "triangles": [
+    860
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_FridgeKitchen_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/fridge_kitchen.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_FridgeKitchen.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

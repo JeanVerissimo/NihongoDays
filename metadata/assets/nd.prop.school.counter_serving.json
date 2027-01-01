@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.school.counter_serving",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    1.8,
+    0.97,
+    1.365
+  ],
+  "triangles": [
+    1172
+  ],
+  "materials": [
+    "M_Glass_Clear",
+    "M_Metal_Aluminum",
+    "M_Tile_Pale",
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_TileSchool_BaseColor",
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_CounterServing_box_01",
+    "COL_CounterServing_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/counter_serving.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_CounterServing.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.school.station_return",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.8,
+    0.78,
+    1.95
+  ],
+  "triangles": [
+    2868
+  ],
+  "materials": [
+    "M_Metal_Aluminum",
+    "M_Print_Food",
+    "M_Tile_Pale",
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_PrintFood_BaseColor",
+    "T_TileSchool_BaseColor",
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_StationReturn_box_01",
+    "COL_StationReturn_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/station_return.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_StationReturn.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

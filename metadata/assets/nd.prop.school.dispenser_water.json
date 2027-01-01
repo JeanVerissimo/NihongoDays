@@ -1,0 +1,42 @@
+{
+  "id": "nd.prop.school.dispenser_water",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.6,
+    0.462,
+    1.35
+  ],
+  "triangles": [
+    1368
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Print_Cafeteria",
+    "M_Print_Food",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintCafeteria_BaseColor",
+    "T_PrintFood_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_DispenserWater_box_01",
+    "COL_DispenserWater_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/dispenser_water.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_DispenserWater.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

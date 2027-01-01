@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.meal_curry",
+  "version": 1,
+  "category": "food",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4,
+    0.3,
+    0.091
+  ],
+  "triangles": [
+    792
+  ],
+  "materials": [
+    "M_Print_Food"
+  ],
+  "textures": [
+    "T_PrintFood_BaseColor"
+  ],
+  "colliders": [
+    "COL_MealCurry_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/meal_curry.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_MealCurry.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

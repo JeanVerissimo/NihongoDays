@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.school.machine_vending",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.0,
+    0.716,
+    1.83
+  ],
+  "triangles": [
+    3212
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Print_Cafeteria",
+    "M_Print_Food"
+  ],
+  "textures": [
+    "T_PrintCafeteria_BaseColor",
+    "T_PrintFood_BaseColor"
+  ],
+  "colliders": [
+    "COL_MachineVending_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/machine_vending.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_MachineVending.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

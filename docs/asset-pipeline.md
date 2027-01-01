@@ -21,6 +21,7 @@ blender --background --python-exit-code 1 --python tools/blender/test_home_kit.p
 blender --background --python-exit-code 1 --python tools/blender/test_school_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_kitchen_kit.py
 blender --background --python-exit-code 1 --python tools/blender/test_library_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_cafeteria_kit.py
 python tools/validate/validate.py
 ```
 
@@ -75,6 +76,15 @@ The Corridor added a 0.45 m wall, floor and ceiling modules that are 0.90 m deep
 - Place these books with `baked=False`. Light baking cannot handle models without backs and would leave dark spots behind them.
 - Books use the same position as their shelf. Signs stand on top of a shelf and can be read from both sides.
 - The numbers on the signs and spines follow the order that Japanese libraries use: 2 history, 4 science, 8 language and 9 literature.
+
+### Cafeteria
+
+`cafeteria_print.py` paints two textures, and `build_cafeteria_kit.py` builds the furniture, kitchen line, machines, signs and meals. `test_cafeteria_kit.py` checks that the printed words and prices agree, that nothing overlaps, and that the chairs face their tables.
+
+- `PRICES` is the only list of dishes and prices. The menu board and the ticket machine both use it.
+- Signs are read from far away, so their texture has 560 pixels per meter instead of 1024. The `project` function there makes a print smaller when the piece is larger than its area, so no neighboring color shows.
+- A whole meal with its tray is one mesh with one material. The chair also has only one material, because the room has 54 of them.
+- Hanging signs have their pivot on the ceiling and can be read from both sides.
 
 ## What the exporter does
 

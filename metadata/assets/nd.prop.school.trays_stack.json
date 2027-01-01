@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.trays_stack",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4059,
+    0.3,
+    0.193
+  ],
+  "triangles": [
+    772
+  ],
+  "materials": [
+    "M_Print_Food"
+  ],
+  "textures": [
+    "T_PrintFood_BaseColor"
+  ],
+  "colliders": [
+    "COL_TraysStack_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/trays_stack.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_TraysStack.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

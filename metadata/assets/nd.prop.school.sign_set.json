@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.sign_set",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.816,
+    0.018,
+    0.568
+  ],
+  "triangles": [
+    60
+  ],
+  "materials": [
+    "M_Print_Cafeteria"
+  ],
+  "textures": [
+    "T_PrintCafeteria_BaseColor"
+  ],
+  "colliders": [
+    "COL_SignSet_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/sign_set.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_SignSet.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

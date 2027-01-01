@@ -1,0 +1,35 @@
+{
+  "id": "nd.prop.school.jar_rice",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4259,
+    0.352,
+    0.384
+  ],
+  "triangles": [
+    1196
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Paint_Sage"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_JarRice_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/jar_rice.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_JarRice.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

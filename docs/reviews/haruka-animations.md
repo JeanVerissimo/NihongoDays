@@ -1,6 +1,6 @@
 # Review: Haruka's Animations
 
-**Status: waiting for the project owner.** Built on 2027-01-01.
+**Status: approved by the project owner on 2027-01-01.** Built on the same day.
 
 - **Item ID:** `nd.char.student.haruka`, version 2
 - **Pictures:** `renders/haruka-animations-final/` (local only). The `.gif` files show the movement

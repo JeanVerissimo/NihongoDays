@@ -82,7 +82,7 @@ The builder now supports places in the open air. The Club Room was rebuilt with 
 
 Approval freezes the list of props for this place.
 
-**Approved / Approved with changes / Rejected**
+**Approved.** The plate at the gate keeps the text 正門
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

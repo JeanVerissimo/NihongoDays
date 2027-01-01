@@ -1,6 +1,6 @@
 # Character Design: Haruka
 
-**Status: design sheet proposed on 2027-01-01, waiting for approval at gate G7a.** Nothing is built before the owner says so. The style, hair, personality and role below are the owner's notes. The [design proposal](#design-proposal) fills in what was still open.
+**Status: design approved by the project owner on 2027-01-01 (gate G7a), with amber eyes and ribbon red bows.** Modelling starts after the [kit test](../character-kit-plan.md#test-first). The style, hair, personality and role below are the owner's notes. The [design](#design) fills in what was still open.
 
 ![Haruka design sheet: front and back view, eye and bow options, colors](haruka-design-sheet.svg)
 
@@ -48,13 +48,15 @@ The behavior and dialogue belong to a later phase. In the 3D phase, this section
 - Height 158 cm
 - The girls' school uniform in the [art direction](../art-direction.md#school-uniform)
 
-## Design proposal
+## Design
 
 The picture is a plan drawing for shapes, colors and proportions. It does not show the quality of the finished face and hair.
 
-### Your choices
+### Choices
 
-| Choice | A (recommended) | B | C |
+The owner chose A for both.
+
+| Choice | A (chosen) | Not chosen: B | Not chosen: C |
 |---|---|---|---|
 | Eye color | **Amber** `#D9902F`: warm, and fits her cheerful character | Leaf green `#4FA37C`: strongest contrast with the hair | Rose brown `#A65A52`: softest, but stands out least |
 | Bow red | **Ribbon red** `#A52A43`: between the vest and the hair, and visible on both | Uniform wine `#74263A`: matches the vest, but looks nearly black beside the ribbon | Bright red `#DB2B39`: lively, but clashes with the coral hair |

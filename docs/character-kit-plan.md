@@ -1,6 +1,6 @@
 # Character Kit Plan
 
-**Status: proposed on 2027-01-01, waiting for the owner's approval.** No modelling starts before that.
+**Status: approved by the project owner on 2027-01-01.** The kit test comes first. The limits for background students stay provisional until the test.
 
 Characters will work like the props: shared parts, one small file per character, and scripts that build and check the result. In this document, "you" means the project owner.
 
@@ -135,4 +135,5 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 |---|---|
 | **VRoid terms.** The [official guidelines](https://vroid.com/en/studio/guidelines) block automated reading. Search extracts of that page say that commercial use and editing in other software are allowed, unless an item has special clauses. Nobody has checked the full page for this project yet, including the use of one base for several characters. Please read it once | Before the kit test |
 | Teacher: gender and approximate age | Before step 7 |
+| The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
 | Number of background students | Before step 8 |

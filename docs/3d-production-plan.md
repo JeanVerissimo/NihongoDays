@@ -17,7 +17,7 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | The project is proprietary, All Rights Reserved. This replaces the MIT License used in the first public commit. Only the Blender scripts in `tools/blender` use the GPL, version 3 or later |
 | 2027-01-01 | Japanese text may use an open-licensed (OFL) font |
 | 2027-01-01 | The library has one `.blend` per asset, not one per category |
-| 2027-01-01 | Proposed: characters are built from a shared kit with recipes, and 5 to 10 background students are added. See the [character kit plan](character-kit-plan.md) |
+| 2027-01-01 | Characters are built from a shared kit with recipes, and 5 to 10 background students are added. See the [character kit plan](character-kit-plan.md) |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -195,12 +195,12 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 
 ## 10. Character Pipeline
 
-> **Proposed change, waiting for approval:** the [character kit plan](character-kit-plan.md) replaces steps 2 to 4 with shared bases, parts and recipes, and starts with a test. Sections 10 and 11 and Phases 8 and 9 below are updated once it is approved.
+Characters are built from a shared kit, described in the [character kit plan](character-kit-plan.md). A kit test comes before the first final character.
 
 1. Agent writes a design sheet. **You approve it.**
-2. You build the base in VRoid, following the sheet, and save the `.vroid`.
+2. You make the shared base body, and a face for each main character, in VRoid. Save every `.vroid`.
 3. **Design freeze.** Later VRoid changes would discard the Blender work.
-4. Export VRM 1.0. The agent imports it into Blender, then adds the uniform and accessories, reduces geometry and merges materials.
+4. Export VRM 1.0. Scripts read the character's recipe, then add hair, outfit and accessories from the kit, reduce geometry and merge materials.
 5. Check expressions, rig and spring bones, then export VRM 1.0.
 6. Import with UniVRM and test animations through Unity Humanoid retargeting.
 
@@ -213,8 +213,10 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 | Order | Character | Height | Purpose |
 |---|---|---|---|
 | 1 | [Haruka](characters/haruka.md) | 158 cm | Validates skirt, long hair and the vest uniform |
-| 2 | Ren | 172 cm | Reuses uniform materials, tests trousers |
-| 3 | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
+| 2 | One background student | From the recipe | Proves that a recipe alone is enough |
+| 3 | Ren | 172 cm | Reuses uniform materials, tests trousers |
+| 4 | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
+| 5 | Other background students, 5 to 10 in total | From the recipes | Fill the school |
 
 ---
 
@@ -327,9 +329,9 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 ### Phase 8: Character Pipeline
 - **Objective:** one validated route from VRoid to Unity, using Haruka.
 - **Tools:** VRoid, Blender VRM add-on, UniVRM, Mixamo.
-- **Tasks:** the six steps in Section 10; write the character template and checklist.
+- **Tasks:** the kit test; the six steps in Section 10; write the character template and checklist; automate the VRM import after a fresh clone.
 - **Dependencies:** G6 and your character details.
-- **Deliverables:** character standard, expression test scene, animation test scene, Haruka candidate.
+- **Deliverables:** character standard, expression test scene, animation test scene, Haruka candidate, first background student.
 - **Automated tests:** required bones, expressions and VRM license fields exist; budgets met; height within 1 cm.
 - **Manual tests:** view front, side and back; try every expression; watch all five animations for clipping.
 - **Performance:** triangles, materials, spring bones, cost of three characters together.
@@ -338,24 +340,24 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 - **Your approval:** G7a design sheet, **G7b finished Haruka and character standard**.
 
 ### Phase 9: Character Production
-- **Objective:** finish Ren and the Teacher.
+- **Objective:** finish Ren, the Teacher and the background students.
 - **Tools:** same as Phase 8.
 - **Tasks:** repeat the pipeline, reuse uniform parts, record any exceptions.
 - **Dependencies:** G7b. Can run alongside Phase 7.
-- **Deliverables:** three characters with sources, VRMs and metadata.
+- **Deliverables:** three main characters and the background students, with sources, recipes, VRMs and metadata.
 - **Automated tests:** Phase 8 set for each, plus a check that characters have no environment dependencies.
 - **Manual tests:** line-up of all three, then placement in the Bedroom and Classroom.
 - **Performance:** all three visible at the frame target.
 - **Risks:** characters look alike. Compare silhouettes at design stage.
 - **Acceptance:** distinct silhouettes, and a new character can follow the checklist without script changes.
-- **Your approval:** G8, per character.
+- **Your approval:** G8, per main character and once for the background students.
 
 ### Phase 10: Final Validation
 - **Objective:** a clean, documented library ready for gameplay work.
 - **Tools:** all.
 - **Tasks:** validate everything; remove unused assets after showing you the list; audit licenses; finish documentation; trial the chosen LTS on a copy.
 - **Dependencies:** Phases 7 and 9.
-- **Deliverables:** approved library, 8 environments, 3 characters, final report.
+- **Deliverables:** approved library, all environments, 3 main characters, the background students, final report.
 - **Automated tests:** full validation and rebuild from a clean clone.
 - **Manual tests:** walk through every environment using camera anchors; sample ten random assets.
 - **Performance:** full measurement in a build, and on GTX 1660-class hardware if available.
@@ -395,7 +397,7 @@ Passing automated tests never counts as your approval.
 | G5a / **G5b** | Pilot blockout / **final pilot** |
 | G6 | Classroom and move to large-scale production |
 | G7a / **G7b** | Haruka design / **finished model and character standard** |
-| G8 | Each remaining character |
+| G8 | Each remaining main character, and the background students as a group |
 | **G9** | **Final library** |
 
 For every gate the agent gives you files to open, steps, expected result and known issues. You reply **approved**, **approved with changes** or **rejected**. Silence means waiting.
@@ -457,6 +459,6 @@ For every gate the agent gives you files to open, steps, expected result and kno
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
-10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka → **G7a, G7b**
-11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren and Teacher → **G8**
+10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test, finished model → **G7b**
+11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**
 12. [ ] Phase 10 validation, license audit, LTS trial → **G9**

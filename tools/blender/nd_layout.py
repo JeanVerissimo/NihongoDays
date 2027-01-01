@@ -42,7 +42,10 @@ def library() -> dict[Path, dict]:
 
 
 def light_mode(record: dict) -> str:
-    """shell modules are merged, large still objects get a lightmap, and the rest use light probes."""
+    """shell modules are merged, large still objects get a lightmap, and the rest use light probes.
+
+    A room can mark an object as unbaked. It uses light probes too, but baking ignores it.
+    """
     if record["id"].startswith("nd.arch."):
         return "shell" if record["id"].rsplit(".", 1)[1].startswith(SHELL) else "probe"
     return "lightmap" if not record["interactive"] and max(record["dimensions_m"]) >= LIGHTMAP_SIZE else "probe"
@@ -87,7 +90,7 @@ def read_placed(records: dict) -> tuple[list[dict], list[dict], list[str]]:
             errors.append(f"{obj.name}: is skewed by the scale of its parent")
         entries.append({
             "name": obj.name, "id": record["id"], "model": record["export"].removeprefix("unity/AssetLab/"),
-            "light": light_mode(record), "position": unity_point(position),
+            "light": obj.get("light") or light_mode(record), "position": unity_point(position),
             "rotation": unity_rotation(rotation.to_matrix()), "scale": numbers((scale.x, scale.z, scale.y)),
             "parts": [{"name": part_name(p), "position": unity_point(p.location),
                        "rotation": unity_rotation(p.matrix_basis.to_3x3())}

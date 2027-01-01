@@ -116,6 +116,12 @@ class RoomTests(unittest.TestCase):
                 self.assertGreaterEqual(box[axis][0], -0.001, name)
                 self.assertLessEqual(box[axis][1], size + 0.001, name)
 
+    def test_books_without_backs_stay_out_of_light_baking(self):
+        sets = tuple("Books" + "".join(w.title() for w in i.split("books_")[1].split("_")) for i in kit.BUILDERS if ".books_" in i)
+        unbaked = {o.name for o in self.placed if o.get("light") == "unbaked"}
+        self.assertEqual(unbaked, {o.name for o in self.placed if o.name.startswith(sets)})
+        self.assertEqual(len(unbaked), 14)
+
     def test_chairs_face_their_table(self):
         tables = [footprint(o) for o in self.placed if o.name.startswith("TableReading")]
         chairs = [o for o in self.placed if o.name.startswith("ChairStudent")]

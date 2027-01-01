@@ -72,6 +72,7 @@ The Corridor added a 0.45 m wall, floor and ceiling modules that are 0.90 m deep
 
 - `T_PrintBooks_BaseColor` has one strip of spines for each subject. To change a title, edit `SUBJECTS`, then paint, build and export again. The book models take their sizes from the same list, so they always match.
 - All books of a shelf are one mesh with one material, so a full shelf costs one draw call for its books. The sides that nobody can see are left out, which is why the exporter reports open edges.
+- Place these books with `baked=False`. Light baking cannot handle models without backs and would leave dark spots behind them.
 - Books use the same position as their shelf. Signs stand on top of a shelf and can be read from both sides.
 - The numbers on the signs and spines follow the order that Japanese libraries use: 2 history, 4 science, 8 language and 9 literature.
 

@@ -143,6 +143,27 @@ namespace NihongoDays.Tooling.Tests
         }
 
         [Test]
+        public void UnbakedAssetsStayOutOfTheLightBake()
+        {
+            var layout = JsonUtility.FromJson<EnvironmentLayout>(File.ReadAllText(LayoutPath));
+            layout.assets = layout.assets.Where(a => a.name.StartsWith("Pencil_", StringComparison.Ordinal)).ToArray();
+            layout.assets[0].light = "unbaked";
+            layout.anchors = Array.Empty<EnvironmentLayout.Anchor>();
+            layout.lights = Array.Empty<EnvironmentLayout.Spotlight>();
+            var room = EnvironmentBuilder.Assemble(layout, Folder);
+            try
+            {
+                var flags = layout.assets.Select(a => GameObjectUtility.GetStaticEditorFlags(
+                    room.transform.Find($"Assets/{a.name}").GetComponentInChildren<MeshRenderer>().gameObject)).ToArray();
+                Assert.That(flags, Is.EqualTo(new[] { (StaticEditorFlags)0, StaticEditorFlags.ContributeGI }));
+            }
+            finally
+            {
+                Object.DestroyImmediate(room);
+            }
+        }
+
+        [Test]
         public void BlockedAndUnreachableSpotsAreReported()
         {
             // The chair leaves less than 0.8 m to the wall, so the far end of this small room is out of reach.

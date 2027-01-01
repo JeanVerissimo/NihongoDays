@@ -89,7 +89,7 @@ namespace NihongoDays.Tooling.Editor
             var shell = new List<GameObject>();
             foreach (var entry in layout.assets)
             {
-                var item = Instantiate(entry.model, entry.name, assets, entry.light == "lightmap");
+                var item = Instantiate(entry.model, entry.name, assets, entry.light == "lightmap", entry.light != "unbaked");
                 item.transform.SetPositionAndRotation(EnvironmentLayout.Vector(entry.position), EnvironmentLayout.Rotation(entry.rotation));
                 item.transform.localScale = EnvironmentLayout.Vector(entry.scale);
                 foreach (var pose in entry.parts)
@@ -102,7 +102,7 @@ namespace NihongoDays.Tooling.Editor
                 placed.Add(entry.name, item.transform);
                 if (entry.light == "shell") shell.Add(item);
             }
-            if (layout.unique != "") Instantiate(layout.unique, "Unique", root.transform, true);
+            if (layout.unique != "") Instantiate(layout.unique, "Unique", root.transform, true, true);
             if (shell.Count > 0) RoomShell.Merge(shell, folder, $"{layout.name}_Shell").transform.SetParent(root.transform);
 
             var anchors = Child(root, "Anchors");
@@ -141,14 +141,14 @@ namespace NihongoDays.Tooling.Editor
             return child;
         }
 
-        static GameObject Instantiate(string model, string name, Transform parent, bool lightmapped)
+        static GameObject Instantiate(string model, string name, Transform parent, bool lightmapped, bool inBake)
         {
             // Linked to the model file, so every room shares one copy of its meshes.
             var item = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(model), parent);
             item.name = name;
             foreach (var renderer in item.GetComponentsInChildren<MeshRenderer>())
             {
-                GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, StaticEditorFlags.ContributeGI);
+                GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, inBake ? StaticEditorFlags.ContributeGI : 0);
                 renderer.receiveGI = lightmapped ? ReceiveGI.Lightmaps : ReceiveGI.LightProbes;
             }
             return item;

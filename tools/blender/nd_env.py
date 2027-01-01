@@ -77,11 +77,12 @@ def posed(source: bpy.types.Collection, pose: dict) -> bpy.types.Collection:
     return result
 
 
-def place(asset_id: str, position, turn: float = 0, tilt=(0, 0), on=None, pose=None) -> bpy.types.Object:
+def place(asset_id: str, position, turn: float = 0, tilt=(0, 0), on=None, pose=None, baked=True) -> bpy.types.Object:
     """Place an asset. turn and tilt are degrees around Z, and around X and Y.
 
     With on, the position and rotation are relative to another placed asset, which then carries this one.
     pose sets the rotation of moving parts in degrees, for example {"Door": (0, 0, 30)}.
+    baked=False keeps the asset out of light baking. Models without backs need it, or they leave dark spots behind them.
     """
     source = linked(load_metadata(asset_id))
     stem = source.name.removeprefix("SM_")
@@ -92,6 +93,8 @@ def place(asset_id: str, position, turn: float = 0, tilt=(0, 0), on=None, pose=N
     obj = bpy.data.objects.new(f"{stem}_{number:02}", None)
     obj.instance_type, obj.instance_collection = "COLLECTION", source
     obj.empty_display_size = 0.1
+    if not baked:
+        obj["light"] = "unbaked"
     obj.parent = on
     obj.location = position
     obj.rotation_euler = Euler([math.radians(a) for a in (*tilt, turn)])

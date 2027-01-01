@@ -56,7 +56,7 @@ def shelf(kind, books, position, turn, sign=None):
     if sign:
         high, deep = (WALL["height"], -0.15) if kind == "shelf_wall" else (LOW["height"], 0)
         env.place(SCHOOL + sign, (0, deep, high), on=placed)
-    return env.place(SCHOOL + books, (0, 0, 0), on=placed)
+    return env.place(SCHOOL + books, (0, 0, 0), on=placed, baked=False)
 
 
 def shelves() -> dict:

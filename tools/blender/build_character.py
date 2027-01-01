@@ -130,14 +130,14 @@ def base_image(obj, key):
 
 
 def tint(pixels, dark, middle, light):
-    """Recolor by brightness."""
+    """Recolor by brightness. The pupil gets a deeper version of the dark color."""
     value = pixels[..., :3].mean(-1)
     seen = pixels[..., 3] > .5
     low, high = np.percentile(value[seen], (3, 97))
     value = np.clip((value - low) / (high - low), 0, 1)
     result = pixels.copy()
     for c in range(3):
-        result[..., c] = np.interp(value, (0, .5, 1), (rgb(dark)[c], rgb(middle)[c], rgb(light)[c]))
+        result[..., c] = np.interp(value, (0, .22, .50, 1), (rgb(dark)[c] * .5, rgb(dark)[c], rgb(middle)[c], rgb(light)[c]))
     return result
 
 
@@ -189,7 +189,10 @@ def merge_face(face, body, recipe):
         if key == "EyeIris":
             pixels = tint(pixels, *EYES[recipe["eyes"]])
         elif key == "FaceBrow":
-            pixels = eyebrows(face, width, height, rgb(brow))
+            if recipe.get("brows") == "own":  # Keeps the shape that was drawn in VRoid Studio.
+                pixels[..., :3] = rgb(brow)
+            else:
+                pixels = eyebrows(face, width, height, rgb(brow))
         elif key == "EyeHighlight":
             pixels[..., :3] = pixels[..., :3].max(-1, keepdims=True)
         detail[bottom:bottom + height, left:left + width] = pixels
@@ -203,6 +206,25 @@ def merge_face(face, body, recipe):
     face.data.materials.append(detail_material)
     face.data.polygons.foreach_set("material_index", index)
     return skin_material
+
+
+def rest_face(face, smile: float, happy_eyes: float) -> None:
+    """Add a light smile to the resting face, and keep the eyes open when happy. happy_eyes: 1 closes them."""
+    blocks, count = face.data.shape_keys.key_blocks, len(face.data.vertices)
+    places = {}
+    for key in blocks:
+        values = np.empty(count * 3)
+        key.data.foreach_get("co", values)
+        places[key.name] = values
+    basis = places["Basis"].copy()
+    places["Fcl_ALL_Joy"] = places["Fcl_MTH_Joy"] + places["Fcl_BRW_Joy"] - basis + (places["Fcl_EYE_Joy"] - basis) * happy_eyes
+    change = (places["Fcl_MTH_Fun"] - basis) * smile
+    for name in places:  # Shapes of the mouth stay as they are. All others get the smile too.
+        if name == "Basis" or name.startswith(("Fcl_BRW", "Fcl_EYE", "Fcl_HA", "Fcl_MTH_SkinFung")):
+            places[name] = places[name] + change
+        blocks[name].data.foreach_set("co", places[name])
+    face.data.vertices.foreach_set("co", places["Basis"])
+    face.data.update()
 
 
 def shape_face(face, settings) -> None:
@@ -281,11 +303,19 @@ def resize(armature, meshes, factor: float) -> None:
         shape.capsule.tail = [v * factor for v in shape.capsule.tail]
 
 
-def build(recipe: dict, out: Path) -> dict:
+def places(recipe: dict) -> tuple:
+    """Folders for the .blend and the .vrm. Tests stay out of the Unity project."""
+    if "model" not in recipe:
+        return (ROOT / "art/characters/test",) * 2
+    name = recipe["id"].split(".")[-1]
+    return (ROOT / recipe["model"]).parent, ROOT / "unity/AssetLab/Assets/Art/Characters" / name.capitalize()
+
+
+def build(recipe: dict, out: Path, export: Path) -> dict:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     addon_utils.enable("bl_ext.blender_org.vrm", default_set=True)
     base = BODIES[recipe["body"]]
-    bpy.ops.import_scene.vrm(filepath=str(ROOT / base["file"]))
+    bpy.ops.import_scene.vrm(filepath=str(ROOT / recipe.get("model", base["file"])))  # A main character has an own face on the same body.
     armature = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     body, face = bpy.data.objects["Body"], bpy.data.objects["Face"]
     for obj in [o for o in bpy.data.objects if o.type == "MESH" and o not in (body, face)]:
@@ -296,6 +326,7 @@ def build(recipe: dict, out: Path) -> dict:
     parents = {b.name: b.parent.name if b.parent else "" for b in armature.data.bones}
     source = WeightSource(body, ["Body_00_SKIN"], parents)
 
+    rest_face(face, recipe.get("smile", 0), recipe.get("happy_eyes", 1))
     chains, simple = Chains(armature), recipe["level"] == "background"
     hair_part, outfit_part = Part(HAIR_AREAS, HAIR_SIZE, simple), Part(OUTFIT_AREAS, OUTFIT_SIZE, simple)
     base["outfits"][recipe["outfit"]](outfit_part, source)
@@ -341,13 +372,15 @@ def build(recipe: dict, out: Path) -> dict:
     meta.avatar_permission, meta.commercial_usage = "onlySeparatelyLicensedPerson", "corporation"
     meta.allow_redistribution, meta.modification, meta.credit_notation = False, "prohibited", "unnecessary"
     meta.thumbnail_image = None
-    out.mkdir(parents=True, exist_ok=True)
     name = recipe["id"].split(".")[-1]
+    assert export / f"{name}.vrm" != ROOT / recipe.get("model", ""), "this would overwrite the VRoid export"
+    for folder in (out, export):
+        folder.mkdir(parents=True, exist_ok=True)
     for block in (bpy.data.materials, bpy.data.images, bpy.data.meshes):
         for item in [i for i in block if i.users == 0]:
             block.remove(item)
     bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"))
-    assert bpy.ops.export_scene.vrm(filepath=str(out / f"{name}.vrm")) == {"FINISHED"}
+    assert bpy.ops.export_scene.vrm(filepath=str(export / f"{name}.vrm")) == {"FINISHED"}
     triangles = {o.name: {m.name: 0 for m in o.data.materials} for o in (face, body)}
     for obj in (face, body):
         for p in obj.data.polygons:
@@ -357,4 +390,5 @@ def build(recipe: dict, out: Path) -> dict:
 
 if __name__ == "__main__":
     path = Path(sys.argv[sys.argv.index("--") + 1])
-    print("BUILT", path.stem, json.dumps(build(json.loads(path.read_text(encoding="utf-8")), ROOT / "art/characters/test")))
+    made = json.loads(path.read_text(encoding="utf-8"))
+    print("BUILT", path.stem, json.dumps(build(made, *places(made))))

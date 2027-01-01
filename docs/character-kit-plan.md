@@ -36,15 +36,21 @@ Only the bodies and outfits for Haruka, Ren and the Teacher are planned now. A b
   "level": "main",
   "body": "student_girl",
   "height_m": 1.58,
-  "face": "haruka",
+  "model": "art/characters/student/haruka/haruka.vrm",
+  "face": "standard",
+  "brows": "own",
+  "smile": 0.5,
+  "happy_eyes": 0.3,
   "eyes": "amber",
-  "hair": ["bangs_soft", "twin_tails_long"],
+  "hair": ["bangs_layered", "twin_tails_long"],
   "hair_color": "coral_red",
   "outfit": "uniform_girl",
   "accessories": ["ribbon_black", "bow_red"],
   "animations": "cheerful"
 }
 ```
+
+`model` is only for main characters: it names the VRoid export with their own face. `brows`, `smile` and `happy_eyes` are optional. The steps for a new character are in the [character checklist](character-checklist.md).
 
 One command reads the recipe, builds the VRM, checks it and takes the review pictures. Personality and dialogue belong to a later phase and get their own file, so that text changes never touch the model.
 

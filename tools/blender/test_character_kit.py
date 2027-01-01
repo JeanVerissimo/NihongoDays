@@ -55,6 +55,10 @@ class RecipeTests(unittest.TestCase):
                 self.assertLessEqual(set(recipe["hair"]), set(hair.PARTS))
                 self.assertLessEqual(set(recipe["accessories"]), {"glasses", "ribbon_black", *kit.BOWS})
 
+    def test_build_never_overwrites_the_vroid_export(self):
+        for name, recipe in RECIPES.items():
+            self.assertNotEqual(kit.places(recipe)[1] / f"{name}.vrm", ROOT / recipe.get("model", ""))
+
     def test_recipes_differ(self):
         looks = [json.dumps({k: v for k, v in r.items() if k != "id"}, sort_keys=True) for r in RECIPES.values()]
         self.assertEqual(len(looks), len(set(looks)))
@@ -66,7 +70,9 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             for name, recipe in RECIPES.items():
                 with self.subTest(name):
-                    report = kit.build(recipe, Path(folder))
+                    if not (ROOT / recipe.get("model", "")).exists():
+                        self.skipTest("the face of this character is a local file")
+                    report = kit.build(recipe, Path(folder), Path(folder))
                     triangles, materials = LIMITS[recipe["level"]]
                     self.assertLessEqual(report["triangles"], triangles)
                     path = Path(folder) / f"{name}.vrm"
@@ -91,7 +97,7 @@ class BuildTests(unittest.TestCase):
                     self.assertEqual(sum("Skirt" in model["nodes"][s["joints"][0]["node"]]["name"] for s in springs), 6)
                     if recipe["level"] == "background":  # The same recipe gives the same file again.
                         first = hashlib.sha256(path.read_bytes()).hexdigest()
-                        kit.build(recipe, Path(folder))
+                        kit.build(recipe, Path(folder), Path(folder))
                         self.assertEqual(first, hashlib.sha256(path.read_bytes()).hexdigest())
 
 

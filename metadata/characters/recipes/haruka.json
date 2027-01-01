@@ -1,0 +1,17 @@
+{
+  "id": "nd.char.student.haruka",
+  "level": "main",
+  "body": "student_girl",
+  "model": "art/characters/student/haruka/haruka.vrm",
+  "height_m": 1.58,
+  "face": "standard",
+  "brows": "own",
+  "smile": 0.5,
+  "happy_eyes": 0.3,
+  "eyes": "amber",
+  "hair": ["bangs_layered", "twin_tails_long"],
+  "hair_color": "coral_red",
+  "outfit": "uniform_girl",
+  "accessories": ["ribbon_black", "bow_red"],
+  "animations": "cheerful"
+}

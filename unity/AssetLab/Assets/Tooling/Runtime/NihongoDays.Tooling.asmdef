@@ -1,4 +1,5 @@
 {
   "name": "NihongoDays.Tooling",
-  "rootNamespace": "NihongoDays.Tooling"
+  "rootNamespace": "NihongoDays.Tooling",
+  "references": ["VRM10"]
 }

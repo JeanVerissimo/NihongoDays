@@ -28,8 +28,11 @@ def still(*_) -> dict:
     return {HEAD: 1}
 
 
-def lock(part: Part, points, width: float, thick: float, area="lock", weight=still, steps=11, root=.55, tip=2.2, center=None, end=.012) -> None:
-    """One lock of hair: a curved leaf shape, flat inside and round outside, ending in a point."""
+def lock(part: Part, points, width: float, thick: float, area="lock", weight=still, steps=11, root=.55, tip=2.2, center=None, end=.012, half=0) -> None:
+    """One lock of hair: a curved leaf shape, flat inside and round outside, ending in a point.
+
+    half: 1 or -1 cuts the lock at the middle of the head, which leaves a straight parting.
+    """
     shape = ((-1, -.25), (-.62, .55), (0, 1), (.62, .55), (1, -.25), (0, -.45))
     if part.simple:
         steps, shape = math.ceil(steps * .6), ((-1, -.2), (0, 1), (1, -.2))
@@ -44,6 +47,9 @@ def lock(part: Part, points, width: float, thick: float, area="lock", weight=sti
         size = (root + (1 - root) * math.sin(math.pi / 2 * min(1, t / .38))) * max(end, 1 - t ** tip)
         w, d = width / 2 * size, thick * (size * .7 + .3 * min(1, 1.02 - t))
         rows.append([point + side * w * a + out * d * b for a, b in shape])
+        if half:
+            for place in rows[-1]:
+                place.x = max(place.x * half, .0004) * half
     part.grid(rows, area, weight)
 
 
@@ -73,6 +79,26 @@ def bangs_soft(part, chains) -> None:
         finish.z = low
         lock(part, [scalp(around * .6, 78, 1.035 + lift), scalp(around * .9, 52, 1.085 + lift), scalp((around + end) / 2, 24, 1.125 + lift), finish],
              width, .0095, steps=12, root=.5, tip=3.6)
+    loose_strands(part, chains)
+
+
+def bangs_layered(part, chains) -> None:
+    """Round fringe in two layers with long, soft points, and two loose strands beside the face."""
+    for i in range(13):
+        around = -66 + 11 * i
+        finish = scalp(around * 1.06 + (3 if i % 2 else -2), 0, 1.10)
+        finish.z = 1.409 - .030 * (abs(around) / 55) ** 2 - .006 * (i % 2)
+        lock(part, [scalp(around * .6, 78, 1.03), scalp(around * .9, 52, 1.075), scalp(around, 24, 1.105), finish], .043, .008, steps=12, root=.5, tip=2.6)
+    for around, turn, low, width in ((-44, -9, 1.386, .032), (-29, -7, 1.398, .030), (-13, -6, 1.403, .028), (4, 5, 1.410, .026), (19, 7, 1.399, .030),
+                                     (34, 8, 1.394, .030), (49, 8, 1.382, .032)):
+        finish = scalp(around + turn, 0, 1.15)
+        finish.z = low
+        lock(part, [scalp(around * .6, 77, 1.045), scalp(around * .88, 52, 1.10), scalp(around - turn * .3, 24, 1.145), scalp(around, 6, 1.155), finish],
+             width, .0085, steps=13, root=.5, tip=2.2)
+    loose_strands(part, chains)
+
+
+def loose_strands(part, chains) -> None:
     for side in (1, -1):
         line = [mirror(p, side) for p in ((.060, -.030, 1.512), (.098, -.030, 1.455), (.108, -.040, 1.395), (.100, -.052, 1.335), (.104, -.050, 1.272))]
         name = "L" if side > 0 else "R"
@@ -103,13 +129,13 @@ def twin_tails_long(part, chains) -> None:
     """Hair pulled up to two high side ponytails that fall to the lower back."""
     for side in (1, -1):
         tie = mirror(TIE, side)
-        starts = [scalp(side * 4, h, 1.02) for h in (86, 64)] + [scalp(side * 2 + 180 * (side > 0) - 180 * (side < 0), h, 1.02) for h in (78, 55, 33, 12, -9, -28)]
-        starts += [scalp(side * a, h, 1.02) for a, h in ((38, 58), (60, 36), (78, 12), (98, -14), (128, -30), (154, -34))]
+        starts = [scalp(side * -6, h, 1.02) for h in (86, 64)] + [scalp(side * 8 + 180 * (side > 0) - 180 * (side < 0), h, 1.02) for h in (78, 55, 33, 12, -9, -28)]
+        starts += [scalp(side * a, h, 1.02) for a, h in ((38, 58), (60, 36), (78, 12), (98, -14), (128, -30), (154, -34), (168, -44), (150, -46))]
         for i, start in enumerate(starts):
             flat = (start - CENTER).lerp(tie - CENTER, .5)
             unit = Vector((flat.x / RADIUS.x, flat.y / RADIUS.y, flat.z / RADIUS.z)).normalized()
             middle = CENTER + Vector((unit.x * RADIUS.x, unit.y * RADIUS.y, unit.z * RADIUS.z)) * (1.055 + .012 * (i % 2))
-            lock(part, [start, middle, tie], .044, .007, steps=8, root=.8, tip=9)
+            lock(part, [start, middle, tie], .044, .007, steps=10, root=.8 if start.z > 1.385 else .12, tip=9, half=side)
         line = [mirror(p, side) for p in ((.098, .050, 1.503), (.142, .070, 1.508), (.178, .092, 1.440), (.186, .112, 1.330), (.180, .122, 1.215),
                                           (.184, .124, 1.100), (.186, .118, .985), (.172, .108, .880))]
         name = "L" if side > 0 else "R"
@@ -205,7 +231,7 @@ def glasses(part: Part) -> None:
             part.grid([[p + Vector((.0011 * math.cos(b), 0, .0013 * math.sin(b))) for b in (2 * math.pi * j / 5 for j in range(5))] for p in path], "frame", still)
 
 
-PARTS = {"bangs_soft": bangs_soft, "bangs_side": bangs_side, "twin_tails_long": twin_tails_long, "bob_short": bob_short}
+PARTS = {"bangs_soft": bangs_soft, "bangs_layered": bangs_layered, "bangs_side": bangs_side, "twin_tails_long": twin_tails_long, "bob_short": bob_short}
 
 
 def hair_texture(base: str, shade: str, tips: str | None) -> np.ndarray:

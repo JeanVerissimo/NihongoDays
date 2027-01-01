@@ -47,7 +47,7 @@ The draw calls are counted without shadows. The final review measures them in a 
 
 ## Decision
 
-**Waiting for review**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none. The front left corner stays open as walking space
+- **Decided by, and date:** project owner, 2027-01-01

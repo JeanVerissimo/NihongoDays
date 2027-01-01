@@ -37,7 +37,10 @@
     "ai_assisted": true,
     "third_party": []
   },
-  "status": "validated",
-  "locked": false,
-  "approval": null
+  "status": "approved",
+  "locked": true,
+  "approval": {
+    "gate": "G6",
+    "date": "2027-01-01"
+  }
 }

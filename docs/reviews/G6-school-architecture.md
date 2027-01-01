@@ -53,4 +53,7 @@ The plan for the whole room is in the [brief](../briefs/school-classroom.md).
 
 ## Decision
 
-Waiting for the owner.
+**Approved**
+
+- **Changes requested:** none. The Classroom gets 30 student desks
+- **Decided by, and date:** project owner, 2027-01-01

@@ -1,6 +1,6 @@
 # Review G8: The Six Classmates
 
-**Status: waiting for the project owner.** Built on 2027-01-01 with the [character checklist](../character-checklist.md).
+**Status: approved by the project owner on 2027-01-01.** Built on the same day with the [character checklist](../character-checklist.md).
 
 - **Item IDs:** `nd.char.student.classmate_01` to `classmate_06`
 - **Pictures:** `renders/classmates/` (local only)

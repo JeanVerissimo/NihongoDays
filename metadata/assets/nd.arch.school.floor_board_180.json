@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.school.floor_board_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    1.8,
+    0.1
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Floor_School"
+  ],
+  "textures": [
+    "T_FloorSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_FloorBoard180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/floor_board_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_FloorBoard180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

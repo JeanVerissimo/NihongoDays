@@ -1,0 +1,103 @@
+# SPDX-FileCopyrightText: 2027 Jean Verissimo
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Fit tests for the school kit. Needs the painted textures.
+
+blender --background --python-exit-code 1 --python tools/blender/test_school_kit.py
+"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+import bpy  # noqa: E402
+
+import build_school_architecture as school  # noqa: E402
+import home_parts  # noqa: E402
+from nd_paths import load_metadata  # noqa: E402
+
+WALLS = {"wall_panel_180": "WallPanel180", "wall_panel_door_180": "WallPanelDoor180", "wall_panel_window_180": "WallPanelWindow180"}
+
+
+def build(short_id):
+    asset_id = school.PREFIX + short_id
+    home_parts.create(school.BUILDERS, asset_id, load_metadata(asset_id))
+
+
+def points(name):
+    obj = bpy.data.objects[name]
+    return [obj.matrix_world @ v.co for v in obj.data.vertices]
+
+
+def limits(name, axis):
+    values = [p[axis] for p in points(name)]
+    return min(values), max(values)
+
+
+class FitTests(unittest.TestCase):
+    def test_wall_ends_match(self):
+        """Any wall can stand next to any other, apart from the trim that stops at a door."""
+        outlines = {}
+        for short_id, name in WALLS.items():
+            build(short_id)
+            found = points(f"SM_{name}_LOD0")
+            self.assertAlmostEqual(max(p.x for p in found), school.WIDTH, 5)
+            self.assertAlmostEqual(min(p.x for p in found), 0, 5)
+            for end in (0, school.WIDTH):
+                outlines[short_id, end] = {(round(p.y, 4), round(p.z, 4)) for p in found if abs(p.x - end) < 1e-4}
+        solid = outlines["wall_panel_180", 0]
+        for (short_id, end), outline in outlines.items():
+            expected = {p for p in solid if p[1] in (0, school.PANEL, school.HEIGHT) and p[0] >= 0}
+            self.assertLessEqual(expected, outline, (short_id, end))
+
+    def test_paneling_and_plaster_share_one_plane(self):
+        """Unity bakes light only on faces in the plane of the pivot."""
+        for short_id, name in WALLS.items():
+            build(short_id)
+            mesh = bpy.data.objects[f"SM_{name}_LOD0"].data
+            seen = set()
+            for face in mesh.polygons:
+                material = mesh.materials[face.material_index].name
+                if material != "M_Trim_BlueGray" and face.normal.y < -0.9:
+                    self.assertAlmostEqual(face.center.y, 0, 5)
+                    self.assertEqual(material == "M_Panel_School", face.center.z < school.PANEL)
+                    seen.add(material)
+            self.assertEqual(seen, {"M_Panel_School", "M_Wall_School"})
+
+    def test_slabs_meet_the_walls(self):
+        build("floor_board_180")
+        self.assertAlmostEqual(limits("SM_FloorBoard180_LOD0", 2)[1], 0, 5)
+        build("ceiling_tile_180")
+        self.assertAlmostEqual(limits("SM_CeilingTile180_LOD0", 2)[0], 0, 5)
+
+    def test_sliding_parts_pass_each_other_and_close_the_opening(self):
+        for short_id, name, opening, parts in (
+                ("window_classroom", "WindowClassroom", school.WINDOW, ("SashRight", "SashLeft")),
+                ("window_corridor", "WindowCorridor", school.WINDOW, ("SashRight", "SashLeft")),
+                ("door_classroom", "DoorClassroom", school.DOOR, ("LeafRight", "LeafLeft"))):
+            with self.subTest(short_id):
+                build(short_id)
+                right, left = (f"SM_{name}_{part}_LOD0" for part in parts)
+                self.assertLess(limits(right, 1)[1], limits(left, 1)[0], "they slide in separate tracks")
+                self.assertGreater(limits(left, 0)[1], limits(right, 0)[0], "no gap in the middle")
+                self.assertAlmostEqual(limits(left, 0)[0], opening[0] + 0.03, 2)
+                self.assertAlmostEqual(limits(right, 0)[1], opening[1] - 0.03, 2)
+
+    def test_open_door_leaves_room_to_walk(self):
+        build("door_classroom")
+        left, right = (limits(f"SM_DoorClassroom_Leaf{side}_LOD0", 0) for side in ("Left", "Right"))
+        self.assertGreaterEqual(right[0] - (school.DOOR[0] + 0.03), 0.8)
+        self.assertGreaterEqual(school.DOOR[1] - 0.03 - left[1], 0.8)
+        self.assertGreaterEqual(school.DOOR_HEAD, 1.95)
+
+    def test_door_and_windows_stay_inside_their_module(self):
+        for short_id, name in (("door_classroom", "DoorClassroom"), ("window_classroom", "WindowClassroom")):
+            build(short_id)
+            low, high = limits(f"SM_{name}_LOD0", 0)
+            self.assertGreaterEqual(low, 0)
+            self.assertLessEqual(high, school.WIDTH)
+
+
+if __name__ == "__main__":
+    result = unittest.main(argv=["blender"], exit=False).result
+    sys.exit(0 if result.wasSuccessful() else 1)

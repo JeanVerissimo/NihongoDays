@@ -1,0 +1,43 @@
+{
+  "id": "nd.arch.school.door_classroom",
+  "version": 1,
+  "category": "architecture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.79,
+    0.124,
+    2.655
+  ],
+  "triangles": [
+    2492
+  ],
+  "materials": [
+    "M_Glass_Frosted",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Trim_BlueGray",
+    "M_Wood_Pale"
+  ],
+  "textures": [
+    "T_WoodPale_BaseColor"
+  ],
+  "colliders": [
+    "COL_DoorClassroom_box_01",
+    "COL_DoorClassroom_box_02",
+    "COL_DoorClassroom_box_03",
+    "COL_DoorClassroom_box_04",
+    "COL_DoorClassroom_box_05"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/door_classroom.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_DoorClassroom.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

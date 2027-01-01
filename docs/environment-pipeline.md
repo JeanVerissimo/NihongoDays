@@ -62,7 +62,7 @@ Everything goes into the `Generated` folder next to the layout file. Git ignores
 
 Every anchor becomes an object with an `EnvironmentAnchor` component. It holds the type, the target and an ID that is unique in the project, such as `nd.env.home.pipeline_test/ANC_INT_Lamp_01`.
 
-The light comes from a preset named after the area, such as `Assets/Settings/Lighting/home.asset`. All home rooms share it. The school preset follows with the Classroom.
+The light comes from a preset named after the area, such as `Assets/Settings/Lighting/home.asset`. All rooms of an area share it.
 
 ## Characters in a room
 

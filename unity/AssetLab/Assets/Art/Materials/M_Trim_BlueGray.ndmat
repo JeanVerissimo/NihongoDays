@@ -1,0 +1,18 @@
+{
+  "baseColor": [
+    0.17,
+    0.23,
+    0.3
+  ],
+  "metallic": 0.0,
+  "smoothness": 0.4,
+  "emission": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "baseMap": "",
+  "normalMap": "",
+  "maskMap": "",
+  "emissionMap": ""
+}

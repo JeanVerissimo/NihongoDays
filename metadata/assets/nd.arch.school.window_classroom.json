@@ -1,0 +1,36 @@
+{
+  "id": "nd.arch.school.window_classroom",
+  "version": 1,
+  "category": "architecture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.7,
+    0.145,
+    1.857
+  ],
+  "triangles": [
+    1388
+  ],
+  "materials": [
+    "M_Glass_Clear",
+    "M_Ink_Dark",
+    "M_Metal_Aluminum",
+    "M_Trim_BlueGray"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_WindowClassroom_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/window_classroom.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WindowClassroom.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,35 @@
+{
+  "id": "nd.arch.school.wall_corner_300",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "small",
+  "dimensions_m": [
+    0.1,
+    0.1,
+    3.0
+  ],
+  "triangles": [
+    12
+  ],
+  "materials": [
+    "M_Wall_School"
+  ],
+  "textures": [
+    "T_WallSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallCorner300_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_corner_300.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallCorner300.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

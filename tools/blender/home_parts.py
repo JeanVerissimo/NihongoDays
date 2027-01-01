@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2027 Jean Verissimo
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Building blocks shared by the home build scripts."""
+"""Building blocks shared by the build scripts of all kits."""
 import home_materials as shared
 import nd_build as build
 from nd_paths import asset_name, load_metadata, script_args
@@ -16,7 +16,7 @@ def surface(obj, material, scale=1.0, grain=False, bevel=None, segments=2):
 
 
 def boards(parts, target, material="M_Trim_White", bevel=0.003, segments=1):
-    wood = material == "M_Wood_Light"
+    wood = material.startswith("M_Wood_")
     return surface(build.boxes("Boards", parts, target), material, shared.WOOD_SCALE if wood else 1, wood,
                    bevel, segments)
 

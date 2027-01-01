@@ -1,0 +1,38 @@
+{
+  "id": "nd.arch.school.wall_panel_180",
+  "version": 1,
+  "category": "architecture",
+  "interactive": false,
+  "size_class": "module",
+  "dimensions_m": [
+    1.8,
+    0.118,
+    3.0
+  ],
+  "triangles": [
+    68
+  ],
+  "materials": [
+    "M_Panel_School",
+    "M_Trim_BlueGray",
+    "M_Wall_School"
+  ],
+  "textures": [
+    "T_PanelSchool_BaseColor",
+    "T_WallSchool_BaseColor"
+  ],
+  "colliders": [
+    "COL_WallPanel180_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/school/wall_panel_180.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/School/SM_WallPanel180.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "validated",
+  "locked": false,
+  "approval": null
+}

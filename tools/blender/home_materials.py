@@ -36,10 +36,10 @@ def grain(rng, px):
     return noise(rng, px, 60, 1.2) * 0.018 + noise(rng, px, 140, 3) * 0.018 + noise(rng, px, 45, 22) * 0.028
 
 
-def paint_wall(px=512):
+def paint_wall(color=(0.955, 0.925, 0.855), px=512):
     rng = np.random.default_rng(11)
     shade = noise(rng, px, 46, 34) * 0.006 + noise(rng, px, 14, 10) * 0.003
-    return tint((0.955, 0.925, 0.855), shade, (0.8, 1, 1.25))
+    return tint(color, shade, (0.8, 1, 1.25))
 
 
 def paint_cloth(color=(0.66, 0.76, 0.64), px=512):
@@ -47,12 +47,12 @@ def paint_cloth(color=(0.66, 0.76, 0.64), px=512):
     return tint(color, noise(rng, px, 30, 18) * 0.020 + noise(rng, px, 9, 6) * 0.008, (0.8, 1, 1.25))
 
 
-def paint_wood(px=1024):
-    return tint((0.84, 0.68, 0.49), grain(np.random.default_rng(5), px))
+def paint_wood(color=(0.84, 0.68, 0.49), px=1024):
+    return tint(color, grain(np.random.default_rng(5), px))
 
 
-def paint_floor(px=1024, rows=18):
-    """Boards 0.10 m wide and 0.90 m long, with staggered ends."""
+def paint_floor(color=(0.80, 0.64, 0.46), px=1024, rows=18):
+    """Boards 0.90 m long with staggered ends. 18 rows make them 0.10 m wide."""
     rng = np.random.default_rng(7)
     edges = np.round(np.linspace(0, px, rows + 1)).astype(int)
     shade, warmth, gap = np.zeros((px, px)), np.zeros((px, px)), np.zeros((px, px))
@@ -64,7 +64,7 @@ def paint_floor(px=1024, rows=18):
             warmth[low:high, columns] = rng.normal() * 0.008
             gap[low:high, columns[:3]] = 1
         gap[low:low + 3] = 1
-    color = tint((0.80, 0.64, 0.46), shade + grain(rng, px))
+    color = tint(color, shade + grain(rng, px))
     color *= 1 + warmth[..., None] * np.array([1, 0, -1])
     return color * (1 - 0.26 * gap[..., None] * np.array([0.8, 1, 1.1]))
 
@@ -103,8 +103,8 @@ def get(name: str) -> bpy.types.Material:
     return bpy.data.materials[name]
 
 
-def paint_textures() -> None:
-    for name, paint in TEXTURES.items():
+def paint_textures(textures=TEXTURES) -> None:
+    for name, paint in textures.items():
         color = np.clip(paint(), 0, 1)
         image = bpy.data.images.new(name, color.shape[1], color.shape[0])
         image.pixels.foreach_set(np.dstack([color, np.ones(color.shape[:2])]).astype(np.float32).ravel())

@@ -18,6 +18,7 @@ blender --background --python-exit-code 1 --python tools/blender/export_asset.py
 blender --background --python-exit-code 1 --python tools/blender/preview_asset.py -- <id>
 blender --background --python-exit-code 1 --python tools/blender/test_blender_tools.py
 blender --background --python-exit-code 1 --python tools/blender/test_home_kit.py
+blender --background --python-exit-code 1 --python tools/blender/test_school_kit.py
 python tools/validate/validate.py
 ```
 
@@ -40,6 +41,12 @@ Previews go to `renders/`, which Git ignores.
 All text sits in one texture, `T_PrintHome_BaseColor`, which `home_print.py` paints. To change a title or a language, edit the text there, build and export again. The models stay the same.
 
 The text uses the open font Zen Maru Gothic. Font files stay local, so a new clone needs `ZenMaruGothic-Medium.ttf` in `art/fonts` before it can paint this texture. The source and license are in the [third-party register](../licenses/third-party-register.md).
+
+## School kit
+
+`school_materials.py` paints the textures, and `build_school_architecture.py` builds the walls, floor, ceiling, door and windows. The modules follow the same rules as the home kit, but the ceiling is at 3.0 m. `test_school_kit.py` checks that the parts fit.
+
+The wood paneling lies in the same plane as the plaster. Unity bakes light only on the surface in the plane of the pivot, so raised paneling would look flat.
 
 ## What the exporter does
 

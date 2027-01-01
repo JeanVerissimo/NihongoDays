@@ -95,3 +95,20 @@ The first 6 runs of this build crashed twice, about 4 seconds after the start. T
 - Unity 6000.7.0f1 lists a fix for a rare player crash in shader variant analytics ([UUM-160719](https://unityreleases.com/issues/UUM-160719)). This may be the same fault, but Unity describes it when quitting or pausing, and these crashes happened while the room was running. The notes of 6000.6.1f1 to 6000.6.3f1 do not list the fix.
 
 If a later build crashes, compare its stack trace with this one. Test the Unity version again before the first public build.
+
+## Kitchen
+
+Recorded 2027-01-01 in the same way, with breakfast on the table and no characters. Each value is the median of 4 runs. None of the 8 runs crashed.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.03 ms | 1.13 ms |
+| CPU frame, 95th percentile | 1.39 ms | 1.51 ms |
+| GPU frame, median | 0.99 ms | 1.10 ms |
+| GPU frame, 95th percentile | 1.37 ms | 1.49 ms |
+| Draw calls, highest | 439 | 526 |
+| Triangles, highest | 147,693 | 172,569 |
+| Memory used | 299 MB | 297 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+The Kitchen has the most draw calls of the four rooms so far, because it has many small things with several materials. The frame time is still the same as in the other rooms.

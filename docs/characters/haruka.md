@@ -1,6 +1,6 @@
 # Character Design: Haruka
 
-**Status: design approved by the project owner on 2027-01-01 (gate G7a), with amber eyes and ribbon red bows.** The [kit test](../character-kit-plan.md#test-first) is approved, the owner made her face, and the finished model waits for approval in the [G7b review](../reviews/G7b-haruka.md). The style, hair, personality and role below are the owner's notes. The [design](#design) fills in what was still open.
+**Status: design approved by the project owner on 2027-01-01 (gate G7a), with amber eyes and ribbon red bows.** The [kit test](../character-kit-plan.md#test-first) is approved, the owner made her face, and the finished model was approved on 2027-01-01 in the [G7b review](../reviews/G7b-haruka.md). The style, hair, personality and role below are the owner's notes. The [design](#design) fills in what was still open.
 
 ![Haruka design sheet: front and back view, eye and bow options, colors](haruka-design-sheet.svg)
 

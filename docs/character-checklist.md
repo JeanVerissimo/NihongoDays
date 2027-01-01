@@ -1,6 +1,6 @@
 # Character Checklist
 
-**Status: proposed on 2027-01-01 with the [G7b review](reviews/G7b-haruka.md).**
+**Status: approved by the project owner on 2027-01-01 with the [G7b review](reviews/G7b-haruka.md).**
 
 Follow these steps to add a character. The reasons are in the [character kit plan](character-kit-plan.md), and the limits are in the [production standards](production-standards.md).
 

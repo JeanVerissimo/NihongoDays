@@ -1,6 +1,6 @@
 # Review: Haruka (G7b)
 
-**Status: waiting for the owner's decision.** Built on 2027-01-01 from the owner's VRoid face and the [approved design](../characters/haruka.md).
+**Status: approved by the project owner on 2027-01-01, together with the character checklist.** Built on the same day from the owner's VRoid face and the [approved design](../characters/haruka.md).
 
 - **Item ID:** `nd.char.student.haruka`
 - **Pictures:** `renders/haruka/` (local only)

@@ -391,4 +391,7 @@ def build(recipe: dict, out: Path, export: Path) -> dict:
 if __name__ == "__main__":
     path = Path(sys.argv[sys.argv.index("--") + 1])
     made = json.loads(path.read_text(encoding="utf-8"))
+    record = ROOT / "metadata/characters" / f"{made['id']}.json"
+    if record.is_file() and json.loads(record.read_text(encoding="utf-8"))["locked"] and any((f / f"{path.stem}{e}").exists() for f, e in zip(places(made), (".blend", ".vrm"))):
+        raise SystemExit(f"{made['id']} is locked. Generated files may not replace it")
     print("BUILT", path.stem, json.dumps(build(made, *places(made))))

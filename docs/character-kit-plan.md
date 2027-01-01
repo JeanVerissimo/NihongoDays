@@ -141,7 +141,7 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 
 | Point | Needed by |
 |---|---|
-| **VRoid terms.** The [official guidelines](https://vroid.com/en/studio/guidelines) block automated reading. Search extracts of that page say that commercial use and editing in other software are allowed, unless an item has special clauses. Nobody has checked the full page for this project yet, including the use of one base for several characters. Please read it once | Before the kit test |
+| **VRoid terms on character tools.** The owner supplied the full [guidelines](https://vroid.com/en/studio/guidelines) on 2027-01-01. Commercial use, editing in other software and use in games are allowed for preset items without special clauses, and nothing in them limits how many characters one base may have. But an application that outputs 3D models made of combined or changed VRoid meshes needs a license from pixiv, unless only its author uses it. So the game must never contain a character creator based on these meshes, and the owner must decide about the public character scripts, which others could run with their own VRoid files | Before the other background students |
 | The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
 | Number of background students | Before step 8 |
 

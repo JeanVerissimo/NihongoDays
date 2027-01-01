@@ -408,7 +408,7 @@ For every gate the agent gives you files to open, steps, expected result and kno
 - Conventional commits, for example `feat(3d): add bedroom blockout`. Never force-push or commit secrets.
 - The register records tool, source, author, date, license and redistribution rights for every item.
 - **Mixamo:** commercial game use is allowed, raw file redistribution is not ([Adobe FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)).
-- **VRoid:** [guidelines](https://vroid.com/en/studio/guidelines) allow commercial use unless an item has special clauses. Check each preset used. I have not read the full terms.
+- **VRoid:** [guidelines](https://vroid.com/en/studio/guidelines) allow commercial use unless an item has special clauses. Check each preset used. The owner supplied the full guidelines on 2027-01-01. They restrict tools that output characters made from VRoid meshes, see the [character kit plan](character-kit-plan.md#open-points).
 - **Agent-built assets:** record that they were AI-assisted. Copyright protection and store disclosure rules may depend on it, so check before commercial release.
 
 **Public release checklist.** The repository will become public as a portfolio project. Visitors can read it, and GitHub's terms let them fork it on GitHub. Any other use needs the owner's written permission. Only the owner can change it, because nobody else gets write access. Before publishing:
@@ -459,6 +459,6 @@ For every gate the agent gives you files to open, steps, expected result and kno
 7. [x] Bedroom blockout → **G5a** (2027-01-01)
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
-10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b**
+10. [ ] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b** (2027-01-01)
 11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**
 12. [ ] Phase 10 validation, license audit, LTS trial → **G9**

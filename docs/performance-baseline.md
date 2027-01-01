@@ -146,3 +146,20 @@ Recorded 2027-01-01 in the same way, at lunch time with all chairs and meals and
 | Time from start to the loaded room | 2.1 s | 2.1 s |
 
 The Cafeteria is the largest room and has the most draw calls in the environment report, but it is faster than the Library and about as fast as the Classroom.
+
+## Club Room
+
+Recorded 2027-01-01 in the same way, with all works and tools and no characters. Each value is the median of 4 runs. None of the 8 runs crashed.
+
+| Measure | Entrance view | Turning once around |
+|---|---|---|
+| CPU frame, median | 1.04 ms | 1.17 ms |
+| CPU frame, 95th percentile | 1.43 ms | 1.55 ms |
+| GPU frame, median | 1.00 ms | 1.14 ms |
+| GPU frame, 95th percentile | 1.41 ms | 1.52 ms |
+| Draw calls, highest | 343 | 535 |
+| Triangles, highest | 138,107 | 177,579 |
+| Memory used | 290 MB | 291 MB |
+| Time from start to the loaded room | 2.1 s | 2.1 s |
+
+While turning, the Club Room has the most draw calls of the seven rooms so far, just ahead of the Kitchen. Both have many small things. The frame time is still about the same as in the Classroom.

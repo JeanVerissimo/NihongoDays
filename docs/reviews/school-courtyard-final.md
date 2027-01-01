@@ -57,7 +57,7 @@ The full numbers are in the [performance baseline](../performance-baseline.md).
 
 Approval finishes the Courtyard, the last environment, and locks it.
 
-**Approved / Approved with changes / Rejected**
+**Approved**, including the trees without a simpler version for a distance
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

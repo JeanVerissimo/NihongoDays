@@ -73,7 +73,7 @@ The new prints use empty space on the printed texture of the home. The areas tha
 
 Approval freezes the list of props for this room.
 
-**Waiting for the owner**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

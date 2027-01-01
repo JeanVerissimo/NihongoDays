@@ -44,4 +44,4 @@ The general walk has long steps that stretch a pencil skirt. She has her own cli
 ## Open
 
 - **The VRoid file of this model no longer exists.** Only the exported `.vrm` is left, and her record names it as the source. The owner accepts this and plans to change her later. That change then needs a new VRoid model
-- She has no name
+- Her name was decided after the approval: Fujimura Sayuri

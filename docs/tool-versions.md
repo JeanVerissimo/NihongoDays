@@ -4,7 +4,7 @@ Recorded 2027-01-01. Update this file whenever a tool is upgraded.
 
 | Tool | Version | Notes |
 |---|---|---|
-| Unity Editor | 6000.6.0f1 | Kept for the 3D phase. Choose an LTS before gameplay starts |
+| Unity Editor | 6000.6.0f1 | Kept for the 3D phase. [Unity 6.7 LTS was tested](reviews/unity-lts-trial.md) on a copy |
 | Unity Hub | 4.0.4 | |
 | URP | 17.6.0 | |
 | UniVRM | 0.131.5 | VRM 1.0 packages `com.vrmc.gltf` and `com.vrmc.vrm`, pinned by Git tag |

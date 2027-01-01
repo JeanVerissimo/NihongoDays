@@ -1,8 +1,8 @@
-# Character Design: Teacher
+# Character Design: Fujimura Sayuri, the Teacher
 
 **Status: appearance written by the project owner on 2027-01-01. The finished model was approved on the same day, see the [review](../reviews/teacher.md).** The owner plans to change her later.
 
-The Teacher is a woman of about 29. She has no name yet, so her files are called `teacher_01`.
+Fujimura Sayuri (藤村 小百合, ふじむら さゆり) is a teacher of about 29. The owner chose her name on 2027-01-01. Students call her ふじむら先生. 藤 means wisteria, whose color matches her hair. Her files keep the name `teacher_01`, because item IDs never change.
 
 ## Overall style
 

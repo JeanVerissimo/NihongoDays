@@ -60,7 +60,7 @@ Only one model is not used in any place: `nd.prop.shared.pipeline_test`. It is t
 
 ## Unity version
 
-The LTS trial had **not been done** when this report was approved, because it needs a second Unity installation. [Unity 6.7 LTS](https://unity.com/releases/unity-6) came out on 2026-12-09 and has two years of support. Some users [report import problems](https://discussions.unity.com/t/what-the-hell-happened-to-unity-6-7-lts-import-workers-crash-textures-import-wrong-the-cache-is-broken-and-6000-7-1f1-fixes-nothing/1745216) with it. A trial on a copy would show whether this project is affected, and the project itself would stay on 6000.6.0f1.
+The LTS trial had **not been done** when this report was approved, because it needs a second Unity installation. [Unity 6.7 LTS](https://unity.com/releases/unity-6) came out on 2026-12-09 and has two years of support. Some users [report import problems](https://discussions.unity.com/t/what-the-hell-happened-to-unity-6-7-lts-import-workers-crash-textures-import-wrong-the-cache-is-broken-and-6000-7-1f1-fixes-nothing/1745216) with it. A trial on a copy would show whether this project is affected, and the project itself would stay on 6000.6.0f1. It was done afterwards, see the [result](unity-lts-trial.md).
 
 ## Known flaws
 

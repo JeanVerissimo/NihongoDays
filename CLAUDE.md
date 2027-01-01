@@ -12,3 +12,13 @@ This repository is public. Anything pushed can be copied forever, even if it is 
 6. If you are unsure whether something is private, leave it out and ask the owner.
 
 Details are in section 11 of the [production standards](docs/production-standards.md).
+
+## Reviews: open the screenshots
+
+When work needs the owner's review, save the screenshots in one folder under `renders/` and open that folder on the owner's screen, for example:
+
+```sh
+explorer.exe "renders\home-furniture"
+```
+
+Open it once, when the work is ready, just before asking for the review. `explorer.exe` returns exit code 1 even when it works.

@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.shared.pencil_cup",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.075,
+    0.075,
+    0.1798
+  ],
+  "triangles": [
+    572
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Ink_Dark",
+    "M_Print_Home",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_PencilCup_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/pencil_cup.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_PencilCup.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

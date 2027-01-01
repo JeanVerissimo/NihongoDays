@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.shared.bag_school",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.38,
+    0.159,
+    0.411
+  ],
+  "triangles": [
+    1364
+  ],
+  "materials": [
+    "M_Accent_Wine",
+    "M_Fabric_Navy",
+    "M_Ink_Dark",
+    "M_Metal_Satin"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_BagSchool_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/bag_school.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_BagSchool.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

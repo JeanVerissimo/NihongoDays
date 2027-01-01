@@ -31,6 +31,15 @@ Previews go to `renders/`, which Git ignores.
 - The door and the window use the same position as their wall module.
 - Place ceiling modules at the ceiling height. Their pivot is on the underside.
 - Put `wall_corner` behind every outer corner, so that no light leaks in.
+- The curtains use the same position as the window.
+
+### Small props and printed text
+
+`build_small_props.py` builds the lamp, clock, curtains, rug, school bag, books and stationery. Props that other rooms can use are in `art/library/shared`.
+
+All text sits in one texture, `T_PrintHome_BaseColor`, which `home_print.py` paints. To change a title or a language, edit the text there, build and export again. The models stay the same.
+
+The text uses the open font Zen Maru Gothic. Font files stay local, so a new clone needs `ZenMaruGothic-Medium.ttf` in `art/fonts` before it can paint this texture. The source and license are in the [third-party register](../licenses/third-party-register.md).
 
 ## What the exporter does
 

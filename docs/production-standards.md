@@ -169,7 +169,7 @@ Binary art stays on the owner's computer. Git LFS is not used for now.
 
 | In Git | Local only |
 |---|---|
-| Scripts, tests, documents, metadata, `.ndmat` materials, Unity settings | `.blend`, `.fbx`, `.vrm`, `.vroid`, `.png`, `.tga`, `.exr` and baked lighting, with their `.meta` files |
+| Scripts, tests, documents, metadata, `.ndmat` materials, Unity settings | `.blend`, `.fbx`, `.vrm`, `.vroid`, `.png`, `.tga`, `.exr`, `.ttf`, `.otf` and baked lighting, with their `.meta` files |
 
 | Rule | Check |
 |---|---|

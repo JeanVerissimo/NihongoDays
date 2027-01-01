@@ -15,7 +15,7 @@
     "blink", "blinkLeft", "blinkRight"
   ],
   "storage": {
-    "local_only": [".blend", ".fbx", ".vrm", ".vroid", ".png", ".tga", ".exr"],
+    "local_only": [".blend", ".fbx", ".vrm", ".vroid", ".png", ".tga", ".exr", ".ttf", ".otf"],
     "git_file_max_mb": 1
   }
 }

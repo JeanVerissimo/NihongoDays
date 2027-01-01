@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.lamp_desk",
+  "version": 1,
+  "category": "household",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.2909,
+    0.22,
+    0.446
+  ],
+  "triangles": [
+    920
+  ],
+  "materials": [
+    "M_Bulb_Warm",
+    "M_Metal_Satin",
+    "M_Paint_Green"
+  ],
+  "textures": [],
+  "colliders": [
+    "COL_LampDesk_box_01",
+    "COL_LampDesk_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/lamp_desk.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_LampDesk.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

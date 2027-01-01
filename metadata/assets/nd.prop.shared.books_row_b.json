@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.shared.books_row_b",
+  "version": 1,
+  "category": "school",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.225,
+    0.1725,
+    0.25
+  ],
+  "triangles": [
+    696
+  ],
+  "materials": [
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_BooksRowB_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/books_row_b.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_BooksRowB.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

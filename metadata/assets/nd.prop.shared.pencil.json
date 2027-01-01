@@ -1,0 +1,40 @@
+{
+  "id": "nd.prop.shared.pencil",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.174,
+    0.0074,
+    0.0064
+  ],
+  "triangles": [
+    80
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Print_Home",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_Pencil_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/pencil.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_Pencil.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

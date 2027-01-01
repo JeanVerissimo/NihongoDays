@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.shared.eraser",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.0445,
+    0.0178,
+    0.0115
+  ],
+  "triangles": [
+    152
+  ],
+  "materials": [
+    "M_Ceramic_White",
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_Eraser_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/eraser.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_Eraser.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

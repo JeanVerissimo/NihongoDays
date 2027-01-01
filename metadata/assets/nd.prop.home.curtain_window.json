@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.home.curtain_window",
+  "version": 1,
+  "category": "decoration",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.664,
+    0.138,
+    1.3846
+  ],
+  "triangles": [
+    2140
+  ],
+  "materials": [
+    "M_Cloth_Green",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_ClothGreen_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_CurtainWindow_box_01",
+    "COL_CurtainWindow_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/curtain_window.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_CurtainWindow.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

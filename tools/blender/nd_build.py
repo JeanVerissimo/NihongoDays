@@ -124,6 +124,24 @@ def sheet(name, rows, thickness, target) -> bpy.types.Object:
     return obj
 
 
+def strap(name, path, width, thickness, target) -> bpy.types.Object:
+    """A flat band along points that mostly lie in an XZ plane. Its thin side points along Y."""
+    path = [Vector(p) for p in path]
+    mesh, rings = bmesh.new(), []
+    for k, point in enumerate(path):
+        along = path[min(k + 1, len(path) - 1)] - path[max(k - 1, 0)]
+        side = Vector((along.z, 0, -along.x)).normalized() * width / 2
+        deep = Vector((0, thickness / 2, 0))
+        rings.append([mesh.verts.new(point + a * side + b * deep) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for low, high in zip(rings, rings[1:]):
+        for k in range(4):
+            mesh.faces.new((low[k], low[(k + 1) % 4], high[(k + 1) % 4], high[k]))
+    mesh.faces.new(rings[0])
+    mesh.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(mesh, faces=mesh.faces)
+    return add_object(name, mesh, target)
+
+
 def select(objects) -> None:
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:

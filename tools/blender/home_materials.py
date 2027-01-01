@@ -42,9 +42,9 @@ def paint_wall(px=512):
     return tint((0.955, 0.925, 0.855), shade, (0.8, 1, 1.25))
 
 
-def paint_cloth(px=512):
+def paint_cloth(color=(0.66, 0.76, 0.64), px=512):
     rng = np.random.default_rng(23)
-    return tint((0.66, 0.76, 0.64), noise(rng, px, 30, 18) * 0.020 + noise(rng, px, 9, 6) * 0.008, (0.8, 1, 1.25))
+    return tint(color, noise(rng, px, 30, 18) * 0.020 + noise(rng, px, 9, 6) * 0.008, (0.8, 1, 1.25))
 
 
 def paint_wood(px=1024):
@@ -70,7 +70,8 @@ def paint_floor(px=1024, rows=18):
 
 
 TEXTURES = {"T_WallHome_BaseColor": paint_wall, "T_WoodLight_BaseColor": paint_wood,
-            "T_FloorHome_BaseColor": paint_floor, "T_ClothGreen_BaseColor": paint_cloth}
+            "T_FloorHome_BaseColor": paint_floor, "T_ClothGreen_BaseColor": paint_cloth,
+            "T_ClothCream_BaseColor": lambda: paint_cloth((0.92, 0.87, 0.77))}
 
 # Flat colors are linear RGB.
 MATERIALS = {
@@ -80,6 +81,14 @@ MATERIALS = {
     "M_Trim_White": dict(color=(0.93, 0.89, 0.79), roughness=0.65),
     "M_Metal_Satin": dict(color=(0.48, 0.40, 0.28), metallic=0.6, roughness=0.45),
     "M_Cloth_Green": dict(maps=["T_ClothGreen_BaseColor"], roughness=0.95),
+    "M_Cloth_Cream": dict(maps=["T_ClothCream_BaseColor"], roughness=0.95),
+    "M_Fabric_Navy": dict(color=(0.030, 0.043, 0.095), roughness=0.80),
+    "M_Paint_Green": dict(color=(0.18, 0.34, 0.26), roughness=0.50),
+    "M_Ceramic_White": dict(color=(0.86, 0.83, 0.75), roughness=0.35),
+    "M_Accent_Wine": dict(color=(0.30, 0.035, 0.050), roughness=0.60),
+    "M_Ink_Dark": dict(color=(0.045, 0.040, 0.048), roughness=0.60),
+    "M_Bulb_Warm": dict(color=(1.0, 0.85, 0.62), emission=(1.0, 0.66, 0.30)),
+    "M_Print_Home": dict(maps=["T_PrintHome_BaseColor"], roughness=0.75),
     "M_Cloth_White": dict(color=(0.90, 0.87, 0.80), roughness=0.95),
     "M_Glass_Clear": dict(color=(0.80, 0.90, 0.95), roughness=0.08, opacity=0.14),
 }

@@ -27,6 +27,8 @@
 *.png
 *.tga
 *.exr
+*.ttf
+*.otf
 *.blend.meta
 *.fbx.meta
 *.vrm.meta

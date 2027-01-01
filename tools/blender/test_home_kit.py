@@ -16,7 +16,9 @@ from mathutils import Matrix  # noqa: E402
 
 import build_home_architecture as home  # noqa: E402
 import build_home_furniture as furniture  # noqa: E402
+import build_small_props as props  # noqa: E402
 import home_parts  # noqa: E402
+import home_print  # noqa: E402
 import nd_export  # noqa: E402
 from nd_paths import load_metadata  # noqa: E402
 
@@ -27,7 +29,7 @@ def points(name):
 
 
 def build(short_id):
-    builders = {**home.BUILDERS, **furniture.BUILDERS}
+    builders = {**home.BUILDERS, **furniture.BUILDERS, **props.BUILDERS}
     asset_id = next(i for i in builders if i.endswith(f".{short_id}"))
     home_parts.create(builders, asset_id, load_metadata(asset_id))
 
@@ -74,8 +76,9 @@ class FitTests(unittest.TestCase):
         self.assertLess(max(p.y for p in right), min(p.y for p in left))
         self.assertGreater(max(p.x for p in left), min(p.x for p in right))
 
-    def test_furniture_stands_on_the_floor(self):
-        for asset_id in furniture.BUILDERS:
+    def test_everything_stands_on_its_surface(self):
+        hanging = {"nd.prop.home.clock_wall", "nd.prop.home.curtain_window"}
+        for asset_id in {**furniture.BUILDERS, **props.BUILDERS}.keys() - hanging:
             with self.subTest(asset_id):
                 build(asset_id.rsplit(".", 1)[1])
                 shown = [o for o in bpy.data.objects if o.name.startswith("SM_")]
@@ -107,6 +110,38 @@ class FitTests(unittest.TestCase):
         self.assertLess(width, 0.187 + 0.557)
         self.assertGreater(0.72 - 0.028 - seat, 0.2, "room for the legs")
         self.assertAlmostEqual(max(p.z for p in points("SM_DeskStudy_LOD0")), 0.72, 3)
+
+    def test_clock_hands_turn_freely(self):
+        build("clock_wall")
+        hour, minute = (points(f"SM_ClockWall_Hand{part}_LOD0") for part in ("Hour", "Minute"))
+        face = points("SM_ClockWall_LOD0")
+        for hand in (hour, minute):
+            self.assertLess(max(math.hypot(p.x, p.z) for p in hand), 0.085, "numbers stay visible")
+        # Nearer to the viewer means a smaller y.
+        self.assertLess(max(p.y for p in minute), min(p.y for p in hour))
+        self.assertLess(max(p.y for p in hour), min(p.y for p in face if math.hypot(p.x, p.z) < 0.1355))
+
+    def test_curtains_clear_the_window(self):
+        build("window_sliding")
+        sill = min(p.y for p in points("SM_WindowSliding_LOD0"))
+        build("curtain_window")
+        cloth = [p for p in points("SM_CurtainWindow_LOD0") if p.z < 2.1]
+        self.assertLess(max(p.y for p in cloth), sill)
+        self.assertFalse([p for p in cloth if 0.56 < p.x < 1.24], "the glass stays free")
+
+    def test_textbook_cover_opens(self):
+        build("book_japanese")
+        cover, pages = points("SM_BookJapanese_Cover_LOD0"), points("SM_BookJapanese_LOD0")
+        self.assertGreaterEqual(min(p.z for p in cover), max(p.z for p in pages) - 1e-5)
+        pivot = bpy.data.objects["SM_BookJapanese_Cover_LOD0"].location
+        self.assertAlmostEqual(pivot.x, min(p.x for p in pages), 4)
+
+    def test_print_areas_do_not_overlap(self):
+        areas = list(home_print.REGIONS.values())
+        for k, (x, y, w, h) in enumerate(areas):
+            self.assertTrue(x + w <= home_print.SIZE and y + h <= home_print.SIZE)
+            for a, b, c, d in areas[k + 1:]:
+                self.assertTrue(x + w <= a or a + c <= x or y + h <= b or b + d <= y)
 
     def test_only_glass_is_see_through(self):
         build("window_sliding")

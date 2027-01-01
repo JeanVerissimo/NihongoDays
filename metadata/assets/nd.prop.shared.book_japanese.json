@@ -1,0 +1,37 @@
+{
+  "id": "nd.prop.shared.book_japanese",
+  "version": 1,
+  "category": "school",
+  "interactive": true,
+  "size_class": "small",
+  "dimensions_m": [
+    0.184,
+    0.258,
+    0.016
+  ],
+  "triangles": [
+    144
+  ],
+  "materials": [
+    "M_Print_Home"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor"
+  ],
+  "colliders": [
+    "COL_BookJapanese_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/shared/book_japanese.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Shared/SM_BookJapanese.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

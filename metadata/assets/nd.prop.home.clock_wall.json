@@ -1,0 +1,41 @@
+{
+  "id": "nd.prop.home.clock_wall",
+  "version": 1,
+  "category": "household",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.3,
+    0.036,
+    0.3
+  ],
+  "triangles": [
+    860
+  ],
+  "materials": [
+    "M_Ink_Dark",
+    "M_Metal_Satin",
+    "M_Print_Home",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_PrintHome_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_ClockWall_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/clock_wall.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_ClockWall.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "Zen Maru Gothic"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,5 @@
+{
+  "name": "NihongoDays.Tooling.Editor",
+  "rootNamespace": "NihongoDays.Tooling.Editor",
+  "includePlatforms": ["Editor"]
+}

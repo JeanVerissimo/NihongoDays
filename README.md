@@ -1,0 +1,39 @@
+# Nihongo Days
+
+A desktop 3D game for learning Japanese through everyday life at home and school, built with Unity and Blender.
+
+**Status:** early 3D production. The art pipeline, standards and visual direction are done. The first environment, a bedroom, is next. There is no playable game yet.
+
+## What is here
+
+| Folder | Contents |
+|---|---|
+| [docs](docs) | [Production plan](docs/3d-production-plan.md), [standards](docs/production-standards.md), [art direction](docs/art-direction.md) and [asset pipeline](docs/asset-pipeline.md) |
+| [tools/blender](tools/blender) | Python scripts that build, check, preview and export assets |
+| [tools/validate](tools/validate) | Metadata and repository checks |
+| [unity/AssetLab](unity/AssetLab) | Unity project that imports and tests the assets |
+| [metadata](metadata) | One JSON record per asset |
+| [licenses](licenses) | Register of third-party items |
+
+**Models and textures are not included.** Binary art is kept outside Git, so a clone contains the code and documents only. Tests that need the art are skipped.
+
+## Try it
+
+You need Python 3.10 or later for the checks, Blender 5.2 for the asset tools and Unity 6000.6.0f1 for the Unity project. Exact versions are in [tool versions](docs/tool-versions.md).
+
+```sh
+python tools/validate/validate.py
+python -m unittest discover -s tools/validate
+```
+
+Open `unity/AssetLab` from Unity Hub. The [asset pipeline](docs/asset-pipeline.md) explains how to export an asset from Blender.
+
+## License
+
+The code and documents in this repository are under the [MIT License](LICENSE). You may use, change and share them if you keep the copyright notice.
+
+The license does not cover models, textures, characters or other art that is not in this repository. Third-party items, including Unity packages and Unity template files, keep their own licenses.
+
+## Contributions
+
+This is a personal portfolio project, so pull requests are not accepted. You are welcome to fork it. The assets and tools are built with AI assistance and reviewed by the project owner.

@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.AssetImporters;
+using UnityEngine;
+
+namespace NihongoDays.Tooling.Editor
+{
+    /// <summary>
+    /// Builds a URP Lit material from the .ndmat file that Blender exports.
+    /// Blender stays the only place where a shared material is edited.
+    /// </summary>
+    [ScriptedImporter(1, "ndmat")]
+    public sealed class NdMaterialImporter : ScriptedImporter
+    {
+        const string ShaderPath = "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader";
+
+        [Serializable]
+        sealed class Description
+        {
+            public float[] baseColor;
+            public float metallic;
+            public float smoothness;
+            public float[] emission;
+            public string baseMap;
+            public string normalMap;
+            public string maskMap;
+            public string emissionMap;
+
+            public IEnumerable<string> TexturePaths()
+            {
+                foreach (var name in new[] { baseMap, normalMap, maskMap, emissionMap })
+                    if (!string.IsNullOrEmpty(name)) yield return TexturePath(name);
+            }
+        }
+
+        static string TexturePath(string name) => $"{ArtImportRules.Root}Textures/{name}.png";
+
+        static Description Read(string path) => JsonUtility.FromJson<Description>(File.ReadAllText(path));
+
+        // Unity imports these first. Without it, a fresh clone can reach the
+        // material before the shader exists and the import fails.
+        static string[] GatherDependenciesFromSourceFile(string path)
+        {
+            var paths = new List<string> { ShaderPath };
+            paths.AddRange(Read(path).TexturePaths());
+            return paths.ToArray();
+        }
+
+        public override void OnImportAsset(AssetImportContext context)
+        {
+            var description = Read(context.assetPath);
+            var shader = Load<Shader>(context, ShaderPath);
+            if (shader == null) return;
+
+            var material = new Material(shader) { enableInstancing = true };
+            material.SetColor("_BaseColor", ToColor(description.baseColor).gamma);
+            material.SetFloat("_Metallic", description.metallic);
+            material.SetFloat("_Smoothness", description.smoothness);
+            SetTexture(context, material, description.baseMap, "_BaseMap", null);
+            SetTexture(context, material, description.normalMap, "_BumpMap", "_NORMALMAP");
+            if (SetTexture(context, material, description.maskMap, "_MetallicGlossMap", "_METALLICSPECGLOSSMAP"))
+            {
+                SetTexture(context, material, description.maskMap, "_OcclusionMap", "_OCCLUSIONMAP");
+                material.SetFloat("_Smoothness", 1f); // The mask alpha holds the value.
+            }
+
+            var emission = ToColor(description.emission);
+            if (emission.maxColorComponent > 0f)
+            {
+                material.EnableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+                material.SetColor("_EmissionColor", emission.gamma);
+                SetTexture(context, material, description.emissionMap, "_EmissionMap", null);
+            }
+
+            context.AddObjectToAsset("material", material);
+            context.SetMainObject(material);
+        }
+
+        static bool SetTexture(AssetImportContext context, Material material, string name, string property, string keyword)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            var texture = Load<Texture2D>(context, TexturePath(name));
+            if (texture == null) return false;
+            material.SetTexture(property, texture);
+            if (keyword != null) material.EnableKeyword(keyword);
+            return true;
+        }
+
+        static T Load<T>(AssetImportContext context, string path) where T : UnityEngine.Object
+        {
+            context.DependsOnArtifact(path);
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset == null) context.LogImportError($"{context.assetPath}: could not load {path}");
+            return asset;
+        }
+
+        static Color ToColor(float[] rgb) => new(rgb[0], rgb[1], rgb[2], 1f);
+    }
+}

@@ -1,0 +1,2 @@
+#!/bin/sh
+python tools/validate/privacy.py commit && python tools/validate/validate.py storage

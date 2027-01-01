@@ -1,0 +1,59 @@
+# Unity generated
+/unity/*/[Ll]ibrary/
+/unity/*/[Tt]emp/
+/unity/*/[Oo]bj/
+/unity/*/[Ll]ogs/
+/unity/*/[Bb]uild/
+/unity/*/[Bb]uilds/
+/unity/*/[Uu]ser[Ss]ettings/
+/unity/*/[Mm]emoryCaptures/
+/unity/*/*.csproj
+/unity/*/*.sln
+/unity/*/*.slnx
+
+# Raw third-party files must stay outside Git history (see docs/3d-production-plan.md)
+/unity/*/Assets/_ThirdPartyLocal/
+/unity/*/Assets/_ThirdPartyLocal.meta
+
+# Throwaway style samples
+/unity/*/Assets/_Samples/
+/unity/*/Assets/_Samples.meta
+
+# Binary art stays on the owner's computer for now (see docs/production-standards.md, section 10)
+*.blend
+*.fbx
+*.vrm
+*.vroid
+*.png
+*.tga
+*.exr
+*.blend.meta
+*.fbx.meta
+*.vrm.meta
+*.png.meta
+*.tga.meta
+*.exr.meta
+LightingData.asset
+LightingData.asset.meta
+/unity/*/Assets/Art/Library/
+/unity/*/Assets/Art/Library.meta
+/unity/*/Assets/Art/Textures/
+/unity/*/Assets/Art/Textures.meta
+
+# Blender backups and preview renders
+*.blend[0-9]*
+/renders/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors, OS, secrets
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.env
+.env.*

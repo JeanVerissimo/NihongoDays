@@ -1,0 +1,51 @@
+{
+  "assets": {
+    "id": "nd.prop.school.desk_student_a",
+    "version": 1,
+    "category": "furniture",
+    "interactive": false,
+    "size_class": "medium",
+    "dimensions_m": [0.65, 0.45, 0.70],
+    "triangles": [1800, 600],
+    "materials": ["M_Wood_Light", "M_Metal_Painted"],
+    "textures": ["T_TrimSchool_BaseColor", "T_TrimSchool_Mask"],
+    "colliders": ["COL_DeskStudentA_box_01"],
+    "dependencies": [],
+    "source": "art/library/furniture_school.blend",
+    "export": "unity/AssetLab/Assets/Art/Library/Furniture/SM_DeskStudentA.fbx",
+    "provenance": {"creator": "Nihongo Days", "ai_assisted": true, "third_party": []},
+    "status": "draft",
+    "locked": false,
+    "approval": null
+  },
+  "environments": {
+    "id": "nd.env.school.classroom",
+    "version": 1,
+    "size_m": [7.2, 9.0, 3.0],
+    "dependencies": ["nd.prop.school.desk_student_a"],
+    "measured": null,
+    "source": "art/environments/school_classroom/school_classroom.blend",
+    "export": "unity/AssetLab/Assets/Art/Environments/SchoolClassroom/school_classroom.layout.json",
+    "provenance": {"creator": "Nihongo Days", "ai_assisted": true, "third_party": []},
+    "status": "draft",
+    "locked": false,
+    "approval": null
+  },
+  "characters": {
+    "id": "nd.char.student.example",
+    "version": 1,
+    "height_m": 1.58,
+    "triangles": 38000,
+    "materials": ["M_Skin", "M_Hair", "M_Uniform"],
+    "max_texture_px": 2048,
+    "expressions": ["neutral", "happy", "angry", "sad", "relaxed", "surprised", "aa", "ih", "ou", "ee", "oh", "blink", "blinkLeft", "blinkRight"],
+    "dependencies": [],
+    "vroid_source": "art/characters/example/example.vroid",
+    "source": "art/characters/example/example.blend",
+    "export": "unity/AssetLab/Assets/Art/Characters/Example/example.vrm",
+    "provenance": {"creator": "Nihongo Days", "ai_assisted": true, "third_party": ["VRoid Studio presets"]},
+    "status": "draft",
+    "locked": false,
+    "approval": null
+  }
+}

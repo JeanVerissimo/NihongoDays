@@ -1,0 +1,21 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Unity YAML: auto-detect text (some .asset files are binary), always LF
+*.unity   text=auto eol=lf
+*.prefab  text=auto eol=lf
+*.asset   text=auto eol=lf
+*.mat     text=auto eol=lf
+*.meta    text=auto eol=lf
+
+# Binary art is not tracked for now. These rules protect any binary that is added later.
+*.blend  binary
+*.fbx    binary
+*.vrm    binary
+*.vroid  binary
+*.png    binary
+*.tga    binary
+*.exr    binary
+
+# Git hooks run in sh and need LF
+/tools/githooks/* text eol=lf

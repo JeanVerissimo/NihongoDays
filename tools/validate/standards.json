@@ -1,0 +1,21 @@
+{
+  "areas": {
+    "arch": ["home", "school", "shared"],
+    "prop": ["home", "school", "shared"],
+    "env": ["home", "school"],
+    "char": ["student", "teacher"]
+  },
+  "asset_categories": ["architecture", "furniture", "household", "school", "food", "decoration", "vegetation"],
+  "triangle_budgets": {"small": 500, "medium": 2500, "large": 8000, "module": 1000},
+  "environment_budgets": {"triangles": 300000, "draw_calls": 300, "texture_mb": 512},
+  "character_budgets": {"triangles": 40000, "materials": 8, "texture_px": 2048},
+  "expressions": [
+    "neutral", "happy", "angry", "sad", "relaxed", "surprised",
+    "aa", "ih", "ou", "ee", "oh",
+    "blink", "blinkLeft", "blinkRight"
+  ],
+  "storage": {
+    "local_only": [".blend", ".fbx", ".vrm", ".vroid", ".png", ".tga", ".exr"],
+    "git_file_max_mb": 1
+  }
+}

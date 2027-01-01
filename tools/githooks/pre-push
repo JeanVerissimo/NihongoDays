@@ -1,0 +1,2 @@
+#!/bin/sh
+python tools/validate/privacy.py push "$1"

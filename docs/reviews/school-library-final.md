@@ -59,7 +59,7 @@ The full numbers are in the [performance baseline](../performance-baseline.md).
 
 Approval finishes the Library and locks the room.
 
-**Waiting for the owner**
+**Approved**
 
-- **Changes requested:**
-- **Decided by, and date:**
+- **Changes requested:** none
+- **Decided by, and date:** project owner, 2027-01-01

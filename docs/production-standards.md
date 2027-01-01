@@ -110,7 +110,7 @@ The Home Bedroom pilot confirmed these values on 2027-01-01. The draw calls are 
 |---|---|
 | Environment, without characters | 300,000 visible triangles, 300 draw calls, 512 MB of textures |
 | Character | 40,000 triangles, 8 materials, 2048 px textures |
-| Background student | 18,000 triangles, otherwise like a character |
+| Background student | 18,000 triangles, 4 materials, 1024 px textures |
 
 | Rule | Check |
 |---|---|

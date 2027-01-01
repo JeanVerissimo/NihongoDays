@@ -45,6 +45,8 @@ The face alone needs 8,280 triangles, because it carries all expressions. The ow
 
 ## Files
 
+The scripts and tests are local only since 2027-01-01.
+
 | Item | Place |
 |---|---|
 | Recipes | `metadata/characters/recipes/test_girl_a.json`, `test_girl_b.json` |

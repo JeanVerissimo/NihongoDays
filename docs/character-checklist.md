@@ -15,10 +15,12 @@ Follow these steps to add a character. The reasons are in the [character kit pla
 
 ## Background student
 
-1. **Recipe:** copy `metadata/characters/recipes/test_girl_b.json` and change hair, colors, face and height. Leave out `model`.
+1. **Recipe:** copy `metadata/characters/recipes/classmate_01.json` and change hair, colors, face and height. Leave out `model`.
 2. Continue with the steps for both.
 
 ## Both
+
+The character scripts are only on the owner's computer. A clone of the repository does not contain them.
 
 1. **Build:** `blender -b -P tools/blender/build_character.py -- metadata/characters/recipes/<name>.json`
 2. **Test in Blender:** `blender -b -P tools/blender/test_character_kit.py`

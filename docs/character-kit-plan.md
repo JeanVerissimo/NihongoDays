@@ -62,12 +62,12 @@ One command reads the recipe, builds the VRM, checks it and takes the review pic
 | Face and hair | Own design | Combined from the kit |
 | Approval | Design sheet, then finished model | One line-up picture for the whole group |
 | Triangles | 40,000 (approved) | 18,000 (approved after the kit test) |
-| Materials | 8 (approved) | 4 (proposed) |
-| Largest texture | 2048 px (approved) | 1024 px (proposed) |
+| Materials | 8 (approved) | 4 (approved) |
+| Largest texture | 2048 px (approved) | 1024 px (approved) |
 | Hair and skirt movement | Full | Short and simple, or none |
 | Expressions | All 14 | All 14 |
 
-The smaller textures are not built yet, so the texture limit for background students is still an estimate.
+The first background student reaches all of these limits. The owner approved them in the [review](reviews/background-student-01.md).
 
 Worst case for one classroom: 3 main characters and 10 background students are 300,000 triangles, on top of a room of up to 300,000. That speed is measured before the group is built.
 
@@ -97,6 +97,8 @@ The test answers one question: **can the kit make two girls who look good and cl
 | The uniform does not fit well | Stop and review the plan before any character is built |
 
 ## Order of work
+
+**Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only.
 
 | Step | Result | Your approval |
 |---|---|---|
@@ -130,18 +132,18 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 | Item | Place | In Git |
 |---|---|---|
 | Recipes | `metadata/characters/recipes/` | Yes |
-| Build scripts | `tools/blender/` | Yes |
+| Character scripts | `tools/blender/` | No, local only since 2027-01-01 |
 | VRoid bases and exports | `art/characters/bases/` | No, local only |
 | Parts and finished `.blend` files | `art/characters/` | No, local only |
 | Finished VRMs | `unity/AssetLab/Assets/Art/Characters/` | No, local only |
 
-**Backup.** Most art so far can be rebuilt from scripts. A `.vroid` file cannot: if the drive fails, the face has to be made again by hand. Please copy each finished `.vroid` to a USB stick or a private cloud folder. This costs nothing and the files are small enough for free storage.
+**Backup.** Most art so far can be rebuilt from scripts. A `.vroid` file cannot: if the drive fails, the face has to be made again by hand. Please copy each finished `.vroid` to a USB stick or a private cloud folder. This costs nothing and the files are small enough for free storage. Do the same with the character scripts, because GitHub no longer receives them.
 
 ## Open points
 
 | Point | Needed by |
 |---|---|
-| **VRoid terms on character tools.** The owner supplied the full [guidelines](https://vroid.com/en/studio/guidelines) on 2027-01-01. Commercial use, editing in other software and use in games are allowed for preset items without special clauses, and nothing in them limits how many characters one base may have. But an application that outputs 3D models made of combined or changed VRoid meshes needs a license from pixiv, unless only its author uses it. So the game must never contain a character creator based on these meshes, and the owner must decide about the public character scripts, which others could run with their own VRoid files | Before the other background students |
+| **VRoid terms on character tools.** The owner supplied the full [guidelines](https://vroid.com/en/studio/guidelines) on 2027-01-01. Commercial use, editing in other software and use in games are allowed for preset items without special clauses, and nothing in them limits how many characters one base may have. But an application that outputs 3D models made of combined or changed VRoid meshes needs a license from pixiv, unless only its author uses it. So the game must never contain a character creator based on these meshes, and the owner decided to keep the character scripts local, because others could run them with their own VRoid files. Versions from before this decision remain in the public Git history | Decided on 2027-01-01 |
 | The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
 | Number of background students | Before step 8 |
 

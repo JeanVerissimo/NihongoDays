@@ -1,0 +1,13 @@
+{
+  "id": "nd.char.student.classmate_01",
+  "level": "background",
+  "body": "student_girl",
+  "height_m": 1.53,
+  "face": "soft",
+  "eyes": "brown",
+  "hair": ["bangs_layered", "bob_short"],
+  "hair_color": "chestnut",
+  "outfit": "uniform_girl",
+  "accessories": [],
+  "animations": "calm"
+}

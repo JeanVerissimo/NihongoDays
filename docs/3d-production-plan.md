@@ -18,6 +18,8 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | Japanese text may use an open-licensed (OFL) font |
 | 2027-01-01 | The library has one `.blend` per asset, not one per category |
 | 2027-01-01 | Characters are built from a shared kit with recipes, and 5 to 10 background students are added. See the [character kit plan](character-kit-plan.md) |
+| 2027-01-01 | The character scripts stay on the owner's computer because of the VRoid terms. All other scripts stay public |
+| 2027-01-01 | Only characters on the girl body are made for now. Ren and the Teacher are paused |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -80,7 +82,7 @@ licenses/                 provenance register
 ```
 
 - **Single export copy:** Blender exports straight into `AssetLab/Assets/Art`. Commit the `.meta` files of everything that is in Git.
-- **Local only:** `.blend .fbx .vrm .vroid .png .tga .exr`. Git ignores them. Scripts, metadata, materials, documents and Unity settings stay in Git.
+- **Local only:** `.blend .fbx .vrm .vroid .png .tga .exr`. Git ignores them, and also the character scripts. All other scripts, metadata, materials, documents and Unity settings stay in Git.
 - **Ignored:** `.blend1`, Unity `Library/Temp/Obj/Logs`, builds, preview renders, raw Mixamo files.
 - **Mixamo files** live outside the repo, with a manifest listing clip names and settings. This keeps raw files out of Git history if the repo later becomes public.
 - **Consequence:** GitHub holds no copy and no history of the art. A clone contains the tools and documents, but not the models. Git LFS or another store can be added later.
@@ -214,9 +216,9 @@ Characters are built from a shared kit, described in the [character kit plan](ch
 |---|---|---|---|
 | 1 | [Haruka](characters/haruka.md) | 158 cm | Validates skirt, long hair and the vest uniform |
 | 2 | One background student | From the recipe | Proves that a recipe alone is enough |
-| 3 | Ren | 172 cm | Reuses uniform materials, tests trousers |
-| 4 | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
-| 5 | Other background students, 5 to 10 in total | From the recipes | Fill the school |
+| Paused | Ren | 172 cm | Reuses uniform materials, tests trousers |
+| Paused | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
+| 3 | Other background students, girls only for now | From the recipes | Fill the school |
 
 ---
 

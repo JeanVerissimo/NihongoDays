@@ -44,6 +44,11 @@ LightingData.asset.meta
 /unity/*/Assets/Art/Textures/
 /unity/*/Assets/Art/Textures.meta
 
+# Character scripts stay on the owner's computer (see docs/character-kit-plan.md, open points)
+/tools/blender/build_character.py
+/tools/blender/character_*.py
+/tools/blender/test_character_kit.py
+
 # Rebuilt from the layout file by EnvironmentBuilder
 /unity/*/Assets/Art/Environments/*/Generated/
 /unity/*/Assets/Art/Environments/*/Generated.meta

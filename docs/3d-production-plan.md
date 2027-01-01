@@ -209,7 +209,7 @@ Exporting each room as one FBX would duplicate every shared desk and shelf. Inst
 
 | Order | Character | Height | Purpose |
 |---|---|---|---|
-| 1 | Haruka | 158 cm | Validates skirt, long hair and the vest uniform |
+| 1 | [Haruka](characters/haruka.md) | 158 cm | Validates skirt, long hair and the vest uniform |
 | 2 | Ren | 172 cm | Reuses uniform materials, tests trousers |
 | 3 | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
 

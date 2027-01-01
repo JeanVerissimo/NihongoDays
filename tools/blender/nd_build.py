@@ -109,6 +109,21 @@ def lathe(name, profile, target, origin=(0, 0, 0), direction=(0, 0, 1), sides=16
     return add_object(name, mesh, target)
 
 
+def sheet(name, rows, thickness, target) -> bpy.types.Object:
+    """A soft sheet, such as cloth, through a grid of points. The thickness grows along the normals."""
+    mesh = bmesh.new()
+    grid = [[mesh.verts.new(p) for p in row] for row in rows]
+    for low, high in zip(grid, grid[1:]):
+        for k in range(len(low) - 1):
+            mesh.faces.new((low[k], low[k + 1], high[k + 1], high[k]))
+    obj = add_object(name, mesh, target)
+    select([obj])
+    solid = obj.modifiers.new("Thickness", "SOLIDIFY")
+    solid.thickness, solid.offset = thickness, 1
+    bpy.ops.object.modifier_apply(modifier=solid.name)
+    return obj
+
+
 def select(objects) -> None:
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:

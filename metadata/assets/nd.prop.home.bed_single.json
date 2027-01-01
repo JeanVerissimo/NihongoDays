@@ -1,0 +1,39 @@
+{
+  "id": "nd.prop.home.bed_single",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "large",
+  "dimensions_m": [
+    1.0533,
+    2.092,
+    0.825
+  ],
+  "triangles": [
+    7660
+  ],
+  "materials": [
+    "M_Cloth_Green",
+    "M_Cloth_White",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_ClothGreen_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_BedSingle_box_01",
+    "COL_BedSingle_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/bed_single.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_BedSingle.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

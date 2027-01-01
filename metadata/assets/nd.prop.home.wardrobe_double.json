@@ -1,0 +1,36 @@
+{
+  "id": "nd.prop.home.wardrobe_double",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "large",
+  "dimensions_m": [
+    1.024,
+    0.611,
+    1.9
+  ],
+  "triangles": [
+    2744
+  ],
+  "materials": [
+    "M_Metal_Satin",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_WardrobeDouble_box_01"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/wardrobe_double.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_WardrobeDouble.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.home.desk_study",
+  "version": 1,
+  "category": "furniture",
+  "interactive": true,
+  "size_class": "medium",
+  "dimensions_m": [
+    1.2,
+    0.61,
+    0.72
+  ],
+  "triangles": [
+    1620
+  ],
+  "materials": [
+    "M_Metal_Satin",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_DeskStudy_box_01",
+    "COL_DeskStudy_box_02",
+    "COL_DeskStudy_box_03"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/desk_study.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_DeskStudy.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

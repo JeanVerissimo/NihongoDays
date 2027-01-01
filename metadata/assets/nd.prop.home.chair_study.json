@@ -1,0 +1,38 @@
+{
+  "id": "nd.prop.home.chair_study",
+  "version": 1,
+  "category": "furniture",
+  "interactive": false,
+  "size_class": "medium",
+  "dimensions_m": [
+    0.4,
+    0.45,
+    0.83
+  ],
+  "triangles": [
+    1976
+  ],
+  "materials": [
+    "M_Cloth_Green",
+    "M_Wood_Light"
+  ],
+  "textures": [
+    "T_ClothGreen_BaseColor",
+    "T_WoodLight_BaseColor"
+  ],
+  "colliders": [
+    "COL_ChairStudy_box_01",
+    "COL_ChairStudy_box_02"
+  ],
+  "dependencies": [],
+  "source": "art/library/home/chair_study.blend",
+  "export": "unity/AssetLab/Assets/Art/Library/Home/SM_ChairStudy.fbx",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": []
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

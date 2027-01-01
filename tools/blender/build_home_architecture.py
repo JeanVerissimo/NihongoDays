@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import home_materials as shared  # noqa: E402
 import nd_build as build  # noqa: E402
-from nd_paths import asset_name, load_metadata, script_args  # noqa: E402
+from home_parts import boards, build_all, colliders, finish, span, surface  # noqa: E402
 
 HEIGHT, THICKNESS = 2.4, 0.1
 DOOR = (0.45, 1.35, 0.0, 2.0)  # Opening: left, right, bottom, top
@@ -23,37 +23,6 @@ CASING = 0.06
 
 SKIRTING = [(0, 0), (-0.012, 0), (-0.012, 0.072), (-0.006, 0.08), (0, 0.08)]
 CORNICE = [(0, HEIGHT - 0.035), (-0.014, HEIGHT - 0.035), (-0.02, HEIGHT - 0.028), (-0.02, HEIGHT), (0, HEIGHT)]
-
-
-def surface(obj, material, scale=1.0, grain=False, bevel=None, segments=2):
-    """Bevel, material and UV0 for one piece. Pieces are joined afterwards."""
-    if bevel is not None:
-        build.soften(obj, bevel, segments)
-    obj.data.materials.append(shared.get(material))
-    build.project_uv(obj, scale, grain)
-    return obj
-
-
-def boards(parts, target, material="M_Trim_White", bevel=0.003, segments=1):
-    wood = material == "M_Wood_Light"
-    return surface(build.boxes("Boards", parts, target), material, shared.WOOD_SCALE if wood else 1, wood,
-                   bevel, segments)
-
-
-def finish(pieces, name, pivot=(0, 0, 0)):
-    obj = build.join(pieces, name, pivot)
-    build.lightmap_uv(obj)
-    return obj
-
-
-def span(low, high):
-    """Size and center of a box between two corners."""
-    return tuple(b - a for a, b in zip(low, high)), tuple((a + b) / 2 for a, b in zip(low, high))
-
-
-def colliders(name, parts, target):
-    for number, part in enumerate(parts, 1):
-        build.boxes(f"COL_{name}_box_{number:02}", [part], target)
 
 
 def wall(name, target, width, opening=None):
@@ -190,18 +159,5 @@ BUILDERS = {
 }
 
 
-def create(asset_id: str, metadata: dict):
-    build.new_file()
-    name = asset_name(metadata)
-    target = build.collection(f"SM_{name}")
-    BUILDERS[asset_id](name, target)
-    target.asset_mark()
-    return target
-
-
 if __name__ == "__main__":
-    for asset_id in script_args() or BUILDERS:
-        record = load_metadata(asset_id)
-        create(asset_id, record)
-        build.save_source(record)
-        print("BUILT", record["source"])
+    build_all(BUILDERS)

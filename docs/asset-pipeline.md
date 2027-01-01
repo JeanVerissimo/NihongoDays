@@ -25,7 +25,7 @@ Previews go to `renders/`, which Git ignores.
 
 ## Home kit
 
-`home_materials.py` paints the shared textures, and `build_home_architecture.py` builds the walls, floor, ceiling, door and window. Each asset has its own `.blend` in `art/library/home`, so one asset can be edited and locked without blocking the others.
+`home_materials.py` paints the shared textures, and `build_home_architecture.py` builds the walls, floor, ceiling, door and window. `build_home_furniture.py` builds the furniture, which stands around its floor center. Each asset has its own `.blend` in `art/library/home`, so one asset can be edited and locked without blocking the others.
 
 - Modules start at a grid corner. Walls run along x, and their room side faces -Y at y = 0.
 - The door and the window use the same position as their wall module.

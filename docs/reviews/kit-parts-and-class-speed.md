@@ -1,6 +1,6 @@
 # Review: New Hairstyles and Class Speed
 
-**Status: waiting for the project owner.** Built on 2027-01-01.
+**Status: approved by the project owner on 2027-01-01,** with the list of classmates. Built on the same day.
 
 - **Pictures:** `renders/kit-parts/` (local only)
 

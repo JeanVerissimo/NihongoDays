@@ -62,7 +62,7 @@ Anchor types: `CAM` camera spawn, `CHR` character spot, `INT` interaction, `DLG`
 |---|---|
 | Every environment has at least one `CAM`, one `CHR` and one `EXT` anchor | Script |
 | Every `INT` anchor has an interactive asset as its target | Script |
-| A person fits at every `CHR`, `DLG` and `EXT` anchor | Script, as a warning |
+| A person fits at every `CHR`, `DLG` and `EXT` anchor, and a clear walkway of 0.8 m leads from an exit to every anchor | Script, as a warning |
 
 ## 3. Geometry and pivots
 

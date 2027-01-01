@@ -59,7 +59,7 @@ namespace NihongoDays.Tooling.Editor
                 lightmaps = LightmapSettings.lightmaps.Length,
                 texture_mb = (float)Math.Round(textures.Sum(t =>
                     (double)GraphicsFormatUtility.ComputeMipChainSize(t.width, t.height, t.graphicsFormat, t.mipmapCount)) / 1e6, 1),
-                warnings = BlockedSpots(root),
+                warnings = BlockedSpots(root).Concat(UnreachableSpots(root)).ToList(),
                 parts = root.transform.Find("Assets").GetComponentsInChildren<MeshFilter>()
                     .Where(f => f.name.EndsWith("_LOD0", StringComparison.Ordinal)).Select(f => Corners(root, f)).ToList()
             };
@@ -78,6 +78,53 @@ namespace NihongoDays.Tooling.Editor
                 let hit = Physics.OverlapCapsule(foot + Vector3.up * 0.25f, foot + Vector3.up * 1.4f, 0.2f).FirstOrDefault()
                 where hit != null
                 select $"{anchor.name} is blocked by {hit.name}").ToList();
+        }
+
+        /// <summary>
+        /// Walks from the exits with a body as wide as the walkway rule (0.8 m) and lists the anchors it cannot get to.
+        /// Interactions count as reached from one arm's length away.
+        /// </summary>
+        static List<string> UnreachableSpots(GameObject root)
+        {
+            const float cell = 0.05f, radius = 0.39f, stand = 0.3f, arm = 0.9f;
+            const int limit = 200_000; // Stops the walk if a wall is missing.
+            var anchors = root.GetComponentsInChildren<EnvironmentAnchor>().ToList();
+            static Vector2 Flat(Vector3 p) => new(p.x, p.z);
+
+            bool Free(Vector2Int c)
+            {
+                var foot = new Vector3(c.x * cell, 0f, c.y * cell);
+                return !Physics.CheckCapsule(foot + Vector3.up * (radius + 0.05f), foot + Vector3.up * 1.2f, radius);
+            }
+
+            var reached = new HashSet<Vector2Int>();
+            var open = new Queue<Vector2Int>();
+            void Visit(Vector2Int c)
+            {
+                if (reached.Count < limit && !reached.Contains(c) && Free(c))
+                {
+                    reached.Add(c);
+                    open.Enqueue(c);
+                }
+            }
+
+            var steps = Mathf.RoundToInt(stand / cell);
+            foreach (var exit in anchors.Where(a => a.type == AnchorType.EXT))
+            {
+                var start = Vector2Int.RoundToInt(Flat(exit.transform.position) / cell);
+                for (var x = -steps; x <= steps; x++)
+                for (var z = -steps; z <= steps; z++)
+                    Visit(start + new Vector2Int(x, z));
+            }
+            while (open.Count > 0)
+            {
+                var c = open.Dequeue();
+                foreach (var side in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right }) Visit(c + side);
+            }
+            return anchors.Where(a => a.type is not AnchorType.CAM)
+                .Where(a => !reached.Any(c => Vector2.Distance((Vector2)c * cell, Flat(a.transform.position))
+                                              <= (a.type == AnchorType.INT ? arm : stand)))
+                .Select(a => $"{a.name} cannot be reached through a walkway of 0.8 m").ToList();
         }
 
         static Part Corners(GameObject root, MeshFilter filter)

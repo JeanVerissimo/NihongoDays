@@ -94,15 +94,18 @@ namespace NihongoDays.Tooling.Tests
         }
 
         [Test]
-        public void BlockedSpotsAreReported()
+        public void BlockedAndUnreachableSpotsAreReported()
         {
-            Assert.That(EnvironmentReport.Measure(_room).warnings, Is.Empty);
+            // The chair leaves less than 0.8 m to the wall, so the far end of this small room is out of reach.
+            const string unreachable = " cannot be reached through a walkway of 0.8 m";
+            Assert.That(EnvironmentReport.Measure(_room).warnings,
+                Is.EquivalentTo(new[] { "ANC_INT_Bag_01" + unreachable, "ANC_INT_Desk_01" + unreachable }));
             var spot = Find("Anchors/ANC_CHR_Student_01");
             var before = spot.position;
             spot.position = Find("Assets/DeskStudy_01").position;
             try
             {
-                Assert.That(EnvironmentReport.Measure(_room).warnings.Single(), Does.StartWith("ANC_CHR_Student_01 is blocked by"));
+                Assert.That(EnvironmentReport.Measure(_room).warnings, Has.Some.StartsWith("ANC_CHR_Student_01 is blocked by"));
             }
             finally
             {

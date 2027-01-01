@@ -65,7 +65,7 @@ def finish(process: subprocess.Popen, name: str, log: Path) -> None:
     if process.wait() == 0:
         return
     text = log.read_text(encoding="utf-8", errors="replace")
-    useful = re.findall(r"^(?:ERROR .*|.*error CS\d+.*|\w*Exception: .*(?:\n\w+_\d\d: .*)*|no model .*)$", text, re.M)
+    useful = re.findall(r"^(?:ERROR .*|.*error CS\d+.*|\w*(?:Exception|Error): .*(?:\n\w+_\d\d: .*)*|no model .*)$", text, re.M)
     sys.exit(f"ERROR {name} failed, see {log}\n" + "\n".join(dict.fromkeys(useful)))
 
 

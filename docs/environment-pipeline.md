@@ -16,7 +16,7 @@ The command does the following, and stops at the first error:
 
 1. Checks the `.blend` and writes the layout file.
 2. Rebuilds the prefab and the scene in Unity and bakes the light.
-3. Takes a picture from every camera anchor in Blender and in Unity.
+3. Takes a picture from every camera anchor in Blender and in Unity, and draws a floor plan with all anchors.
 4. Compares the corners of every placed mesh in both programs. They must match within 0.2 mm.
 5. Writes the measured triangles, draw calls and texture memory to the metadata.
 6. Runs the validator.

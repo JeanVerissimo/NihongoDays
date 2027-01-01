@@ -1,0 +1,43 @@
+{
+  "id": "nd.char.teacher.teacher_01",
+  "version": 1,
+  "height_m": 1.68,
+  "triangles": 34872,
+  "materials": [
+    "M_Char_FaceDetail",
+    "M_Char_Hair",
+    "M_Char_Outfit",
+    "M_Char_Skin"
+  ],
+  "max_texture_px": 2048,
+  "expressions": [
+    "neutral",
+    "happy",
+    "angry",
+    "sad",
+    "relaxed",
+    "surprised",
+    "aa",
+    "ih",
+    "ou",
+    "ee",
+    "oh",
+    "blink",
+    "blinkLeft",
+    "blinkRight"
+  ],
+  "dependencies": [],
+  "vroid_source": "art/characters/bases/woman/woman_base.vroid",
+  "source": "art/characters/teacher/teacher_01/teacher_01.blend",
+  "export": "unity/AssetLab/Assets/Art/Characters/Teacher01/teacher_01.vrm",
+  "provenance": {
+    "creator": "Nihongo Days",
+    "ai_assisted": true,
+    "third_party": [
+      "VRoid Studio presets"
+    ]
+  },
+  "status": "draft",
+  "locked": false,
+  "approval": null
+}

@@ -1,0 +1,16 @@
+{
+  "id": "nd.char.teacher.teacher_01",
+  "level": "main",
+  "body": "adult_woman",
+  "height_m": 1.68,
+  "face": "mature",
+  "brows": "own",
+  "smile": 0.25,
+  "happy_eyes": 0.6,
+  "eyes": "mauve",
+  "hair": ["bangs_wispy", "long_wavy"],
+  "hair_color": "ash_lavender",
+  "outfit": "teacher_suit",
+  "accessories": [],
+  "animations": "calm"
+}

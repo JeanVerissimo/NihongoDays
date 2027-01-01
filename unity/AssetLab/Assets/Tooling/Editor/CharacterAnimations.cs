@@ -23,6 +23,7 @@ namespace NihongoDays.Tooling.Editor
             ("haruka_talk", "haruka_talk", Keep),
             ("haruka_wave", "haruka_wave", (muscle, curve) => IsLeftArm(muscle) ? Still(curve, 0.05f) : curve),
             ("haruka_wave_excited", "haruka_wave", Keep),
+            ("teacher_walk", "walk", (_, curve) => Calm(curve, 0.6f)), // Shorter steps, which fit a narrow skirt
         };
 
         static AnimationCurve Keep(string muscle, AnimationCurve curve) => curve;

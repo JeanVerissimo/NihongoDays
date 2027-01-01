@@ -100,6 +100,8 @@ The test answers one question: **can the kit make two girls who look good and cl
 
 **Change on 2027-01-01:** the owner wants only characters on the girl body for now. Steps 1 to 5 are done. Steps 6 and 7 are paused, and step 8 comes next with girls only. It started with more [kit parts](reviews/kit-parts-and-class-speed.md), and the [six classmates](reviews/G8-classmates.md) are built and approved. [Haruka's own animations](reviews/haruka-animations.md) are approved too.
 
+**Second change on 2027-01-01:** only Ren is paused. The [Teacher](reviews/teacher.md) is built on the adult woman. Her body differs from the girl's, so she has her own clothes, but hair, expressions and animations work for both bodies.
+
 | Step | Result | Your approval |
 |---|---|---|
 | 1 | This plan and [Haruka's design sheet](characters/haruka.md) | Plan and **G7a** |
@@ -144,6 +146,6 @@ Body skin hidden by clothes is removed from finished characters. Characters are 
 | Point | Needed by |
 |---|---|
 | **VRoid terms on character tools.** The owner supplied the full [guidelines](https://vroid.com/en/studio/guidelines) on 2027-01-01. Commercial use, editing in other software and use in games are allowed for preset items without special clauses, and nothing in them limits how many characters one base may have. But an application that outputs 3D models made of combined or changed VRoid meshes needs a license from pixiv, unless only its author uses it. So the game must never contain a character creator based on these meshes, and the owner decided to keep the character scripts local, because others could run them with their own VRoid files. Versions from before this decision remain in the public Git history | Decided on 2027-01-01 |
-| The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | Checked before steps 6 and 7 |
+| The owner already exported a boy and an adult woman from VRoid. Both have all 14 expressions. The boy's body has the same triangle count as the test girl's, and the adult woman's does not (8,772 instead of 8,096), so clothes may not transfer to her directly | The Teacher got her own clothes on 2027-01-01. The boy is checked before step 6 |
 
 Answered: the Teacher is a woman of about 29. The group has 6 background students, counting the first one.

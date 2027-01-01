@@ -13,7 +13,8 @@
 | Places | 8: Bedroom, Kitchen, Classroom, Corridor, Library, Cafeteria, Calligraphy Club and Courtyard |
 | Models | 184 approved |
 | Characters | 7 approved: Haruka with her own animations, and six classmates |
-| **Missing from the plan** | **Ren and the Teacher.** The owner paused them. The plan asked for three main characters, and there is one |
+| Waiting for approval | The Teacher, built after this report was first written, see her [review](teacher.md). The measurements below do not include her |
+| **Missing from the plan** | **Ren.** Paused by the owner. The plan asked for three main characters |
 
 ## Checks
 
@@ -74,6 +75,6 @@ Smaller flaws are listed in the review of each place and character.
 
 ## Your decisions
 
-1. Is the library approved as final, with Ren and the Teacher left for later?
+1. Is the library approved as final, with Ren left for later?
 2. Keep the test object and its test room? Recommended: yes.
 3. May Unity 6.7 LTS be installed next to the current version for a trial on a copy?

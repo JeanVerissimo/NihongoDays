@@ -20,6 +20,7 @@ In this document, "you" means the project owner, who reviews and approves. "The 
 | 2027-01-01 | Characters are built from a shared kit with recipes, and 5 to 10 background students are added. See the [character kit plan](character-kit-plan.md) |
 | 2027-01-01 | The character scripts stay on the owner's computer because of the VRoid terms. All other scripts stay public |
 | 2027-01-01 | Only characters on the girl body are made for now. Ren and the Teacher are paused |
+| 2027-01-01 | The Teacher is no longer paused. Only Ren is |
 
 **Decisions applied**
 - You work alone. An agent builds through Blender Python and you review.
@@ -217,7 +218,7 @@ Characters are built from a shared kit, described in the [character kit plan](ch
 | 1 | [Haruka](characters/haruka.md) | 158 cm | Validates skirt, long hair and the vest uniform |
 | 2 | One background student | From the recipe | Proves that a recipe alone is enough |
 | Paused | Ren | 172 cm | Reuses uniform materials, tests trousers |
-| Paused | Teacher | 168 cm | Tests adult proportions and non-uniform clothing |
+| 4 | [Teacher](characters/teacher.md) | 168 cm | Tests adult proportions and non-uniform clothing |
 | 3 | Other background students, girls only for now | From the recipes | Fill the school |
 
 ---
@@ -448,7 +449,8 @@ For every gate the agent gives you files to open, steps, expected result and kno
 
 | Question | Needed by |
 |---|---|
-| Hair and personality ideas for Ren and the Teacher (a woman of about 29) | Phase 9 |
+| Hair and personality ideas for Ren | When Ren is no longer paused |
+| Name and personality of the Teacher | Gameplay phase |
 
 ## 18. Execution Checklist
 
@@ -462,5 +464,5 @@ For every gate the agent gives you files to open, steps, expected result and kno
 8. [x] Bedroom final, test character, profiling, revised budgets → **G5b** (2027-01-01)
 9. [x] School kit and Classroom → **G6** (2027-01-01)
 10. [x] *In parallel:* Corridor, Kitchen and Library / Haruka: design → **G7a** (2027-01-01), kit test (approved 2027-01-01), finished model → **G7b** (2027-01-01)
-11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**. All three places and the six classmates are approved (2027-01-01). Ren and the Teacher are paused by the owner
+11. [ ] *In parallel:* Club Room, Cafeteria and Courtyard / Ren, Teacher and background students → **G8**. All three places and the six classmates are approved (2027-01-01). The Teacher is built and waits for approval. Ren is paused by the owner
 12. [ ] Phase 10 validation, license audit, LTS trial → **G9**. See the [final report](reviews/G9-final-report.md)

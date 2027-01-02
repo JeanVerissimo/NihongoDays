@@ -93,18 +93,18 @@ namespace NihongoDays.Game.PlayTests
         }
 
         [UnityTest, Timeout(300000)]
-        public IEnumerator PlayerCanReachEverythingAndNeverLeaves([ValueSource(nameof(PlaceIds))] string place)
+        public IEnumerator PlayerCanReachEverythingAndNeverLeaves([ValueSource(nameof(PlaceIds))] string place, [Values] bool running)
         {
             yield return Visit(place);
             var size = Size(game.Places.Current.Scene);
             var player = game.Player;
-            var floor = Walkable(player);
+            var floor = Walkable(player, running);
             player.Place(floor.Values.First(), Vector3.forward); // The game must not run on with the last position of the robot.
 
             var far = Object.FindObjectsByType<EnvironmentAnchor>()
                 .Select(a => (a.name, distance: floor.Values.Min(f => Vector3.Distance(f, Flat(a.transform.position)))))
                 .Where(a => a.distance > 1.2f).Select(a => $"{a.name} {a.distance:F1} m").ToList();
-            Debug.Log($"ND {place}: highest {string.Join(" ", floor.Values.OrderByDescending(f => f.y).Take(3))}, {floor.Count * Cell * Cell:F0} m2 of floor, far: {string.Join(", ", far)}");
+            Debug.Log($"ND {place}{(running ? " running" : "")}: highest {string.Join(" ", floor.Values.OrderByDescending(f => f.y).Take(3))}, {floor.Count * Cell * Cell:F0} m2 of floor, far: {string.Join(", ", far)}");
             foreach (var spot in floor.Values)
             {
                 Assert.That(spot.x, Is.InRange(-size.x - 0.05f, 0.05f), $"{place}: the player left the place at {spot}");
@@ -121,8 +121,8 @@ namespace NihongoDays.Game.PlayTests
             return new Vector3((float)size[0], (float)size[2], (float)size[1]); // Blender's order is width, depth, height.
         }
 
-        /// <summary>Walks from cell to cell with the real body of the player until nothing new is found.</summary>
-        static Dictionary<Vector2Int, Vector3> Walkable(Player player)
+        /// <summary>Walks or runs from cell to cell with the real body of the player until nothing new is found.</summary>
+        static Dictionary<Vector2Int, Vector3> Walkable(Player player, bool running)
         {
             var start = player.transform.position;
             var found = new Dictionary<Vector2Int, Vector3> { [Vector2Int.zero] = start };
@@ -137,7 +137,7 @@ namespace NihongoDays.Game.PlayTests
                     player.Place(found[cell], new Vector3(step.x, 0f, step.y));
                     var goal = Flat(start) + new Vector3(next.x, 0f, next.y) * Cell;
                     for (var i = 0; i < 40 && Vector3.Dot(goal - Flat(player.transform.position), player.transform.forward) > 0.01f; i++)
-                        player.Walk(Vector2.up, false, Tick);
+                        player.Walk(Vector2.up, running, Tick);
                     if (Vector3.Distance(Flat(player.transform.position), goal) > Cell * 0.5f) continue;
                     found.Add(next, player.transform.position);
                     open.Enqueue(next);

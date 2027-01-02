@@ -9,8 +9,8 @@ namespace NihongoDays.Game
     [RequireComponent(typeof(CharacterController))]
     public sealed class Player : MonoBehaviour
     {
-        const float WalkSpeed = 1.6f, HurrySpeed = 3f, Acceleration = 12f, Gravity = 9.8f, SteepestLook = 80f;
-        public const float EyeHeight = 1.55f;
+        const float WalkSpeed = 1.6f, HurrySpeed = 4.5f, Acceleration = 24f, Gravity = 9.8f, SteepestLook = 80f;
+        public const float EyeHeight = 1.45f;
 
         CharacterController body;
         Vector3 velocity;

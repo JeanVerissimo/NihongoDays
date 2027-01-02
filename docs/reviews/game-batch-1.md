@@ -9,7 +9,7 @@ Start `unity/AssetLab/Builds/Game/Nihongo Days.exe`, or open `Assets/Game/Scenes
 | Key | Action |
 |---|---|
 | W A S D and mouse | Walk and look |
-| Shift | Walk faster |
+| Shift | Run |
 | E | Use a door |
 | 1 to 9, or mouse | Choose a place |
 | Esc | Pause and quit |
@@ -24,15 +24,22 @@ All 8 places can be visited. Nobody is there yet: characters come in batch 2.
 4. Is the view at the right height?
 5. Is the list of places at the doors clear?
 
+## Changes after the first try
+
+| Owner said | Before | Now |
+|---|---|---|
+| The view is a little too high | 1.55 m | 1.45 m |
+| Running should be faster | 3 m/s | 4.5 m/s. Starting and stopping are also quicker, so the player does not slide further |
+
 ## Checks
 
 | Check | Result |
 |---|---|
 | Every door in both directions | Works. Slowest change 0.19 s in the editor and below 0.1 s in the Windows build. The fade adds half a second |
-| Robot walks over the whole floor of each place | It reaches every marked position and never leaves a place |
+| Robot walks and runs over the whole floor of each place | It reaches every marked position and never leaves a place |
 | Simulated keyboard and mouse in the Windows build | Walking, doors, number keys, pause and clicking work |
 | Speed at 1600 × 900 | 6.1 ms per frame in every place, which is the limit of the 165 Hz screen |
-| Tests | 471 tests in the editor and 10 tests in the running game pass |
+| Tests | 471 tests in the editor and 18 tests in the running game pass |
 
 ## Found and fixed
 

@@ -108,7 +108,7 @@ The owner will have new ideas for activities, quizzes and actions while the days
 
 | Part | Solution |
 |---|---|
-| **Player** | Unity's character controller with the colliders the places already have. Walking speed about 1.6 m/s. The field of view can be set from 60 to 90 degrees |
+| **Player** | Unity's character controller with the colliders the places already have. Walking speed 1.6 m/s, running 4.5 m/s, eyes 1.45 m above the floor. The field of view can be set from 60 to 90 degrees |
 | **Camera** | Each place has its own test camera. The game switches it off and uses the player's |
 | **People** | The approved VRM files. One animation controller blends smoothly between idle, talk, sit and wave. They look at the player and blink |
 | **Bubbles** | The tail follows the head of the speaker. If the speaker is not in view, the bubble stays at the edge of the screen |

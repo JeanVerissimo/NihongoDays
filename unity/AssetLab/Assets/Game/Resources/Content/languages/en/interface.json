@@ -17,7 +17,7 @@
   "pause.quit": "Quit the game",
   "help.walk": "W A S D: walk",
   "help.look": "Mouse: look around",
-  "help.hurry": "Shift: walk faster",
+  "help.hurry": "Shift: run",
   "help.use": "E: use",
   "help.pause": "Esc: pause"
 }

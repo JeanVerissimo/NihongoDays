@@ -77,7 +77,7 @@ Each expression has a strength from 0 to 4, shown as dots in the notebook.
 
 ## How long the whole course would be
 
-The curriculum has about 920 entries. With 7 new ones per day, that is about **130 days of 26 minutes, or roughly 55 hours**, without extra days for kana, kanji and grammar. Unit 01 has about 30 entries, so it takes 4 or 5 days.
+The curriculum has about 920 entries. With 7 new ones per day, that is about **130 days of 26 minutes, or roughly 57 hours**, without extra days for kana, kanji and grammar. Unit 01 has about 30 entries, so it takes 4 or 5 days.
 
 The first version is only Day 1. This number shows why a day must be quick to produce.
 

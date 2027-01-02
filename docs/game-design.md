@@ -1,6 +1,6 @@
 # Game Design
 
-**Status: waiting for the owner's approval.** The choices in the table below were made by the project owner on 2027-01-01. Everything marked *proposed* fills a gap and can still be changed.
+**Status: approved by the project owner on 2027-01-01.** Keys marked *proposed* can still change after the first test.
 
 This document says what the player does. The [teaching method](teaching-method.md) says how the player learns, and the [curriculum](curriculum/japanese-n5-curriculum.md) says what.
 
@@ -26,7 +26,7 @@ Nihongo Days is a portfolio project. The first version is **one complete school 
 
 The player has just arrived in Japan as an exchange student. Haruka is the first friend, Fujimura-sensei is the teacher, and the six classmates are met little by little.
 
-*Proposed:* the player lives with a host family that leaves for work early. They are never seen, but they leave short notes on the kitchen table. This explains the empty home, and the notes become easy reading practice later.
+The player lives with a host family that leaves for work early. They are never seen, but they leave short notes on the kitchen table. This explains the empty home, and the notes become easy reading practice later.
 
 ## One day
 
@@ -60,9 +60,16 @@ The player has just arrived in Japan as an exchange student. Haruka is the first
 - A small label appears when something can be used, for example "Talk to Haruka".
 - During a conversation the player stands still and the camera turns gently to the character.
 
-### Name of the player
+### Name and gender of the player
 
-*Proposed:* the player types a name at the start. It appears in the notebook and in the player's own answers. Characters never say it, because recorded audio cannot contain every name.
+The player types a name at the start. It appears in the notebook and in the player's own answers. Characters never say it, because recorded audio cannot contain every name.
+
+The player also chooses a gender. It is used where the language really differs:
+
+- **Japanese:** words such as the two ways to say "I", 私 and 僕, or the titles さん and くん. They come from Unit 03 on
+- **Base language:** in some languages the player's own words change. In Portuguese, "thank you" is *obrigado* or *obrigada*
+
+The choice never changes the lessons, the friendships or what the player can do, and it can be changed in the settings. Each text can have one version per gender, but most texts need only one.
 
 ## Screens
 
@@ -130,9 +137,7 @@ Audio, AI conversations, a second base language, more than one day, Ren, a visib
 - Nobody gets stuck without knowing what to do next.
 - It runs at 60 frames per second on the minimum PC, and changing places takes less than 3 seconds.
 
-## Open questions
+## Later decisions of the owner
 
-| Question | Suggestion |
-|---|---|
-| Host family that is never seen? | Yes, with notes on the kitchen table |
-| Does the player type a name? | Yes, and characters never say it |
+- The host family is never seen and leaves notes on the kitchen table
+- The player types a name and chooses a gender

@@ -1,6 +1,6 @@
 # Teaching Method
 
-**Status: waiting for the owner's approval.** The main choices were made by the project owner on 2027-01-01. Values marked *proposed* are starting points and will be adjusted after testing.
+**Status: approved by the project owner on 2027-01-01.** Values marked *proposed* are starting points and will be adjusted after testing.
 
 The [curriculum](curriculum/japanese-n5-curriculum.md) decides what is taught and in which order. This document decides how. It never changes the curriculum.
 
@@ -71,7 +71,7 @@ Each expression has a strength from 0 to 4, shown as dots in the notebook.
 | 4 | Very strong | After 16 days |
 
 - The right answer on the first try in a review raises the strength by 1. A mistake lowers it by 1, but never below 1 after the first evening.
-- *Proposed:* days are real calendar days, because memory needs real time. The next game day is never locked.
+- Days are real calendar days, because memory needs real time. The next game day is never locked.
 - An evening review has at most 15 items, the weakest first, so a long break does not create a huge pile of work.
 - The player can also review at the desk at any time.
 
@@ -92,9 +92,3 @@ The first version is only Day 1. This number shows why a day must be quick to pr
 ## Day 1 without audio
 
 Unit 01 is partly about sounds, which cannot be taught without audio. Day 1 therefore teaches only greetings, with full romaji. The sound topics and the exercise "listen and choose" follow when audio exists. No topic is removed from the curriculum.
-
-## Open question
-
-| Question | Suggestion |
-|---|---|
-| Is the review based on real days? | Yes, and the next game day is never locked |

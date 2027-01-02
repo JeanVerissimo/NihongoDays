@@ -75,6 +75,6 @@ Smaller flaws are listed in the review of each place and character.
 
 ## Decisions of the owner
 
-1. The library is approved as final. Ren comes later.
+1. The library is approved as final. Ren comes later. On the same day the owner dropped Ren for now.
 2. The test object and its test room stay.
 3. Unity 6.7 LTS may be installed next to the current version for a trial on a copy.

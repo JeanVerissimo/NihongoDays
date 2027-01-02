@@ -1,8 +1,8 @@
 # Trial of Unity 6.7 LTS and the switch
 
-**Status: the owner approved the switch on 2027-01-01. The switched project waits for the owner's review.** The trial used Unity 6000.7.1f1 on a copy of the project. The result of the switch is [at the end](#the-switch).
+**Status: the switch is approved by the project owner (2027-01-01).** The trial used Unity 6000.7.1f1 on a copy of the project. The result of the switch is [at the end](#the-switch).
 
-## Recommendation
+## Recommendation before the switch
 
 **Switch to 6.7 LTS before gameplay starts.** Unity 6.6 receives no more fixes. In the copy, 6.7 LTS gave the same pictures and slightly better speed after the small corrections below.
 
@@ -59,4 +59,4 @@ The three problems above are corrected in the project. `VrmImportRetry.cs` now i
 - Nobody has worked in the 6.7 editor window by hand yet. Every check ran from the command line
 - The [rare crash of the Windows build](../performance-baseline.md#crash-while-measuring) did not appear in 25 runs with 6.7, which are too few to prove that it is gone
 
-Going back is possible: restore the previous commit and import again with 6.6. Version 6.6 should stay installed until the switch is approved.
+Going back is possible: restore the previous commit and import again with 6.6. This needs version 6.6 installed again if it was removed.

@@ -1,6 +1,6 @@
 # Review: Game Batch 2, Talking
 
-**Status: waiting for the owner's approval.** Built on 2027-01-01 with Unity 6000.7.1f1, following the [technical plan](../technical-plan.md).
+**Status: approved by the owner on 2027-01-01.** Built on 2027-01-01 with Unity 6000.7.1f1, following the [technical plan](../technical-plan.md).
 
 ## What can be tried
 

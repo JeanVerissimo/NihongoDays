@@ -1,6 +1,6 @@
 # Day 1: First Greetings
 
-**Status: waiting for the owner's approval.** Nothing is built before that.
+**Status: approved by the project owner on 2027-01-01,** with the names, the older student and the three gender choices.
 
 **Japanese texts: not yet checked by someone fluent.** This must happen before a public release.
 
@@ -22,7 +22,7 @@ This is the complete script of the first playable day. It follows the [game desi
 
 ## People
 
-Only Haruka and Fujimura Sayuri had names before. All other names are suggestions.
+The owner approved all names on 2027-01-01.
 
 | Name shown | Full name | Model | Who she is | In Day 1 |
 |---|---|---|---|---|

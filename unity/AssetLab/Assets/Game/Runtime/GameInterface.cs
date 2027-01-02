@@ -11,13 +11,14 @@ namespace NihongoDays.Game
     public sealed class GameInterface
     {
         static readonly string[] HelpTexts = { "help.walk", "help.look", "help.hurry", "help.use", "help.pause" };
+        static readonly string[] TalkHelpTexts = { "help.talk", "help.answer", "help.translation" };
 
-        readonly VisualElement prompt, panel, help, fade;
+        readonly VisualElement dot, prompt, panel, help, fade;
         readonly Label place, promptText, key;
         readonly Texts texts;
         readonly List<Action> choices = new();
 
-        public GameInterface(VisualElement root, Texts texts)
+        public GameInterface(VisualElement root, Texts texts, bool dark)
         {
             this.texts = texts;
             root.AddToClassList("screen");
@@ -26,40 +27,38 @@ namespace NihongoDays.Game
             var font = Resources.Load<Font>("Fonts/ZenMaruGothic-Medium");
             if (font != null) root.style.unityFontDefinition = FontDefinition.FromFont(font);
 
-            place = Add(new Label(), root, "chip");
-            Add(new VisualElement(), root, "dot");
-            prompt = Add(new VisualElement(), root, "prompt");
-            key = Add(new Label("E"), prompt, "key");
-            promptText = Add(new Label(), prompt, "prompt-text");
-            help = Add(new VisualElement(), root, "help-start");
-            AddHelp(help);
-            panel = Add(new VisualElement(), root, "panel-area");
-            fade = Add(new VisualElement(), root, "fade");
+            place = root.Add(new Label(), "chip");
+            dot = root.Add(new VisualElement(), "dot");
+            prompt = root.Add(new VisualElement(), "prompt");
+            key = prompt.Add(new Label("E"), "key");
+            promptText = prompt.Add(new Label(), "prompt-text");
+            help = root.Add(new VisualElement(), "help-start");
+            AddHelp(help, HelpTexts);
+            panel = root.Add(new VisualElement(), "panel-area");
+            fade = root.Add(new VisualElement(), "fade");
             fade.pickingMode = PickingMode.Ignore;
-            fade.style.opacity = 1f;
+            Dark = dark;
+            fade.style.opacity = dark ? 1f : 0f;
             ShowPrompt(null, false);
             Close();
         }
 
         /// <summary>True while a panel waits for the player.</summary>
         public bool Open { get; private set; }
+        /// <summary>True while the picture is faded out.</summary>
+        public bool Dark { get; private set; }
+        public bool HelpVisible { get; private set; } = true;
 
-        static T Add<T>(T item, VisualElement parent, string style) where T : VisualElement
-        {
-            item.AddToClassList(style);
-            parent.Add(item);
-            return item;
-        }
-
-        static void Show(VisualElement item, bool visible) => item.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        /// <summary>The small point in the middle that helps with aiming.</summary>
+        public void ShowDot(bool visible) => dot.visible = visible;
 
         public void ShowPlace(string name) => place.text = name;
 
         /// <summary>The small label for what the player looks at. Nothing is shown without a text.</summary>
         public void ShowPrompt(string text, bool usable)
         {
-            Show(prompt, text != null);
-            Show(key, usable);
+            prompt.Show(text != null);
+            key.Show(usable);
             promptText.text = text ?? "";
         }
 
@@ -79,25 +78,30 @@ namespace NihongoDays.Game
             var box = Begin(texts["pause.title"]);
             Choice(box, texts["pause.continue"], null);
             Choice(box, texts["pause.quit"], quit);
-            AddHelp(box);
+            AddHelp(box, HelpTexts);
+            AddHelp(box, TalkHelpTexts);
         }
 
         /// <summary>The keys are shown from the start of the game until the player has used the first door.</summary>
-        public void HideHelp() => Show(help, false);
-
-        void AddHelp(VisualElement box)
+        public void HideHelp()
         {
-            foreach (var id in HelpTexts) Add(new Label(texts[id]), box, "help");
+            HelpVisible = false;
+            help.Show(false);
+        }
+
+        void AddHelp(VisualElement box, string[] ids)
+        {
+            foreach (var id in ids) box.Add(new Label(texts[id]), "help");
         }
 
         VisualElement Begin(string title)
         {
             panel.Clear();
             choices.Clear();
-            Show(panel, true);
+            panel.Show(true);
             Open = true;
-            var box = Add(new VisualElement(), panel, "panel");
-            Add(new Label(title), box, "title");
+            var box = panel.Add(new VisualElement(), "panel");
+            box.Add(new Label(title), "title");
             return box;
         }
 
@@ -109,9 +113,9 @@ namespace NihongoDays.Game
                 action?.Invoke();
             }
             choices.Add(Choose);
-            var button = Add(new Button(Choose) { focusable = false }, box, "choice");
-            Add(new Label(choices.Count.ToString()), button, "key").pickingMode = PickingMode.Ignore;
-            Add(new Label(text), button, "choice-text").pickingMode = PickingMode.Ignore;
+            var button = box.Add(new Button(Choose) { focusable = false }, "choice");
+            button.Add(new Label(choices.Count.ToString()), "key").pickingMode = PickingMode.Ignore;
+            button.Add(new Label(text), "choice-text").pickingMode = PickingMode.Ignore;
         }
 
         /// <summary>Lets the number keys choose, as well as the mouse.</summary>
@@ -124,7 +128,7 @@ namespace NihongoDays.Game
         {
             Open = false;
             choices.Clear();
-            Show(panel, false);
+            panel.Show(false);
         }
 
         public IEnumerator Fade(float to, float seconds)
@@ -136,6 +140,7 @@ namespace NihongoDays.Game
                 yield return null;
             }
             fade.style.opacity = to;
+            Dark = to > 0f;
         }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "expression.ohayou": "Good morning",
+  "hint.ohayou": "It is morning, and you are talking to a friend.",
+  "expression.ohayou_gozaimasu": "Good morning (polite)",
+  "hint.ohayou_gozaimasu": "It is morning. Be polite to this person.",
+  "expression.hajimemashite": "Nice to meet you",
+  "hint.hajimemashite": "You have never met this person before.",
+  "expression.yoroshiku_onegaishimasu": "I look forward to getting to know you",
+  "hint.yoroshiku_onegaishimasu": "This comes at the end of an introduction.",
+  "expression.hai": "Yes",
+  "hint.hai": "Which one means \"yes\"?",
+  "expression.arigatou_gozaimasu": "Thank you (polite)",
+  "hint.arigatou_gozaimasu": "This person did something kind for you.",
+  "expression.jaa_mata": "See you later",
+  "hint.jaa_mata": "You are leaving and will meet again."
+}

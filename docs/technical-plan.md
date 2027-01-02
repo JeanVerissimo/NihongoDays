@@ -110,7 +110,7 @@ The owner will have new ideas for activities, quizzes and actions while the days
 |---|---|
 | **Player** | Unity's character controller with the colliders the places already have. Walking speed 1.6 m/s, running 4.5 m/s, eyes 1.45 m above the floor. The field of view can be set from 60 to 90 degrees |
 | **Camera** | Each place has its own test camera. The game switches it off and uses the player's |
-| **People** | The approved VRM files. One animation controller blends smoothly between idle, talk, sit and wave. They look at the player and blink |
+| **People** | The approved VRM files. The game blends their animations smoothly. They look at the player and blink. `people.json` says which model and animations a person has, and the menu "Nihongo Days/Prepare People" connects them with the local character files |
 | **Bubbles** | The tail follows the head of the speaker. If the speaker is not in view, the bubble stays at the edge of the screen |
 | **Japanese text** | Zen Maru Gothic, the font already registered for the project. Like all binary files it stays local, in `Resources/Fonts`. Without it, Unity's own font appears. Text is built from small pieces, so furigana can be added above a word in Unit 03 |
 | **Sitting in class** | The camera goes to a desk. Chairs with a student are moved back a few centimeters, which solves a known flaw |
@@ -129,10 +129,10 @@ Progress belongs to the Japanese expression, not to its translation. Changing th
 | **Rules** | Unit tests for word memory, dates, exercises, saving and old save files |
 | **Whole day** | A robot player plays Day 1 from start to end, once with right answers and once with mistakes. It finds dead ends |
 | **Places** | The robot goes through every door in both directions, and tries to walk out of every place |
-| **Speed** | The existing speed test: 6 ms GPU time at most on this computer, and less than 3 seconds to change places |
+| **Speed** | The existing speed test: 6 ms GPU time at most on this computer with 4x edge smoothing, and less than 3 seconds to change places |
 | **By hand** | The owner plays each batch in a Windows build |
 
-Development builds have a small test menu: jump to a step, change the language, show the speed. It is not in the final build.
+Development builds have small test tools: F9 changes the language, and later batches add a way to jump to a step and show the speed. It is not in the final build.
 
 ## Build order
 

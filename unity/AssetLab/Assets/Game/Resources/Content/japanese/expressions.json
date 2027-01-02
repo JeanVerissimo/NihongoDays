@@ -1,0 +1,9 @@
+{
+  "ohayou": { "text": "おはよう", "romaji": "ohayou", "unit": "01" },
+  "ohayou_gozaimasu": { "text": "おはようございます", "romaji": "ohayou gozaimasu", "unit": "01" },
+  "hajimemashite": { "text": "はじめまして", "romaji": "hajimemashite", "unit": "01" },
+  "yoroshiku_onegaishimasu": { "text": "よろしくおねがいします", "romaji": "yoroshiku onegaishimasu", "unit": "01" },
+  "hai": { "text": "はい", "romaji": "hai", "unit": "01" },
+  "arigatou_gozaimasu": { "text": "ありがとうございます", "romaji": "arigatou gozaimasu", "unit": "01" },
+  "jaa_mata": { "text": "じゃあ、また", "romaji": "jaa, mata", "unit": "01" }
+}

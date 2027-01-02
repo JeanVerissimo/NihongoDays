@@ -220,8 +220,9 @@ From the repository root, with Python 3.10 or newer:
 
 ```sh
 python tools/validate/validate.py
+python tools/validate/content.py
 python tools/validate/privacy.py
 python -m unittest discover -s tools/validate
 ```
 
-Run the first two commands before every push. The [asset pipeline](asset-pipeline.md) explains the Blender and Unity checks.
+Run the first three commands before every push. The [asset pipeline](asset-pipeline.md) explains the Blender and Unity checks.

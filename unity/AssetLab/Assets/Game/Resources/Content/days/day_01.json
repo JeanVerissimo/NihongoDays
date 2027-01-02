@@ -1,0 +1,24 @@
+{
+  "people": [
+    { "who": "haruka", "place": "school.courtyard", "at": "ANC_CHR_Gate_01", "conversation": "d01.arrival", "greeting": "wave" },
+    { "who": "mei", "place": "school.corridor", "at": "ANC_CHR_ByWindow_01", "conversation": "d01.mei" }
+  ],
+  "conversations": {
+    "d01.arrival": [
+      { "line": "d01.a01", "who": "haruka", "kind": "learning", "face": "happy" },
+      { "answers": ["ohayou"], "right": "ohayou" },
+      { "line": "d01.a02", "who": "haruka", "kind": "explanation", "face": "surprised" },
+      { "line": "d01.a03", "who": "haruka", "kind": "learning", "face": "happy", "move": "wave" },
+      { "answers": ["hajimemashite"], "right": "hajimemashite" },
+      { "line": "d01.a04", "who": "haruka", "kind": "learning", "face": "happy" },
+      { "answers": ["yoroshiku_onegaishimasu"], "right": "yoroshiku_onegaishimasu" },
+      { "line": "d01.a05", "who": "haruka", "kind": "explanation", "face": "relaxed" }
+    ],
+    "d01.mei": [
+      { "line": "d01.f01a", "who": "mei", "kind": "learning", "face": "relaxed" },
+      { "answers": ["hajimemashite", "jaa_mata"], "right": "hajimemashite" },
+      { "line": "d01.f01b", "who": "mei", "kind": "explanation", "face": "happy" },
+      { "answers": ["yoroshiku_onegaishimasu", "ohayou_gozaimasu"], "right": "yoroshiku_onegaishimasu" }
+    ]
+  }
+}

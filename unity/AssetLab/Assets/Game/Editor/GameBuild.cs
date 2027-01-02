@@ -16,6 +16,7 @@ namespace NihongoDays.Game.Editor
         [MenuItem("Nihongo Days/Build Game")]
         public static void Build()
         {
+            PeopleBuild.Build();
             var map = PlaceMap.Read(Resources.Load<TextAsset>("Content/places").text);
             var places = map.Places.Select(p => $"Assets/Art/Environments/{p.Scene}/Generated/{p.Scene}.unity");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

@@ -52,6 +52,26 @@ namespace NihongoDays.Game
             Eyes.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
+        /// <summary>Turns gently to a face. The face ends a little right of the middle, so that a bubble fits beside it.</summary>
+        public void LookTowards(Vector3 face, float seconds)
+        {
+            var way = Quaternion.LookRotation(face - Eyes.transform.position).eulerAngles;
+            var ease = 1f - Mathf.Exp(-5f * seconds);
+            transform.rotation = Quaternion.Euler(0f, Mathf.LerpAngle(transform.eulerAngles.y, way.y - 7f, ease), 0f);
+            pitch = Mathf.LerpAngle(pitch, way.x + 7f, ease);
+            Eyes.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
+        /// <summary>Takes a small step back from somebody who is too close to be seen well.</summary>
+        public void KeepDistance(Vector3 person, float distance, float speed, float seconds)
+        {
+            var away = transform.position - person;
+            away.y = 0f;
+            var missing = distance - away.magnitude;
+            body.Move((missing > 0.01f ? away.normalized * Mathf.Min(speed * seconds, missing) : Vector3.zero) + Vector3.down * seconds);
+            velocity = Vector3.zero;
+        }
+
         /// <param name="direction">Right and forward, seen from the player.</param>
         public void Walk(Vector2 direction, bool hurry, float seconds)
         {

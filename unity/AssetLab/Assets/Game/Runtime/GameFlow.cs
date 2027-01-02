@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NihongoDays.Game.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace NihongoDays.Game
@@ -15,6 +16,8 @@ namespace NihongoDays.Game
         [SerializeField] UIDocument document;
 
         readonly List<Interaction> interactions = new();
+        readonly Dictionary<string, Person> people = new();
+        Dictionary<string, PersonEntry> cast;
         PlaceMap map;
         GameInput input;
         GameInterface panels;
@@ -23,6 +26,12 @@ namespace NihongoDays.Game
         bool busy;
 
         public Texts Texts { get; private set; }
+        public Japanese Japanese { get; private set; }
+        public Talk Talk { get; private set; }
+        /// <summary>Who stands where and what they say. A change counts from the next place on.</summary>
+        public DayContent Day { get; set; }
+        /// <summary>ID of the base language.</summary>
+        public string Language { get; private set; }
         public Player Player { get; private set; }
         public PlaceLoader Places { get; } = new();
         public PlaceMap Map => map;
@@ -31,15 +40,20 @@ namespace NihongoDays.Game
         public bool Busy => busy;
 
         public string PlaceName(string place) => Texts[map[place].NameId];
+        public string PersonName(string person) => Texts[cast[person].NameId];
+        /// <summary>Somebody in the open place, or null.</summary>
+        public Person Person(string id) => people.TryGetValue(id, out var person) ? person : null;
 
         void Awake()
         {
             QualitySettings.vSyncCount = 1;
-            map = PlaceMap.Read(Content("places"));
-            var english = Json.Object(Content("languages/en/interface"));
-            Texts = new Texts(english, english);
+            map = PlaceMap.Read(GameContent.Read("places"));
+            cast = PersonEntry.Read(GameContent.Read("people"));
+            Day = DayContent.Read(GameContent.Read("days/day_01"));
+            Japanese = GameContent.Japanese();
             input = new GameInput();
-            panels = new GameInterface(document.rootVisualElement, Texts);
+            Talk = new Talk(this);
+            SetLanguage(GameContent.Languages().Keys.First());
 
             var eyes = new GameObject("Eyes") { tag = "MainCamera" }.AddComponent<Camera>();
             PlayerCamera.Prepare(eyes);
@@ -53,7 +67,23 @@ namespace NihongoDays.Game
 
         void OnDestroy() => input?.Dispose();
 
-        static string Content(string name) => Resources.Load<TextAsset>("Content/" + name).text;
+        /// <summary>Changes the base language at any moment, also in the middle of a talk. Japanese stays the same.</summary>
+        public void SetLanguage(string language)
+        {
+            Language = language;
+            Texts = GameContent.Texts(language);
+            Texts.Missing += id => Debug.LogWarning($"The language {language} has no text {id}");
+            var visible = panels?.Dark ?? true;
+            var help = panels?.HelpVisible ?? true;
+            var root = document.rootVisualElement;
+            root.Clear();
+            var talk = new TalkInterface(root, Texts, Japanese);
+            panels = new GameInterface(root, Texts, visible);
+            if (!help) panels.HideHelp();
+            if (Places.Current != null) panels.ShowPlace(PlaceName(Places.Current.Id));
+            focus = null;
+            Talk.Use(talk);
+        }
 
         void DontMoveWithPlaces(GameObject item) => UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(item, gameObject.scene);
 
@@ -65,10 +95,17 @@ namespace NihongoDays.Game
                 if (panels.Open) panels.Close();
                 else panels.ShowPause(Quit);
             }
-            var free = !busy && !panels.Open;
-            UnityEngine.Cursor.lockState = free && Application.isFocused ? CursorLockMode.Locked : CursorLockMode.None;
-            UnityEngine.Cursor.visible = !free;
-            if (!free)
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!busy && Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame) NextLanguage();
+#endif
+            var talking = Talk.Active && !busy && !panels.Open;
+            if (talking) Talk.Update(input, Time.deltaTime);
+            var free = !busy && !panels.Open && !Talk.Active;
+            var aiming = free || (talking && !Talk.Asking);
+            UnityEngine.Cursor.lockState = aiming && Application.isFocused ? CursorLockMode.Locked : CursorLockMode.None;
+            UnityEngine.Cursor.visible = !aiming;
+            panels.ShowDot(free);
+            if (!free || talking)
             {
                 Focus(null);
                 return;
@@ -80,6 +117,17 @@ namespace NihongoDays.Game
             Focus(InteractionFinder.Find(Player.Eyes.transform, interactions));
             if (focus != null && focus.CanUse && input.Use) focus.Use();
         }
+
+        void LateUpdate() => Talk.Follow(Player.Eyes);
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>F9 goes through the languages and the artificial test language. The final game does not have this key.</summary>
+        void NextLanguage()
+        {
+            var all = GameContent.Languages().Keys.Append(TestLanguage.Id).ToList();
+            SetLanguage(all[(all.IndexOf(Language) + 1) % all.Count]);
+        }
+#endif
 
         void Focus(Interaction item)
         {
@@ -102,7 +150,9 @@ namespace NihongoDays.Game
         {
             busy = true;
             Focus(null);
+            if (Talk.Active) Talk.End();
             interactions.Clear();
+            people.Clear();
             panels.Close();
             yield return panels.Fade(1f, FadeSeconds);
             yield return Places.Load(map[way.Place]);
@@ -112,6 +162,7 @@ namespace NihongoDays.Game
                 item.Create(door, this);
                 interactions.Add(item);
             }
+            yield return Bring(way.Place);
             Player.Eyes.backgroundColor = Places.Background;
             arrival = way;
             Arrive();
@@ -119,6 +170,26 @@ namespace NihongoDays.Game
             yield return null; // One frame for the new place before it is shown.
             yield return panels.Fade(0f, FadeSeconds);
             busy = false;
+        }
+
+        /// <summary>Puts everybody in the place who is there on this day.</summary>
+        IEnumerator Bring(string place)
+        {
+            foreach (var spot in Day.People.Where(p => p.Place == place))
+            {
+                var file = Resources.LoadAsync<PersonAsset>(PersonAsset.PathOf(spot.Who));
+                yield return file;
+                if (file.asset == null)
+                {
+                    Debug.LogWarning($"{spot.Who} is missing. Use the menu \"Nihongo Days/Prepare People\" when the character files are on this computer");
+                    continue;
+                }
+                var person = Game.Person.Create(cast[spot.Who], (PersonAsset)file.asset, Places.Anchor(spot.Anchor).transform, Player.Eyes.transform, spot.Greeting);
+                people.Add(spot.Who, person);
+                var item = person.gameObject.AddComponent<PersonInteraction>();
+                item.Create(person, Day.Conversations[spot.Conversation], this);
+                interactions.Add(item);
+            }
         }
 
         /// <summary>The player comes in through the door, so the door is behind them.</summary>

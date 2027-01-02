@@ -8,7 +8,7 @@ namespace NihongoDays.Game
     public sealed class GameInput : IDisposable
     {
         readonly InputActionMap map = new("Game");
-        readonly InputAction walk, look, hurry, use, pause;
+        readonly InputAction walk, look, hurry, use, pause, next, translation;
 
         public GameInput()
         {
@@ -21,6 +21,11 @@ namespace NihongoDays.Game
             hurry = map.AddAction("Hurry", InputActionType.Button, "<Keyboard>/shift");
             use = map.AddAction("Use", InputActionType.Button, "<Keyboard>/e");
             pause = map.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
+            next = map.AddAction("Continue", InputActionType.Button, "<Keyboard>/space");
+            next.AddBinding("<Keyboard>/enter");
+            next.AddBinding("<Keyboard>/e");
+            next.AddBinding("<Mouse>/leftButton");
+            translation = map.AddAction("Translation", InputActionType.Button, "<Keyboard>/t");
             map.Enable();
         }
 
@@ -29,6 +34,10 @@ namespace NihongoDays.Game
         public bool Hurry => hurry.IsPressed();
         public bool Use => use.WasPressedThisFrame();
         public bool Pause => pause.WasPressedThisFrame();
+
+        public bool Continue => next.WasPressedThisFrame();
+        /// <summary>Show or hide the base language.</summary>
+        public bool Translation => translation.WasPressedThisFrame();
 
         /// <summary>The number key pressed in this frame, from 1 to 9, or 0.</summary>
         public int Number

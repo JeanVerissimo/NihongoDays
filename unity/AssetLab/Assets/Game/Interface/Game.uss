@@ -4,6 +4,8 @@
     --cream-dark: #F1E9D4;
     --navy: #26304F;
     --green: #DDE8D8;
+    --wine: #6E1F35;
+    --grey: #5F6579;
 }
 
 .screen {
@@ -123,6 +125,133 @@ Label {
     padding: 12px 28px 22px 28px;
     border-radius: 22px;
     background-color: var(--cream);
+}
+
+.tail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.bubble {
+    position: absolute;
+    min-width: 330px;
+    max-width: 780px;
+    padding: 40px 42px 30px 42px;
+    border-radius: 36px;
+    background-color: var(--cream);
+}
+
+.bubble-name {
+    position: absolute;
+    left: 34px;
+    top: -24px;
+    padding: 5px 22px;
+    border-radius: 16px;
+    background-color: var(--wine);
+    color: var(--cream);
+    font-size: 27px;
+}
+
+.bubble-large {
+    font-size: 54px;
+}
+
+.bubble-large.translation {
+    font-size: 35px;
+}
+
+.bubble-small {
+    margin-top: 12px;
+    font-size: 31px;
+}
+
+.bubble-small.original {
+    font-size: 26px;
+    color: var(--grey);
+}
+
+.romaji {
+    font-size: 25px;
+    color: var(--grey);
+}
+
+.bubble-more {
+    align-self: flex-end;
+    margin-top: 10px;
+    margin-right: -16px;
+    padding: 3px 16px;
+    border-radius: 12px;
+    background-color: var(--green);
+    font-size: 21px;
+}
+
+.bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 64px 34px 64px;
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+    background-color: var(--cream);
+}
+
+.bar-head {
+    margin-bottom: 14px;
+}
+
+.bar-title {
+    font-size: 27px;
+    color: var(--grey);
+}
+
+.bar-hint {
+    margin-top: 4px;
+    font-size: 29px;
+    color: var(--wine);
+}
+
+.answers {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.answer {
+    flex-direction: row;
+    align-items: center;
+    max-width: 840px;
+    margin: 6px 24px 6px 0;
+    padding: 12px 34px 14px 22px;
+    border-width: 0;
+    border-radius: 26px;
+    background-color: var(--cream-dark);
+    color: var(--navy);
+    -unity-text-align: upper-left;
+}
+
+.answer:hover:enabled,
+.answer:active:enabled {
+    background-color: var(--green);
+}
+
+.answer:disabled {
+    opacity: 0.55;
+}
+
+.answer-words {
+    margin-left: 22px;
+    flex-shrink: 1;
+}
+
+.answer-japanese {
+    font-size: 39px;
+}
+
+.answer-meaning {
+    font-size: 25px;
 }
 
 .fade {

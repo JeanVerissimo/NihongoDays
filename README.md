@@ -8,7 +8,7 @@ A desktop 3D game for learning Japanese through everyday life at home and school
 
 | Folder | Contents |
 |---|---|
-| [docs](docs) | [Game design](docs/game-design.md), [teaching method](docs/teaching-method.md), [curriculum](docs/curriculum/japanese-n5-curriculum.md), [day scripts](docs/days), [production plan](docs/3d-production-plan.md), [standards](docs/production-standards.md), [art direction](docs/art-direction.md), [asset pipeline](docs/asset-pipeline.md), [environment pipeline](docs/environment-pipeline.md) and [character checklist](docs/character-checklist.md) |
+| [docs](docs) | [Game design](docs/game-design.md), [teaching method](docs/teaching-method.md), [curriculum](docs/curriculum/japanese-n5-curriculum.md), [day scripts](docs/days), [technical plan](docs/technical-plan.md), [production plan](docs/3d-production-plan.md), [standards](docs/production-standards.md), [art direction](docs/art-direction.md), [asset pipeline](docs/asset-pipeline.md), [environment pipeline](docs/environment-pipeline.md) and [character checklist](docs/character-checklist.md) |
 | [tools/blender](tools/blender) | Python scripts that build, check, preview and export assets |
 | [tools/validate](tools/validate) | Metadata and repository checks, and the command that rebuilds a room |
 | [unity/AssetLab](unity/AssetLab) | Unity project that imports and tests the assets |

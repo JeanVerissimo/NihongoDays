@@ -45,7 +45,7 @@ Previews go to `renders/`, which Git ignores.
 
 All text sits in one texture, `T_PrintHome_BaseColor`, which `home_print.py` paints. To change a title or a language, edit the text there, build and export again. The models stay the same.
 
-The text uses the open font Zen Maru Gothic. Font files stay local, so a new clone needs `ZenMaruGothic-Medium.ttf` in `art/fonts` before it can paint this texture. The source and license are in the [third-party register](../licenses/third-party-register.md).
+The text uses the open font Zen Maru Gothic. Font files stay local, so a new clone needs `ZenMaruGothic-Medium.ttf` in `art/fonts` before it can paint this texture. The game uses a copy in `unity/AssetLab/Assets/Game/Resources/Fonts`. The source and license are in the [third-party register](../licenses/third-party-register.md).
 
 ### Kitchen
 

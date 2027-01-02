@@ -24,7 +24,7 @@ unity/AssetLab/Assets/Game/
   Core/        Rules without Unity: days, conversations, exercises, word memory, friendship
   Runtime/     Unity side: player, places, people, interface, saving, settings
   Interface/   Panels and the style file
-  Content/     All content, see below
+  Resources/Content/  All content, see below
   Scenes/      Game.unity, the only scene made by hand
   Tests/
 ```
@@ -112,7 +112,7 @@ The owner will have new ideas for activities, quizzes and actions while the days
 | **Camera** | Each place has its own test camera. The game switches it off and uses the player's |
 | **People** | The approved VRM files. One animation controller blends smoothly between idle, talk, sit and wave. They look at the player and blink |
 | **Bubbles** | The tail follows the head of the speaker. If the speaker is not in view, the bubble stays at the edge of the screen |
-| **Japanese text** | Zen Maru Gothic, the font already registered for the project. Text is built from small pieces, so furigana can be added above a word in Unit 03 |
+| **Japanese text** | Zen Maru Gothic, the font already registered for the project. Like all binary files it stays local, in `Resources/Fonts`. Without it, Unity's own font appears. Text is built from small pieces, so furigana can be added above a word in Unit 03 |
 | **Sitting in class** | The camera goes to a desk. Chairs with a student are moved back a few centimeters, which solves a known flaw |
 | **Doors** | The place list opens and the picture fades. Doors do not swing in Day 1 |
 | **Saving** | After each part, at the start of the next step. The file is written completely before it replaces the old one, and one older copy is kept. It has a version number for later changes |

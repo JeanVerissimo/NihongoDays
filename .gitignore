@@ -71,3 +71,7 @@ Thumbs.db
 Desktop.ini
 .env
 .env.*
+
+# The game font is a registered open font, kept locally like all other binary files
+/unity/*/Assets/Game/Resources/Fonts/
+/unity/*/Assets/Game/Resources/Fonts.meta

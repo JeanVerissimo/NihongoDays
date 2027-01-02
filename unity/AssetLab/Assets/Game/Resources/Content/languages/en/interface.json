@@ -1,0 +1,23 @@
+{
+  "place.home.bedroom": "Bedroom",
+  "place.home.kitchen": "Kitchen",
+  "place.school.courtyard": "Courtyard",
+  "place.school.corridor": "Corridor",
+  "place.school.classroom": "Classroom",
+  "place.school.library": "Library",
+  "place.school.cafeteria": "Cafeteria",
+  "place.school.club": "Club Room",
+  "door.go": "Go to: {place}",
+  "door.choose": "Open the door",
+  "door.closed": "This door is closed",
+  "places.title": "Where do you want to go?",
+  "places.stay": "Stay here",
+  "pause.title": "Pause",
+  "pause.continue": "Continue",
+  "pause.quit": "Quit the game",
+  "help.walk": "W A S D: walk",
+  "help.look": "Mouse: look around",
+  "help.hurry": "Shift: walk faster",
+  "help.use": "E: use",
+  "help.pause": "Esc: pause"
+}

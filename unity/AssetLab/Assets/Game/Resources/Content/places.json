@@ -1,0 +1,107 @@
+{
+  "start": "home.bedroom",
+  "places": {
+    "home.bedroom": {
+      "scene": "HomeBedroom",
+      "doors": {
+        "ANC_INT_Door_01": {
+          "home.kitchen": "ANC_INT_Door_01",
+          "school.courtyard": "ANC_INT_Gate_01"
+        }
+      }
+    },
+    "home.kitchen": {
+      "scene": "HomeKitchen",
+      "doors": {
+        "ANC_INT_Door_01": {
+          "home.bedroom": "ANC_INT_Door_01",
+          "school.courtyard": "ANC_INT_Gate_01"
+        }
+      }
+    },
+    "school.courtyard": {
+      "scene": "SchoolCourtyard",
+      "doors": {
+        "ANC_INT_Gate_01": {
+          "home.bedroom": "ANC_INT_Door_01",
+          "home.kitchen": "ANC_INT_Door_01"
+        },
+        "ANC_INT_Door_01": {
+          "school.corridor": "ANC_INT_Stairs_01",
+          "school.library": "ANC_INT_Door_01",
+          "school.cafeteria": "ANC_INT_DoorMain_01",
+          "school.club": "ANC_INT_Door_01"
+        }
+      }
+    },
+    "school.corridor": {
+      "scene": "SchoolCorridor",
+      "doors": {
+        "ANC_INT_Stairs_01": {
+          "school.courtyard": "ANC_INT_Door_01",
+          "school.library": "ANC_INT_Door_01",
+          "school.cafeteria": "ANC_INT_DoorMain_01",
+          "school.club": "ANC_INT_Door_01"
+        },
+        "ANC_INT_ClassOneBack_01": {
+          "school.classroom": "ANC_INT_DoorBack_01"
+        },
+        "ANC_INT_ClassOneFront_01": {
+          "school.classroom": "ANC_INT_DoorFront_01"
+        },
+        "ANC_INT_ClassTwoBack_01": {},
+        "ANC_INT_ClassTwoFront_01": {}
+      }
+    },
+    "school.classroom": {
+      "scene": "SchoolClassroom",
+      "doors": {
+        "ANC_INT_DoorBack_01": {
+          "school.corridor": "ANC_INT_ClassOneBack_01"
+        },
+        "ANC_INT_DoorFront_01": {
+          "school.corridor": "ANC_INT_ClassOneFront_01"
+        }
+      }
+    },
+    "school.library": {
+      "scene": "SchoolLibrary",
+      "doors": {
+        "ANC_INT_Door_01": {
+          "school.corridor": "ANC_INT_Stairs_01",
+          "school.courtyard": "ANC_INT_Door_01",
+          "school.cafeteria": "ANC_INT_DoorMain_01",
+          "school.club": "ANC_INT_Door_01"
+        }
+      }
+    },
+    "school.cafeteria": {
+      "scene": "SchoolCafeteria",
+      "doors": {
+        "ANC_INT_DoorMain_01": {
+          "school.corridor": "ANC_INT_Stairs_01",
+          "school.courtyard": "ANC_INT_Door_01",
+          "school.library": "ANC_INT_Door_01",
+          "school.club": "ANC_INT_Door_01"
+        },
+        "ANC_INT_DoorSide_01": {
+          "school.corridor": "ANC_INT_Stairs_01",
+          "school.courtyard": "ANC_INT_Door_01",
+          "school.library": "ANC_INT_Door_01",
+          "school.club": "ANC_INT_Door_01"
+        }
+      }
+    },
+    "school.club": {
+      "scene": "SchoolClub",
+      "doors": {
+        "ANC_INT_Door_01": {
+          "school.corridor": "ANC_INT_Stairs_01",
+          "school.courtyard": "ANC_INT_Door_01",
+          "school.library": "ANC_INT_Door_01",
+          "school.cafeteria": "ANC_INT_DoorMain_01"
+        }
+      }
+    }
+  }
+}

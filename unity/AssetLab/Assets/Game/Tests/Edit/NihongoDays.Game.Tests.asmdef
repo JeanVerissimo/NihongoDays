@@ -1,0 +1,10 @@
+{
+  "name": "NihongoDays.Game.Tests",
+  "rootNamespace": "NihongoDays.Game.Tests",
+  "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "NihongoDays.Game", "NihongoDays.Game.Core"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

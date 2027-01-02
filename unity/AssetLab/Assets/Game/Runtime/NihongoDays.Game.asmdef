@@ -1,0 +1,5 @@
+{
+  "name": "NihongoDays.Game",
+  "rootNamespace": "NihongoDays.Game",
+  "references": ["NihongoDays.Game.Core", "NihongoDays.Tooling", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"]
+}

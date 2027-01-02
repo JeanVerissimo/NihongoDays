@@ -1,0 +1,6 @@
+{
+  "name": "NihongoDays.Game.Editor",
+  "rootNamespace": "NihongoDays.Game.Editor",
+  "references": ["NihongoDays.Game", "NihongoDays.Game.Core"],
+  "includePlatforms": ["Editor"]
+}

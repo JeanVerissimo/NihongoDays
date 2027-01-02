@@ -23,7 +23,7 @@ namespace NihongoDays.Game
         GameInterface panels;
         Interaction focus;
         PlaceMap.Way arrival;
-        readonly Markers markers = new();
+        Markers markers;
         readonly HashSet<string> finishedTalks = new();
         GoalList goals;
         DayContent day;
@@ -70,6 +70,7 @@ namespace NihongoDays.Game
             Day = DayContent.Read(GameContent.Read("days/day_01"));
             Japanese = GameContent.Japanese();
             input = new GameInput();
+            markers = new Markers();
             Talk = new Talk(this);
             SetLanguage(GameContent.Languages().Keys.First());
 

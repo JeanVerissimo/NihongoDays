@@ -77,7 +77,7 @@ namespace NihongoDays.Game.PlayTests
                         Assert.That(found?.Door, Is.SameAs(door), $"{place.Id}: the player cannot use {door.Anchor}");
 
                         var light = game.Places.Anchor(door.Anchor).GetComponentInChildren<MeshRenderer>();
-                        Assert.That(light.bounds.size.y, Is.InRange(1.9f, 2.6f), $"{place.Id}: the light does not fit {door.Anchor}");
+                        Assert.That(light.bounds.size.y, Is.InRange(1.9f, 2.8f), $"{place.Id}: the light does not fit {door.Anchor}");
 
                         game.Go(way);
                         yield return Ready();

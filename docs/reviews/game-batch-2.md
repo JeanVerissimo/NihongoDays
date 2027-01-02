@@ -56,7 +56,7 @@ The goals of this batch are: go to school, talk to Haruka, meet Mei, go into the
 | Simulated keys in the Windows build | Talking, answering, T and pause work |
 | Speed at 1920 × 1080 with seven people in every place | At most 3.4 ms of graphics time, and the limit is 6 ms. It was 1.8 ms before the smooth edges |
 | Content check without Unity, `tools/validate/content.py` | Every line has Japanese and English, and every question has one right answer |
-| Tests | 503 tests in the editor and 44 tests in the running game pass |
+| Tests | 503 tests in the editor and 43 tests in the running game pass |
 
 ## Known limits
 

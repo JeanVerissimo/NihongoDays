@@ -1,6 +1,6 @@
 # Technical Plan
 
-**Status: waiting for the owner's approval.** No game code is written before that.
+**Status: approved by the project owner on 2027-01-01.**
 
 This plan says how [Day 1](days/day-01.md) is built, so that later days, languages and audio need content and almost no new code. It follows the [game design](game-design.md) and the [teaching method](teaching-method.md).
 
@@ -86,6 +86,23 @@ languages/en/day_01.json  "d01.a01": "Good morning!"
 Day 2 uses the same steps in another order. Only a new *kind* of step or exercise needs code.
 
 AI conversations can come later as another source of lines for the same bubbles. Nothing is built for them now.
+
+## Adding new features later
+
+The owner will have new ideas for activities, quizzes and actions while the days are made, so that the game does not become repetitive. The structure expects this:
+
+| New idea | What is added | What stays untouched |
+|---|---|---|
+| A new **exercise**, such as a memory game | One rule class in Core, one panel, one content check | Lesson, review, word memory and saving. They treat every exercise the same way |
+| A new **step**, such as a small scene or a mini game | One step class, and its name in the day file | All other steps and all earlier days |
+| A new **action** in a place, such as watering flowers or buying a drink | One interaction class, attached to a position by the day file | The place itself |
+| A new **reaction** of a character | One animation or expression, and its name in the day file | Conversations |
+
+- Each kind registers itself by name. There is no central list that grows with every idea.
+- Every exercise reports the same result: which expressions were answered, and if each was right on the first try.
+- A new kind also works in earlier days, and the robot player must be able to play it.
+- A new day should bring at least one thing the day before did not have: an activity, a place, a person or an event.
+- New ideas are collected in the plan of the day that uses them. They are not built before a day needs them.
 
 ## Parts that need care
 

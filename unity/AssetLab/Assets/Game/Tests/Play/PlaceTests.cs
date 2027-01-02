@@ -76,6 +76,9 @@ namespace NihongoDays.Game.PlayTests
                         var found = InteractionFinder.Find(eyes, game.Interactions) as DoorInteraction;
                         Assert.That(found?.Door, Is.SameAs(door), $"{place.Id}: the player cannot use {door.Anchor}");
 
+                        var light = game.Places.Anchor(door.Anchor).GetComponentInChildren<MeshRenderer>();
+                        Assert.That(light.bounds.size.y, Is.InRange(1.9f, 2.6f), $"{place.Id}: the light does not fit {door.Anchor}");
+
                         game.Go(way);
                         yield return Ready();
                         slowest = Mathf.Max(slowest, game.Places.Seconds);

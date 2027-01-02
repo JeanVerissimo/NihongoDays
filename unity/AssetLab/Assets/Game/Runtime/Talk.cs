@@ -16,6 +16,7 @@ namespace NihongoDays.Game
         readonly HashSet<Person> speakers = new();
         TalkInterface view;
         ConversationRun run;
+        string conversationId;
         Conversation.Line line;
         Person partner, speaker;
         float shown, ending;
@@ -40,6 +41,7 @@ namespace NihongoDays.Game
         public void Begin(Conversation conversation, Person with)
         {
             partner = with;
+            conversationId = conversation.Id;
             run = new ConversationRun(conversation, random);
             ending = 0f;
             Speak();
@@ -52,6 +54,7 @@ namespace NihongoDays.Game
             speakers.Clear();
             partner = speaker = null;
             view.Hide();
+            if (run.Ended) game.FinishTalk(conversationId);
         }
 
         public void Update(GameInput input, float seconds)

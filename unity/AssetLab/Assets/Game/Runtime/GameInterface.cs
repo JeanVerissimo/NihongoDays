@@ -13,8 +13,8 @@ namespace NihongoDays.Game
         static readonly string[] HelpTexts = { "help.walk", "help.look", "help.hurry", "help.use", "help.pause" };
         static readonly string[] TalkHelpTexts = { "help.talk", "help.answer", "help.translation" };
 
-        readonly VisualElement dot, prompt, panel, help, fade;
-        readonly Label place, promptText, key;
+        readonly VisualElement dot, goal, prompt, panel, help, fade;
+        readonly Label place, goalTitle, goalText, promptText, key;
         readonly Texts texts;
         readonly List<Action> choices = new();
 
@@ -28,6 +28,11 @@ namespace NihongoDays.Game
             if (font != null) root.style.unityFontDefinition = FontDefinition.FromFont(font);
 
             place = root.Add(new Label(), "chip");
+            goal = root.Add(new VisualElement { pickingMode = PickingMode.Ignore }, "goal");
+            var goalHead = goal.Add(new VisualElement(), "goal-head");
+            goalHead.Add(new Label("★"), "goal-sign");
+            goalTitle = goalHead.Add(new Label(), "goal-title");
+            goalText = goal.Add(new Label(), "goal-text");
             dot = root.Add(new VisualElement(), "dot");
             prompt = root.Add(new VisualElement(), "prompt");
             key = prompt.Add(new Label("E"), "key");
@@ -54,6 +59,17 @@ namespace NihongoDays.Game
 
         public void ShowPlace(string name) => place.text = name;
 
+        /// <summary>The window that always tells the player what to do next.</summary>
+        public void ShowGoal(string text, bool done)
+        {
+            goalTitle.text = texts[done ? "goal.done" : "goal.title"];
+            goalText.text = text;
+            goal.EnableInClassList("goal-finished", done);
+        }
+
+        /// <summary>The window makes room for bubbles during a talk.</summary>
+        public void ShowGoalWindow(bool visible) => goal.Show(visible);
+
         /// <summary>The small label for what the player looks at. Nothing is shown without a text.</summary>
         public void ShowPrompt(string text, bool usable)
         {
@@ -62,13 +78,13 @@ namespace NihongoDays.Game
             promptText.text = text ?? "";
         }
 
-        public void ShowPlaces(IReadOnlyList<string> names, Action<int> chosen)
+        public void ShowPlaces(IReadOnlyList<string> names, int goalAt, Action<int> chosen)
         {
             var box = Begin(texts["places.title"]);
             for (var i = 0; i < names.Count; i++)
             {
                 var index = i;
-                Choice(box, names[i], () => chosen(index));
+                Choice(box, names[i], () => chosen(index), i == goalAt);
             }
             Choice(box, texts["places.stay"], null);
         }
@@ -105,7 +121,7 @@ namespace NihongoDays.Game
             return box;
         }
 
-        void Choice(VisualElement box, string text, Action action)
+        void Choice(VisualElement box, string text, Action action, bool goalSign = false)
         {
             void Choose()
             {
@@ -116,6 +132,7 @@ namespace NihongoDays.Game
             var button = box.Add(new Button(Choose) { focusable = false }, "choice");
             button.Add(new Label(choices.Count.ToString()), "key").pickingMode = PickingMode.Ignore;
             button.Add(new Label(text), "choice-text").pickingMode = PickingMode.Ignore;
+            if (goalSign) button.Add(new Label("★"), "goal-sign").pickingMode = PickingMode.Ignore;
         }
 
         /// <summary>Lets the number keys choose, as well as the mouse.</summary>

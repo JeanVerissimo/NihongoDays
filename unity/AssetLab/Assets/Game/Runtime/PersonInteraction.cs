@@ -18,6 +18,9 @@ namespace NihongoDays.Game
             game = flow;
         }
 
+        /// <summary>True until the player has heard the whole conversation once.</summary>
+        public bool IsNew => !game.FinishedTalks.Contains(conversation.Id);
+
         public override string Label => game.Texts.With("talk.to", "name", game.PersonName(Person.Id));
 
         public override void Use() => game.Talk.Begin(conversation, Person);

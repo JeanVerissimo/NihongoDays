@@ -7,14 +7,15 @@ using UniVRM10;
 namespace NihongoDays.Game
 {
     /// <summary>
-    /// Somebody in a place. They breathe, blink, look at the player who comes close and turn to the player in a talk.
+    /// Somebody in a place. They breathe, blink and look at the player who comes close. The body turns only for a greeting
+    /// or a talk, without steps, because walking on the spot looks wrong.
     /// The head turns after the animation and before the eyes, hair and cloth of the VRM move.
     /// </summary>
     [DefaultExecutionOrder(10500)]
     public sealed class Person : MonoBehaviour
     {
         const float NoticeDistance = 4.5f, WidestView = 100f, WidestHead = 60f, HighestHead = 25f, NeckShare = 0.4f;
-        const float GreetDistance = 7f, LeaveDistance = 3.5f, TurnPerSecond = 150f, TurnFrom = 35f;
+        const float GreetDistance = 7f, TurnSeconds = 0.22f, TurnFrom = 45f;
         const float SecondsPerLetter = 0.09f;
 
         Animator animator;
@@ -23,10 +24,9 @@ namespace NihongoDays.Game
         PersonFace face;
         Transform player, neck, head;
         string greeting;
-        float headHeight, speaking, moving;
+        float headHeight, speaking, moving, turnSpeed;
         Vector2 look, lookSpeed;
-        Quaternion home, wanted;
-        bool talking, turning, greets;
+        bool talking, turning;
 
         public string Id { get; private set; }
 
@@ -53,7 +53,6 @@ namespace NihongoDays.Game
             Id = entry.Id;
             player = eyes;
             greeting = greetingMove;
-            home = wanted = transform.rotation;
             animator = GetComponent<Animator>();
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -81,7 +80,6 @@ namespace NihongoDays.Game
         public void Talk(bool on)
         {
             talking = on;
-            greets = false;
             greeting = null;
             if (on) return;
             speaking = 0f;
@@ -115,40 +113,46 @@ namespace NihongoDays.Game
             var seconds = Time.deltaTime;
             var way = player.position - transform.position;
             way.y = 0f;
-            Turn(way, seconds);
-
-            if (greeting != null && !greets && way.magnitude < GreetDistance && Vector3.Angle(player.forward, -way) < 35f)
+            var greets = greeting != null && way.magnitude < GreetDistance && Vector3.Angle(player.forward, -way) < 35f;
+            if (talking || greets || turning) Turn(way, seconds);
+            if (greets)
             {
-                greets = turning = true;
                 face.Show("happy");
-            }
-            if (greets && greeting != null && !turning)
-            {
-                Do(greeting);
-                greeting = null;
+                if (!turning)
+                {
+                    Do(greeting);
+                    greeting = null;
+                }
             }
 
             moving -= seconds;
             speaking -= seconds;
             if (moving <= 0f)
             {
-                if (!talking && greeting == null) face.Show("neutral");
-                animations.Play(turning ? "walk" : speaking > 0f ? "talk" : "idle");
+                if (!talking && !greets) face.Show("neutral");
+                animations.Play(speaking > 0f ? "talk" : "idle");
             }
             animations.Update(seconds);
             face.Update(seconds);
         }
 
-        /// <summary>Small steps on the spot, only when the head alone cannot do it.</summary>
+        /// <summary>Faces a player who is already close when the place opens, before anybody can see it.</summary>
+        public void FaceArrival()
+        {
+            var way = Vector3.ProjectOnPlane(player.position - transform.position, Vector3.up);
+            if (greeting != null && way.magnitude < GreetDistance) transform.rotation = Quaternion.LookRotation(way);
+        }
+
+        /// <summary>Turns the body smoothly, only when the head alone cannot do it.</summary>
         void Turn(Vector3 way, float seconds)
         {
-            if (greets && way.magnitude > GreetDistance) greets = false;
-            if (talking || greets) wanted = Quaternion.LookRotation(way);
-            else if (way.magnitude > LeaveDistance) wanted = home;
-            var angle = Quaternion.Angle(transform.rotation, wanted);
+            var now = transform.eulerAngles.y;
+            var wanted = Quaternion.LookRotation(way).eulerAngles.y;
+            var angle = Mathf.Abs(Mathf.DeltaAngle(now, wanted));
             if (angle > TurnFrom) turning = true;
-            else if (angle < 1f) turning = false;
-            if (turning) transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, TurnPerSecond * Mathf.Clamp(angle / 40f, 0.15f, 1f) * seconds);
+            else if (angle < 3f) turning = false;
+            if (turning) transform.rotation = Quaternion.Euler(0f, Mathf.SmoothDampAngle(now, wanted, ref turnSpeed, TurnSeconds, 400f, seconds), 0f);
+            else turnSpeed = 0f;
         }
 
         void LateUpdate()

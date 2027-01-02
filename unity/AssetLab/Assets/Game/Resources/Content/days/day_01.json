@@ -3,6 +3,12 @@
     { "who": "haruka", "place": "school.courtyard", "at": "ANC_CHR_Gate_01", "conversation": "d01.arrival", "greeting": "wave" },
     { "who": "mei", "place": "school.corridor", "at": "ANC_CHR_ByWindow_01", "conversation": "d01.mei" }
   ],
+  "goals": [
+    { "goal": "d01.goal.school", "place": "school.courtyard" },
+    { "goal": "d01.goal.haruka", "place": "school.courtyard", "talk": "d01.arrival" },
+    { "goal": "d01.goal.mei", "place": "school.corridor", "talk": "d01.mei" },
+    { "goal": "d01.goal.classroom", "place": "school.classroom" }
+  ],
   "conversations": {
     "d01.arrival": [
       { "line": "d01.a01", "who": "haruka", "kind": "learning", "face": "happy" },

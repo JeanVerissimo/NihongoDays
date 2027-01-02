@@ -61,6 +61,24 @@ namespace NihongoDays.Game.Core
             return map;
         }
 
+        /// <summary>The next place on the shortest way to another place, or null if the player is there already.</summary>
+        public string NextOnTheWay(string from, string to)
+        {
+            if (from == to) return null;
+            // Searches backward from the goal, so that the first neighbor of the start that is found is the next step.
+            var seen = new HashSet<string> { to };
+            for (var open = new Queue<string>(seen); open.Count > 0;)
+            {
+                var place = open.Dequeue();
+                foreach (var before in places.Values.Where(p => p.Doors.Any(d => d.Ways.Any(w => w.Place == place))))
+                {
+                    if (before.Id == from) return place;
+                    if (seen.Add(before.Id)) open.Enqueue(before.Id);
+                }
+            }
+            return null;
+        }
+
         IEnumerable<string> Problems()
         {
             if (!places.ContainsKey(Start)) yield return $"the start {Start} does not exist";

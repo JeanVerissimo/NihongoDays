@@ -30,10 +30,22 @@ Both talks are the approved texts of the [Day 1 script](../days/day-01.md): the 
 
 ## Questions for the review
 
-1. Do the bubble and the answer bar look like the sketch you approved?
-2. Does Haruka feel alive? Is anything about her movement strange?
-3. Is the text large enough, and do the bubbles stay long enough under your control?
-4. Is the hint after a wrong answer clear and friendly?
+1. Is it always clear what to do and where to go?
+2. Do the bubble and the answer bar look like the sketch you approved?
+3. Does Haruka feel alive? Is anything about her movement strange?
+4. Is the text large enough, and do the bubbles stay long enough under your control?
+5. Is the hint after a wrong answer clear and friendly?
+
+## Changes after the first try
+
+| Owner said | Now |
+|---|---|
+| A sign for people with something new to say | A red "!" floats above them until the player has heard the whole talk once |
+| A highlight for doors that can be used | A soft golden frame of light. Doors that are always closed have none |
+| Haruka walked on the spot | She used walking steps to turn, and turned again and again to follow the player. Now she already faces the gate, only her head follows, and nobody steps on the spot |
+| A window with the goal | It stands at the top left and is hidden during a talk. A star marks the door to the goal, and the right place in the list |
+
+The goals of this batch are: go to school, talk to Haruka, meet Mei, go into the classroom. Batch 3 replaces them with the goals of the Day 1 script.
 
 ## Checks
 
@@ -44,11 +56,12 @@ Both talks are the approved texts of the [Day 1 script](../days/day-01.md): the 
 | Simulated keys in the Windows build | Talking, answering, T and pause work |
 | Speed at 1920 × 1080 with seven people in every place | At most 3.4 ms of graphics time, and the limit is 6 ms. It was 1.8 ms before the smooth edges |
 | Content check without Unity, `tools/validate/content.py` | Every line has Japanese and English, and every question has one right answer |
-| Tests | 501 tests in the editor and 42 tests in the running game pass |
+| Tests | 503 tests in the editor and 44 tests in the running game pass |
 
 ## Known limits
 
 - The mouth does not move with the words. Lip movement comes with the audio
 - There is no sound button yet, because there is no audio. Each line already has the ID that its audio will use
 - The Japanese has not been checked by someone fluent
+- When somebody must turn far during a talk, the feet slide for a moment. Real turning steps need one more Mixamo animation
 - A talk can be repeated as often as you like. Batch 3 makes it part of the day

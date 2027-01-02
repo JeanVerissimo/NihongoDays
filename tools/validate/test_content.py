@@ -41,12 +41,14 @@ class ContentTest(unittest.TestCase):
     def test_broken_steps(self):
         def edit(day):
             arrival, mei = day["conversations"]["d01.arrival"], day["conversations"]["d01.mei"]
+            day["goals"][0]["goal"] = "nothing"
+            day["goals"][1]["talk"] = "d01.mei"
             arrival[0]["face"] = "bored"
             arrival[3]["move"] = "dance"
             mei[1]["right"] = "hai"
             mei[3]["answers"].append("sayounara")
         errors = self.change("days/day_01.json", edit)
-        for text in ("unknown face bored", "no movement dance", "hai is not one of the answers", "sayounara is not an expression"):
+        for text in ("nothing has no English", "nobody in school.courtyard has", "unknown face bored", "no movement dance", "hai is not one of the answers", "sayounara is not an expression"):
             self.assertProblem(errors, text)
 
     def test_new_language(self):

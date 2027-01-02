@@ -77,7 +77,8 @@ The choice never changes the lessons, the friendships or what the player can do,
 |---|---|
 | **Speech bubble** | Name, text and sound button. The tail points at the speaker. If the speaker is out of view, the bubble moves to the edge of the screen |
 | **Answer bar** | Two to four answers at the bottom |
-| **Goal line** | Day, part of the day and the current goal, at the top left |
+| **Goal window** | The current goal, at the top left. Hidden during a talk |
+| **Signs** | "!" above a person with something new to say, a golden frame around doors that can be used, and a star on the way to the goal |
 | **Word card** | One new expression with reading, meaning and sound button |
 | **Exercise panel** | One exercise at a time, with progress dots |
 | **Place list** | Opens at a door. Shows the places that can be visited now and where the goal is |

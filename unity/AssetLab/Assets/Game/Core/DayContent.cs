@@ -16,6 +16,7 @@ namespace NihongoDays.Game.Core
         }
 
         public IReadOnlyList<Spot> People { get; private set; }
+        public IReadOnlyList<Goal> Goals { get; private set; }
         public IReadOnlyDictionary<string, Conversation> Conversations { get; private set; }
 
         public static DayContent Read(string json)
@@ -31,10 +32,13 @@ namespace NihongoDays.Game.Core
                     Conversation = (string)s["conversation"],
                     Greeting = s.TryGetValue("greeting", out var move) ? (string)move : null
                 }).ToList(),
+                Goals = file.TryGetValue("goals", out var goals) ? GoalList.Read((List<object>)goals) : new List<Goal>(),
                 Conversations = ((Dictionary<string, object>)file["conversations"]).ToDictionary(c => c.Key, c => Conversation.Read(c.Key, (List<object>)c.Value))
             };
             foreach (var spot in day.People)
                 if (!day.Conversations.ContainsKey(spot.Conversation)) throw new FormatException($"{spot.Who} needs the missing conversation {spot.Conversation}");
+            foreach (var goal in day.Goals)
+                if (goal.Talk != null && !day.People.Any(p => p.Conversation == goal.Talk && p.Place == goal.Place)) throw new FormatException($"{goal.Id}: nobody in {goal.Place} has the conversation {goal.Talk}");
             return day;
         }
     }

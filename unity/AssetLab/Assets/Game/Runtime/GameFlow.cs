@@ -11,7 +11,7 @@ namespace NihongoDays.Game
     /// <summary>Starts the game and connects its parts: input, player, places and panels.</summary>
     public sealed class GameFlow : MonoBehaviour
     {
-        const float DegreesPerPixel = 0.08f, FadeSeconds = 0.25f, LowestFloor = -3f;
+        const float DegreesPerPixel = 0.08f, FadeSeconds = 0.25f, GoalDoneSeconds = 1.6f, LowestFloor = -3f, DoorSignHeight = 1.9f;
 
         [SerializeField] UIDocument document;
 
@@ -23,13 +23,31 @@ namespace NihongoDays.Game
         GameInterface panels;
         Interaction focus;
         PlaceMap.Way arrival;
+        readonly Markers markers = new();
+        readonly HashSet<string> finishedTalks = new();
+        GoalList goals;
+        DayContent day;
+        string nextPlace; // The next step on the way to the goal, or null.
+        Coroutine goalChange;
         bool busy;
 
         public Texts Texts { get; private set; }
         public Japanese Japanese { get; private set; }
         public Talk Talk { get; private set; }
         /// <summary>Who stands where and what they say. A change counts from the next place on.</summary>
-        public DayContent Day { get; set; }
+        public DayContent Day
+        {
+            get => day;
+            set
+            {
+                day = value;
+                goals = new GoalList(day.Goals);
+            }
+        }
+        /// <summary>IDs of the conversations that were heard to the end.</summary>
+        public ICollection<string> FinishedTalks => finishedTalks;
+        /// <summary>What the player has to do now, or null.</summary>
+        public Goal Goal => goals.Current;
         /// <summary>ID of the base language.</summary>
         public string Language { get; private set; }
         public Player Player { get; private set; }
@@ -81,6 +99,8 @@ namespace NihongoDays.Game
             panels = new GameInterface(root, Texts, visible);
             if (!help) panels.HideHelp();
             if (Places.Current != null) panels.ShowPlace(PlaceName(Places.Current.Id));
+            markers.Use(root);
+            ShowGoal();
             focus = null;
             Talk.Use(talk);
         }
@@ -105,6 +125,7 @@ namespace NihongoDays.Game
             UnityEngine.Cursor.lockState = aiming && Application.isFocused ? CursorLockMode.Locked : CursorLockMode.None;
             UnityEngine.Cursor.visible = !aiming;
             panels.ShowDot(free);
+            panels.ShowGoalWindow(!Talk.Active);
             if (!free || talking)
             {
                 Focus(null);
@@ -118,7 +139,40 @@ namespace NihongoDays.Game
             if (focus != null && focus.CanUse && input.Use) focus.Use();
         }
 
-        void LateUpdate() => Talk.Follow(Player.Eyes);
+        void LateUpdate()
+        {
+            Talk.Follow(Player.Eyes);
+            markers.Follow(Player.Eyes, !Talk.Active && !panels.Open);
+        }
+
+        public void FinishTalk(string conversation)
+        {
+            finishedTalks.Add(conversation);
+            CheckGoal();
+        }
+
+        /// <summary>Goes on to the next goal after a short sign that the last one is done.</summary>
+        void CheckGoal()
+        {
+            var before = Goal;
+            if (Places.Current == null || !goals.Check(Places.Current.Id, finishedTalks)) return;
+            FindWay();
+            if (goalChange != null) StopCoroutine(goalChange);
+            goalChange = StartCoroutine(ChangeGoal(before));
+        }
+
+        IEnumerator ChangeGoal(Goal before)
+        {
+            panels.ShowGoal(Texts[before.Id], true);
+            yield return new WaitForSeconds(GoalDoneSeconds);
+            ShowGoal();
+            goalChange = null;
+        }
+
+        void ShowGoal() => panels.ShowGoal(Texts[Goal?.Id ?? "goal.none"], false);
+
+        /// <summary>Finds the place behind a door of this place that leads to the goal.</summary>
+        void FindWay() => nextPlace = Goal == null ? null : map.NextOnTheWay(Places.Current.Id, Goal.Place);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>F9 goes through the languages and the artificial test language. The final game does not have this key.</summary>
@@ -136,8 +190,10 @@ namespace NihongoDays.Game
             panels.ShowPrompt(item == null ? null : item.Label, item != null && item.CanUse);
         }
 
-        public void ChooseWay(PlaceMap.Door door) =>
-            panels.ShowPlaces(door.Ways.Select(w => PlaceName(w.Place)).ToList(), i => Go(door.Ways[i]));
+        public void ChooseWay(PlaceMap.Door door)
+        {
+            panels.ShowPlaces(door.Ways.Select(w => PlaceName(w.Place)).ToList(), door.Ways.FindIndex(w => w.Place == nextPlace), i => Go(door.Ways[i]));
+        }
 
         public void Go(PlaceMap.Way way)
         {
@@ -152,24 +208,33 @@ namespace NihongoDays.Game
             Focus(null);
             if (Talk.Active) Talk.End();
             interactions.Clear();
+            markers.Clear();
             people.Clear();
             panels.Close();
             yield return panels.Fade(1f, FadeSeconds);
             yield return Places.Load(map[way.Place]);
             foreach (var door in Places.Current.Doors)
             {
-                var item = Places.Anchor(door.Anchor).gameObject.AddComponent<DoorInteraction>();
+                var anchor = Places.Anchor(door.Anchor);
+                var item = anchor.gameObject.AddComponent<DoorInteraction>();
                 item.Create(door, this);
                 interactions.Add(item);
+                if (!item.CanUse) continue; // A door that is always closed has no light.
+                var top = DoorGlow.Add(anchor);
+                top.y = Mathf.Min(top.y, DoorSignHeight);
+                markers.Add("★", "marker-goal", () => top, () => door.Ways.Any(w => w.Place == nextPlace));
             }
             yield return Bring(way.Place);
             Player.Eyes.backgroundColor = Places.Background;
             arrival = way;
             Arrive();
+            foreach (var person in people.Values) person.FaceArrival();
+            FindWay();
             panels.ShowPlace(PlaceName(way.Place));
             yield return null; // One frame for the new place before it is shown.
             yield return panels.Fade(0f, FadeSeconds);
             busy = false;
+            CheckGoal();
         }
 
         /// <summary>Puts everybody in the place who is there on this day.</summary>
@@ -189,6 +254,7 @@ namespace NihongoDays.Game
                 var item = person.gameObject.AddComponent<PersonInteraction>();
                 item.Create(person, Day.Conversations[spot.Conversation], this);
                 interactions.Add(item);
+                markers.Add("!", "marker-new", () => person.Face + Vector3.up * 0.3f, () => item.IsNew);
             }
         }
 

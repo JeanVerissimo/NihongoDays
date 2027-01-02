@@ -1,10 +1,10 @@
 {
-  "haruka": { "model": "haruka", "moves": { "idle": "haruka_idle", "talk": "haruka_talk", "wave": "haruka_wave", "walk": "walk" } },
-  "fujimura": { "model": "teacher_01", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "teacher_walk" } },
-  "mei": { "model": "classmate_01", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } },
-  "chizuru": { "model": "classmate_02", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } },
-  "sara": { "model": "classmate_03", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } },
-  "hina": { "model": "classmate_04", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } },
-  "shiori": { "model": "classmate_05", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } },
-  "yui": { "model": "classmate_06", "moves": { "idle": "idle", "talk": "talk", "wave": "wave", "walk": "walk" } }
+  "haruka": { "model": "haruka", "moves": { "idle": "haruka_idle", "talk": "haruka_talk", "wave": "haruka_wave" } },
+  "fujimura": { "model": "teacher_01", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "mei": { "model": "classmate_01", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "chizuru": { "model": "classmate_02", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "sara": { "model": "classmate_03", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "hina": { "model": "classmate_04", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "shiori": { "model": "classmate_05", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } },
+  "yui": { "model": "classmate_06", "moves": { "idle": "idle", "talk": "talk", "wave": "wave" } }
 }

@@ -117,6 +117,31 @@ namespace NihongoDays.Game.Tests
                         Assert.That(japanese.Text(answer) + texts["expression." + answer] + texts["hint." + answer], Is.Not.Empty);
         }
 
+        [Test]
+        public void GoalsFollowEachOther()
+        {
+            var goals = new GoalList(new[]
+            {
+                new Goal { Id = "go", Place = "b" }, new Goal { Id = "first", Place = "b", Talk = "x" }, new Goal { Id = "second", Place = "b", Talk = "y" }
+            });
+            Assert.That(goals.Check("a", new string[0]), Is.False);
+            Assert.That(goals.Check("b", new string[0]), Is.True);
+            Assert.That(goals.Current.Id, Is.EqualTo("first"));
+            Assert.That(goals.Check("a", new[] { "y" }), Is.False);
+            Assert.That(goals.Check("a", new[] { "y", "x" }), Is.True, "a talk that was finished early counts");
+            Assert.That(goals.Current, Is.Null);
+        }
+
+        [Test]
+        public void TheWayToAGoalIsFound()
+        {
+            var map = PlaceMap.Read(GameContent.Read("places"));
+            Assert.That(map.NextOnTheWay("home.bedroom", "school.courtyard"), Is.EqualTo("school.courtyard"));
+            Assert.That(map.NextOnTheWay("home.bedroom", "school.classroom"), Is.EqualTo("school.courtyard"));
+            Assert.That(map.NextOnTheWay("school.courtyard", "school.classroom"), Is.EqualTo("school.corridor"));
+            Assert.That(map.NextOnTheWay("school.library", "school.library"), Is.Null);
+        }
+
         static readonly Rect Area = new(36f, 126f, 1848f, 700f);
 
         [TestCase(1100f, true)]

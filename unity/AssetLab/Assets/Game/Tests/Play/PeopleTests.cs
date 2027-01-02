@@ -148,9 +148,19 @@ namespace NihongoDays.Game.PlayTests
         {
             yield return Visit("school.courtyard"); // Arrives at the gate.
             var haruka = game.Person("haruka");
-            yield return Wait(2f);
+            yield return Wait(1f);
             Assert.That(Vector3.Angle(haruka.transform.forward, Vector3.ProjectOnPlane(game.Player.transform.position - haruka.transform.position, Vector3.up)), Is.LessThan(10f));
-            Assert.That(haruka.Moving, Is.True, "she waves after she has turned");
+            Assert.That(haruka.Moving, Is.True, "she waves");
+
+            // A player who walks around her is followed by the head only. The body stays still.
+            yield return Wait(4f);
+            var stands = haruka.transform.rotation;
+            foreach (var angle in new[] { 40f, 90f, 180f })
+            {
+                StandAt(haruka, 2f, angle);
+                yield return Wait(0.5f);
+            }
+            Assert.That(Quaternion.Angle(stands, haruka.transform.rotation), Is.LessThan(0.1f));
         }
 
         [UnityTest]
@@ -175,6 +185,40 @@ namespace NihongoDays.Game.PlayTests
             StartTalk("mei");
             yield return Wait(2.5f);
             Assert.That(Vector3.Angle(mei.transform.forward, game.Player.transform.position - mei.transform.position), Is.LessThan(40f), "she turns to the player");
+        }
+
+        [UnityTest]
+        public IEnumerator GoalsAndSignsLeadThePlayer()
+        {
+            var root = Object.FindAnyObjectByType<UIDocument>().rootVisualElement;
+            int Signs(string style) => root.Query(className: style).ToList().Count(s => s.resolvedStyle.display == DisplayStyle.Flex);
+            string Goal() => root.Q<Label>(className: "goal-text").text;
+            Assert.That(Goal(), Is.EqualTo(game.Texts["d01.goal.school"]));
+            game.Player.Place(Vector3.ProjectOnPlane(game.Places.Anchor("ANC_INT_Door_01").transform.position, Vector3.up), game.Places.Anchor("ANC_INT_Door_01").transform.forward);
+            yield return null;
+            Assert.That(Signs("marker-goal"), Is.EqualTo(1), "the door to school has a star");
+
+            yield return Visit("school.courtyard");
+            yield return Wait(2f);
+            Assert.That(Goal(), Is.EqualTo(game.Texts["d01.goal.haruka"]));
+            StandAt(game.Person("haruka"), 1.5f, 0f);
+            yield return null;
+            Assert.That(Signs("marker-new"), Is.EqualTo(1));
+            StartTalk("haruka");
+            game.Talk.End(); // A talk that was not finished stays new.
+            yield return null;
+            Assert.That(Signs("marker-new"), Is.EqualTo(1));
+            StartTalk("haruka");
+            yield return null;
+            Assert.That(root.Q(className: "goal").resolvedStyle.display, Is.EqualTo(DisplayStyle.None), "the window makes room for bubbles");
+            while (!game.Talk.Run.Ended)
+                if (game.Talk.Asking) game.Talk.Answer(game.Talk.Run.Question.Right);
+                else game.Talk.Next();
+            yield return Wait(0.5f);
+            Assert.That(Signs("marker-new"), Is.EqualTo(0));
+            Assert.That(root.Q(className: "goal").ClassListContains("goal-finished"), Is.True);
+            yield return Wait(2f);
+            Assert.That(Goal(), Is.EqualTo(game.Texts["d01.goal.mei"]));
         }
 
         [UnityTest]

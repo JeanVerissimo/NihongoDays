@@ -4,6 +4,7 @@
     --cream-dark: #F1E9D4;
     --navy: #26304F;
     --green: #DDE8D8;
+    --gold: #D9932B;
     --wine: #6E1F35;
     --grey: #5F6579;
 }
@@ -27,6 +28,97 @@ Label {
     padding: 12px 28px;
     border-radius: 22px;
     background-color: var(--cream);
+}
+
+.goal {
+    position: absolute;
+    left: 36px;
+    top: 116px;
+    max-width: 480px;
+    padding: 16px 28px 20px 24px;
+    border-radius: 22px;
+    border-left-width: 8px;
+    border-left-color: var(--gold);
+    background-color: var(--cream);
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+.goal-finished {
+    background-color: var(--green);
+}
+
+.goal-head {
+    flex-direction: row;
+    align-items: center;
+}
+
+.goal-sign {
+    margin-right: 10px;
+    font-size: 28px;
+    color: var(--gold);
+}
+
+.choice .goal-sign {
+    margin-left: 18px;
+}
+
+.goal-title {
+    font-size: 24px;
+    color: var(--wine);
+}
+
+.goal-text {
+    margin-top: 4px;
+    font-size: 30px;
+}
+
+.markers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+/* The position is set at the tip, in the middle of the lower edge. */
+.marker {
+    position: absolute;
+    left: -32px;
+    top: -78px;
+    width: 64px;
+    height: 64px;
+    transform-origin: 50% 78px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 32px;
+    border-width: 4px;
+    border-color: var(--cream);
+}
+
+.marker-tip {
+    position: absolute;
+    left: 17px;
+    top: 41px;
+    width: 22px;
+    height: 22px;
+    rotate: 45deg;
+}
+
+.marker-new,
+.marker-new .marker-tip {
+    background-color: var(--wine);
+}
+
+.marker-goal,
+.marker-goal .marker-tip {
+    background-color: var(--gold);
+}
+
+.marker-text {
+    font-size: 40px;
+    color: var(--cream);
+    -unity-text-align: middle-center;
 }
 
 .dot {

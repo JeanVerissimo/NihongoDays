@@ -97,6 +97,13 @@ def check_day(day: dict, people: dict, places: dict, expressions: dict, japanese
             errors.append(f"unknown place {spot['place']}")
         if spot["conversation"] not in day["conversations"]:
             errors.append(f"{spot['who']} needs the missing conversation {spot['conversation']}")
+    for goal in day.get("goals", []):
+        if goal["goal"] not in english:
+            errors.append(f"{goal['goal']} has no English text")
+        if goal["place"] not in places:
+            errors.append(f"{goal['goal']} needs the unknown place {goal['place']}")
+        if "talk" in goal and not any(spot["conversation"] == goal["talk"] and spot["place"] == goal["place"] for spot in day["people"]):
+            errors.append(f"{goal['goal']}: nobody in {goal['place']} has the conversation {goal['talk']}")
     for name, steps in day["conversations"].items():
         if not steps or "line" not in steps[0]:
             errors.append(f"{name} must start with a line")
@@ -125,7 +132,7 @@ def check_content(root: Path) -> list[str]:
         errors += [f"{entry} has no English {kind}" for kind in ("expression", "hint") if f"{kind}.{entry}" not in english]
     errors += [f"{person} has no English name" for person in people if f"person.{person}" not in english]
     days = [read(path) for path in sorted((root / "days").glob("*.json"))]
-    together = {"people": sum((day["people"] for day in days), []), "conversations": {}}
+    together = {"people": sum((day["people"] for day in days), []), "goals": sum((day.get("goals", []) for day in days), []), "conversations": {}}
     for day in days:
         for name in day["conversations"].keys() & together["conversations"].keys():
             errors.append(f"the conversation {name} exists twice")

@@ -207,7 +207,7 @@ Sara stands at the door.
 | U9 | Sara | E | ねぼうしちゃった。 | - | I overslept. |
 | U10 | Haruka | E | もう こんな じかん！ | - | Oh, look at the time! |
 | U11 | Haruka | L | じゃあ、また！ | jaa, mata! | See you later! |
-| | | | *You leave your friends.* ✔ じゃあ、また ✘ はじめまして ✘ はい | | |
+| | | | *You leave your friends.* ✔ じゃあ、また ✘ はじめまして ✘ おはよう | | |
 
 The picture fades: "The rest of the school day goes by."
 
@@ -228,7 +228,7 @@ The picture fades: "The rest of the school day goes by."
 | You meet the school director in the morning. | おはようございます | おはよう / じゃあ、また |
 | Hina gives you a flower. | ありがとうございます | はじめまして / おはようございます |
 | You told a new classmate your name. How do you finish? | よろしくおねがいします | おはよう / じゃあ、また |
-| You leave the library, and Shiori stays. | じゃあ、また | はじめまして / はい |
+| You leave the library, and Shiori stays. | じゃあ、また | はじめまして / おはよう |
 
 ## Hints after a mistake
 
